@@ -68,8 +68,8 @@ function auth(p, silent) {
   });
 }
 
-const PH = { lobby: 'Poczekalnia', question: 'Pytanie trwa', reveal: 'Odsłonięcie odpowiedzi', leaderboard: 'Ranking', final: 'Koniec gry' };
-const NEXT = { lobby: '▶ Start gry', question: '⏭ Odsłoń odpowiedź teraz', reveal: '📊 Pokaż ranking', leaderboard: '➡ Następne pytanie', final: '—' };
+const PH = { stats: 'Statystyki końcowe', lobby: 'Poczekalnia', question: 'Pytanie trwa', reveal: 'Odsłonięcie odpowiedzi', leaderboard: 'Ranking', final: 'Koniec gry' };
+const NEXT = { lobby: '▶ Start gry', question: '⏭ Odsłoń odpowiedź teraz', reveal: '📊 Pokaż ranking', leaderboard: '➡ Następne pytanie', final: '📈 Pokaż statystyki', stats: '—' };
 
 function build() {
   built = true;
@@ -105,14 +105,14 @@ function render() {
   const st = S.settings;
   $('#ph').textContent = PH[S.phase];
   $('#rn').textContent = S.phase === 'lobby' ? '' : `runda ${S.roundNo} / ${S.totalRounds}`;
-  const nb = $('#next'); nb.textContent = NEXT[S.phase]; nb.disabled = S.phase === 'final';
+  const nb = $('#next'); nb.textContent = NEXT[S.phase]; nb.disabled = S.phase === 'stats';
   if (S.phase === 'lobby') nb.disabled = !S.players.length;
   if (document.activeElement?.type !== 'range') {
     $('#rounds').value = st.rounds; $('#roundsO').textContent = st.rounds;
     $('#time').value = st.time; $('#timeO').textContent = st.time + ' s';
   }
   $('#auto').checked = st.auto;
-  $('#setCard').style.opacity = S.phase === 'lobby' || S.phase === 'final' ? '1' : '.6';
+  $('#setCard').style.opacity = ['lobby', 'final', 'stats'].includes(S.phase) ? '1' : '.6';
 
   const peek = $('#peek');
   if (S.phase === 'question' && S.upcoming && S.round) {
@@ -120,7 +120,7 @@ function render() {
     const ans = `fake to <b class="f">${'ABCDE'[u.correct]}</b> (z ${u.items.length})`;
     peek.style.display = 'block';
     peek.innerHTML = `🤫 Tylko dla Ciebie: ${ans}<br><span class="muted">Odpowiedziało: ${S.round.answered} / ${S.players.filter((p) => p.connected).length}</span>`;
-  } else if (S.phase === 'final' && S.ranking) {
+  } else if ((S.phase === 'final' || S.phase === 'stats') && S.ranking) {
     peek.style.display = 'block';
     peek.innerHTML = S.ranking.slice(0, 5).map((p) => `${p.rank}. ${esc(p.name)}: ${G.fmtNum(p.score)}`).join('<br>');
   } else peek.style.display = 'none';

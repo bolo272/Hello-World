@@ -75,5 +75,57 @@ window.G = (() => {
     requestAnimationFrame(step);
   }
 
-  return { $, esc, cites, syncClock, now, cleanTitle, fmtNum, kindLabel, redacted, fakeId, confetti, snow, countUp };
+
+  // ------------- dźwięki (Web Audio, generowane w locie, bez plików)
+  const sfx = (() => {
+    let ctx = null, master = null, muted = false;
+    try { muted = localStorage.getItem('axllm_muted') === '1'; } catch (e) {}
+    const ensure = () => {
+      if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.6; master.connect(ctx.destination); }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    };
+    const tone = (f, t0, dur, { type = 'sine', vol = 0.3, f2 = null, attack = 0.005 } = {}) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t0);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.02);
+    };
+    const noise = (t0, dur, { vol = 0.2, from = 400, to = 4000, q = 1 } = {}) => {
+      const len = Math.max(1, Math.floor(ctx.sampleRate * dur)); const buf = ctx.createBuffer(1, len, ctx.sampleRate); const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = q;
+      bp.frequency.setValueAtTime(from, t0); bp.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(bp); bp.connect(g); g.connect(master); src.start(t0); src.stop(t0 + dur);
+    };
+    const notes = (arr, step, opts) => { const t = ctx.currentTime; arr.forEach((f, i) => tone(f, t + i * step, opts.dur || 0.25, opts)); };
+    const S = {
+      tap: () => tone(1400, ctx.currentTime, 0.05, { type: 'triangle', vol: 0.18 }),
+      pop: () => tone(520, ctx.currentTime, 0.12, { f2: 1040, vol: 0.2 }),
+      tick: () => tone(1000, ctx.currentTime, 0.06, { type: 'square', vol: 0.06 }),
+      tickLast: () => tone(1500, ctx.currentTime, 0.09, { type: 'square', vol: 0.09 }),
+      whoosh: () => noise(ctx.currentTime, 0.45, { vol: 0.25, from: 300, to: 3500 }),
+      start: () => { noise(ctx.currentTime, 0.35, { vol: 0.2, from: 500, to: 3000 }); notes([523, 784], 0.09, { type: 'triangle', vol: 0.15, dur: 0.18 }); },
+      stamp: () => { const t = ctx.currentTime; tone(140, t, 0.25, { f2: 60, vol: 0.5 }); noise(t, 0.08, { vol: 0.3, from: 2000, to: 800, q: 0.7 }); },
+      drumroll: () => { const t = ctx.currentTime; for (let i = 0; i < 14; i++) noise(t + i * 0.045, 0.05, { vol: 0.08 + i * 0.008, from: 900, to: 700, q: 0.8 }); },
+      correct: () => notes([660, 880, 1320], 0.08, { type: 'triangle', vol: 0.22, dur: 0.22 }),
+      wrong: () => { const t = ctx.currentTime; tone(220, t, 0.18, { type: 'sawtooth', vol: 0.12, f2: 160 }); tone(165, t + 0.16, 0.28, { type: 'sawtooth', vol: 0.12, f2: 110 }); },
+      rank: () => notes([392, 523, 659], 0.07, { type: 'sine', vol: 0.15, dur: 0.2 }),
+      fanfare: () => { notes([523, 659, 784, 1047, 784, 1047], 0.13, { type: 'triangle', vol: 0.22, dur: 0.3 }); setTimeout(() => ctx && notes([1047, 1319, 1568], 0.0, { type: 'triangle', vol: 0.14, dur: 0.9 }), 800); },
+      card: () => tone(880, ctx.currentTime, 0.08, { type: 'sine', vol: 0.12, f2: 1320 }),
+    };
+    return {
+      play(name) { if (muted || !ensure() || !S[name]) return; try { S[name](); } catch (e) {} },
+      unlock() { ensure(); },
+      get ready() { return !!ctx && ctx.state === 'running'; },
+      get muted() { return muted; },
+      toggle() { muted = !muted; try { localStorage.setItem('axllm_muted', muted ? '1' : '0'); } catch (e) {} if (!muted) ensure(); return muted; },
+    };
+  })();
+
+  return { sfx, $, esc, cites, syncClock, now, cleanTitle, fmtNum, kindLabel, redacted, fakeId, confetti, snow, countUp };
 })();

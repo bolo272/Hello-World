@@ -30,6 +30,26 @@ Każda runda to plansza „wskaż fake”: kilka tytułów, z których dokładni
 
 Czas ustawiony w panelu dotyczy planszy z 2 tytułami. Każdy dodatkowy tytuł dodaje 5 s.
 
+## Przebieg i sterowanie
+
+Grą steruje się z panelu `/host` jednym dużym przyciskiem: start, odsłonięcie, ranking, następne pytanie, a po podium statystyki. Pytanie odsłania się samo, gdy minie czas albo wszyscy odpowiedzą. Opcja **Autopilot** przełącza ekrany automatycznie: odsłonięcie trwa 9 s, ranking 6 s, a podium 15 s, po czym pojawiają się statystyki.
+
+Po podium wyświetlają się **statystyki wieczoru**:
+- najłatwiejszy fake,
+- najlepiej udający fake,
+- najbardziej podejrzany prawdziwy tytuł,
+- najbardziej niejednoznaczna plansza (tylko plansze z 3+ tytułami),
+- najdłuższa seria,
+- najszybszy refleks.
+
+Każdy gracz widzi też swoje statystyki na telefonie.
+
+## Dźwięk
+
+Dźwięki są generowane w przeglądarce, bez plików audio: start rundy, tykanie w ostatnich 5 s, stempel przy odsłonięciu, ranking, fanfary na podium oraz kliknięcia i trafienia na telefonie.
+
+Przeglądarka wymaga jednego kliknięcia, zanim zagra dźwięk, więc na ekranie `/screen` jest czerwony przycisk „Kliknij, aby włączyć dźwięk”. Później ten sam przycisk (🔊/🔇) wycisza dźwięk. Gracze mają przycisk wyciszenia w rogu telefonu.
+
 ## Hosting na Render (darmowy, bez admina na laptopie)
 
 1. Wejdź na <https://render.com>, zaloguj się przez GitHub.

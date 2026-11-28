@@ -36,7 +36,8 @@ app.get('/qr.svg', async (req, res) => {
 // ---------------------------------------------------------------- game state
 const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: false };
 const game = {
-  phase: 'lobby', // lobby | question | reveal | leaderboard | final
+  phase: 'lobby', // lobby | question | reveal | leaderboard | final | stats
+  history: [], // podsumowanie każdej rundy do statystyk końcowych
   settings: { ...DEFAULT_SETTINGS },
   rounds: [],
   idx: -1,
@@ -124,7 +125,8 @@ function screenState() {
     };
     if (revealed) { s.round.correct = correctAnswer(r); s.round.stats = roundStats(); }
   }
-  if (['leaderboard', 'final', 'reveal'].includes(game.phase)) {
+  if (game.phase === 'stats') s.stats = computeStats();
+  if (['leaderboard', 'final', 'reveal', 'stats'].includes(game.phase)) {
     s.ranking = ranking();
     s.prevRanks = Object.fromEntries(game.prevRanks);
   }
@@ -134,7 +136,7 @@ function screenState() {
 function playerState(p) {
   const s = screenState();
   delete s.players;
-  s.me = { id: p.id, name: p.name, score: p.score, streak: p.streak };
+  s.me = { id: p.id, name: p.name, score: p.score, streak: p.streak, correct: p.correct || 0, bestStreak: p.bestStreak || 0 };
   if (s.ranking) {
     const me = s.ranking.find((x) => x.id === p.id);
     s.me.rank = me ? me.rank : null; s.me.of = s.ranking.length;
@@ -193,12 +195,20 @@ function reveal() {
       const base = r.type === 'pick' ? 100 + 50 * (r.items.length - 2) : 100;
       const points = Math.round((base + speed) * streakMult);
       p.score += points; p.lastGain = points;
+      p.correct = (p.correct || 0) + 1; p.bestStreak = Math.max(p.bestStreak || 0, p.streak);
+      p.correctTime = (p.correctTime || 0) + (a.t - game.current.startedAt);
       game.current.results.set(p.token, { correct: true, points, base, speed, streak: p.streak, streakMult });
     } else {
       p.streak = 0; p.lastGain = 0;
       game.current.results.set(p.token, { correct: false, points: 0, missed: !a, streak: 0 });
     }
   }
+  const st = roundStats();
+  game.history.push({
+    roundNo: game.idx + 1, n: r.items.length, correct,
+    items: r.items.map((q) => ({ title: q.title, real: q.real, year: q.year ?? null })),
+    counts: r.items.map((_, i) => st.counts[i] || 0), total: st.total, correctCount: st.correctCount,
+  });
   game.phase = 'reveal';
   broadcast();
   if (game.settings.auto) game.autoTimer = setTimeout(showLeaderboard, 9000);
@@ -216,6 +226,50 @@ function finish() {
   clearTimers();
   game.phase = 'final';
   broadcast();
+  if (game.settings.auto) game.autoTimer = setTimeout(showStats, 15000);
+}
+
+function showStats() {
+  clearTimers();
+  game.phase = 'stats';
+  broadcast();
+}
+
+// statystyki końcowe: plansze i gracze
+function computeStats() {
+  const H = game.history.filter((h) => h.total > 0);
+  const out = {};
+  const pct = (h) => h.correctCount / h.total;
+  if (H.length) {
+    const easy = [...H].sort((a, b) => pct(b) - pct(a) || b.n - a.n)[0];
+    const hard = [...H].sort((a, b) => pct(a) - pct(b) || b.n - a.n)[0];
+    out.easiest = { roundNo: easy.roundNo, n: easy.n, title: easy.items[easy.correct].title, pct: pct(easy), votes: easy.correctCount, total: easy.total };
+    if (hard !== easy) out.hardest = { roundNo: hard.roundNo, n: hard.n, title: hard.items[hard.correct].title, pct: pct(hard), votes: hard.correctCount, total: hard.total };
+    // prawdziwy tytuł, który najczęściej (procentowo) brano za fake
+    let trap = null;
+    for (const h of H) h.items.forEach((q, i) => {
+      if (!q.real) return; const share = h.counts[i] / h.total;
+      if (h.counts[i] > 0 && (!trap || share > trap.share)) trap = { roundNo: h.roundNo, title: q.title, year: q.year, share, votes: h.counts[i], total: h.total };
+    });
+    if (trap) out.trap = trap;
+    // najbardziej niejednoznaczna plansza: znormalizowana entropia głosów, tylko 3+ tytuły
+    let amb = null;
+    for (const h of H) {
+      if (h.n < 3 || h.total < 3) continue;
+      const e = -h.counts.reduce((acc, c) => (c ? acc + (c / h.total) * Math.log(c / h.total) : acc), 0) / Math.log(h.n);
+      if (!amb || e > amb.entropy) amb = { roundNo: h.roundNo, n: h.n, entropy: e, counts: h.counts, correct: h.correct, fake: h.items[h.correct].title };
+    }
+    if (amb && amb.entropy > 0.5) out.ambiguous = amb;
+  }
+  const ps = [...game.players.values()];
+  const streak = ps.filter((p) => p.bestStreak >= 2).sort((a, b) => b.bestStreak - a.bestStreak)[0];
+  if (streak) out.streak = { name: streak.name, value: streak.bestStreak };
+  const minCorrect = Math.max(2, Math.ceil(game.history.length / 3));
+  const fast = ps.filter((p) => (p.correct || 0) >= minCorrect).sort((a, b) => a.correctTime / a.correct - b.correctTime / b.correct)[0];
+  if (fast) out.fastest = { name: fast.name, value: fast.correctTime / fast.correct / 1000 };
+  out.rounds = game.history.length;
+  out.overall = H.length ? H.reduce((a, h) => a + h.correctCount, 0) / H.reduce((a, h) => a + h.total, 0) : null;
+  return out;
 }
 
 function next() {
@@ -223,6 +277,7 @@ function next() {
   if (game.phase === 'question') return reveal();
   if (game.phase === 'reveal') return showLeaderboard();
   if (game.phase === 'leaderboard') return startQuestion();
+  if (game.phase === 'final') return showStats();
 }
 
 function startGame() {
@@ -230,13 +285,14 @@ function startGame() {
   game.rounds = buildRounds(game.settings);
   game.idx = -1;
   game.prevRanks = new Map();
-  for (const p of game.players.values()) { p.score = 0; p.streak = 0; p.lastGain = 0; }
+  game.history = [];
+  for (const p of game.players.values()) Object.assign(p, { score: 0, streak: 0, lastGain: 0, correct: 0, bestStreak: 0, correctTime: 0 });
   startQuestion();
 }
 
 function resetToLobby(keepPlayers = true) {
   clearTimers();
-  game.phase = 'lobby'; game.rounds = []; game.idx = -1; game.current = null; game.prevRanks = new Map();
+  game.phase = 'lobby'; game.rounds = []; game.idx = -1; game.current = null; game.prevRanks = new Map(); game.history = [];
   if (!keepPlayers) {
     for (const p of game.players.values()) if (p.socketId) io.to(p.socketId).emit('kicked');
     game.players.clear();

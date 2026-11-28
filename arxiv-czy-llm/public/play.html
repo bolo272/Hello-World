@@ -13,6 +13,12 @@
   .top .brand { font-size: 17px; }
   .me { color: var(--muted); font-size: 14px; text-align: right; line-height: 1.2; }
   .me b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .top-r { display: flex; align-items: center; gap: 10px; }
+  .mute { background: var(--panel); border: 1px solid var(--panel-b); color: var(--ink); border-radius: 999px; width: 34px; height: 34px; font-size: 15px; display: grid; place-items: center; padding: 0; }
+  .pstats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .pstats div { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 14px; padding: 12px; text-align: center; }
+  .pstats b { display: block; font-size: 28px; }
+  .pstats span { color: var(--muted); font-size: 13px; }
   .view { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 10px 0; }
 
   h1 { font-size: 38px; line-height: 1.02; margin: 0; letter-spacing: -.03em; }
@@ -84,7 +90,7 @@
 </head>
 <body>
 <div class="app">
-  <div class="top"><div class="brand"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div><div class="me" id="me"></div></div>
+  <div class="top"><div class="brand"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div><div class="top-r"><div class="me" id="me"></div><button class="mute" id="mute" aria-label="Dźwięk">🔊</button></div></div>
   <div class="view" id="view"></div>
   <div class="footer" id="foot"></div>
 </div>
@@ -92,6 +98,12 @@
 <script src="/common.js"></script>
 <script>
 const { $, esc } = G;
+const play = (n) => G.sfx.play(n);
+const muteBtn = $('#mute');
+const muteUI = () => { muteBtn.textContent = G.sfx.muted ? '🔇' : '🔊'; };
+muteUI();
+muteBtn.onclick = (e) => { e.stopPropagation(); G.sfx.toggle(); muteUI(); play('tap'); };
+document.addEventListener('pointerdown', () => G.sfx.unlock(), { once: true });
 const socket = io();
 const view = $('#view');
 const TOKEN_KEY = 'axllm_token';
@@ -119,7 +131,7 @@ function showJoin(msg) {
   const inp = $('#nick');
   const go = () => {
     const name = inp.value.trim(); if (!name) { $('#err').textContent = 'Wpisz imię lub nick 🙂'; inp.focus(); return; }
-    $('#go').disabled = true;
+    $('#go').disabled = true; G.sfx.unlock(); play('pop');
     socket.emit('player:join', name, (r) => {
       $('#go').disabled = false;
       if (!r.ok) { $('#err').textContent = r.error; view.querySelector('.join').classList.add('shake'); setTimeout(() => view.querySelector('.join')?.classList.remove('shake'), 500); return; }
@@ -136,7 +148,7 @@ function render() {
   const k = S.phase + ':' + S.roundNo;
   if (k === key) { if (S.phase === 'lobby') renderLobby(); return; }
   key = k; cancelAnimationFrame(raf); pending = null;
-  ({ lobby: renderLobby, question: renderQuestion, reveal: renderReveal, leaderboard: renderRank, final: renderFinal })[S.phase]();
+  ({ lobby: renderLobby, question: renderQuestion, reveal: renderReveal, leaderboard: renderRank, final: renderFinal, stats: renderMyStats })[S.phase]();
 }
 
 function renderLobby() {
@@ -177,7 +189,7 @@ function renderQuestion() {
 
 function answer(choice, btn, wrapSel) {
   if (S.myAnswer != null || pending != null || G.now() > S.round.endsAt) return;
-  pending = choice; btn.classList.add('chosen'); $(wrapSel).classList.add('locked');
+  pending = choice; btn.classList.add('chosen'); $(wrapSel).classList.add('locked'); play('tap');
   if (navigator.vibrate) navigator.vibrate(25);
   const tap = btn.querySelector('.tap'); if (tap) tap.textContent = '✓ Twój typ: FAKE';
   socket.emit('player:answer', choice, (r) => {
@@ -200,7 +212,8 @@ function renderReveal() {
     G.countUp($('#pts'), 0, res.points, 800); setTimeout(() => ($('#pts').textContent = '+' + $('#pts').textContent), 820);
     if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
     G.confetti({ count: 70 + 25 * (r.items.length - 2), origin: { x: .5, y: .25 } });
-  } else if (navigator.vibrate) navigator.vibrate(180);
+    play('correct');
+  } else { if (navigator.vibrate) navigator.vibrate(180); play('wrong'); }
 }
 
 function renderRank() {
@@ -217,7 +230,19 @@ function renderFinal() {
     <div class="n ${m.rank === 1 ? 'gold' : ''}">#${m.rank}</div><div class="of">z ${m.of} · ${G.fmtNum(m.score)} pkt</div></div>
     <div class="podium-mini">${(S.ranking || []).map((p, i) => `<div><span>${['🥇', '🥈', '🥉'][i]} ${esc(p.name)}</span><span>${G.fmtNum(p.score)}</span></div>`).join('')}</div>
     <p class="muted" style="text-align:center">Wesołych Świąt od IDEAS 🎄</p>`;
-  if (m.rank <= 3) setTimeout(() => G.confetti({ count: 200 }), 300);
+  if (m.rank <= 3) { setTimeout(() => G.confetti({ count: 200 }), 300); play('fanfare'); }
+}
+
+function renderMyStats() {
+  const m = S.me; const n = S.totalRounds || 0;
+  view.innerHTML = `<div class="rank pop"><div style="font-size:60px">📈</div><div class="muted" style="font-size:18px">Twoje statystyki</div></div>
+    <div class="pstats fade">
+      <div><b>${m.correct}/${n}</b><span>trafionych fejków</span></div>
+      <div><b>${n ? Math.round(m.correct / n * 100) : 0}%</b><span>skuteczność</span></div>
+      <div><b>${m.bestStreak}${m.bestStreak >= 3 ? ' 🔥' : ''}</b><span>najdłuższa seria</span></div>
+      <div><b>#${m.rank}</b><span>miejsce z ${m.of}</span></div>
+    </div>
+    <p class="muted" style="text-align:center">Statystyki całej sali są na ekranie 👀<br>Wesołych Świąt od IDEAS 🎄</p>`;
 }
 </script>
 </body>

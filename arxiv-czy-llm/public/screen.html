@@ -121,12 +121,33 @@
   .rest { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; padding: 1.4rem 0 .4rem; font-size: 1.1rem; }
   .rest .pill b { color: var(--muted); margin-right: .4em; }
 
+  .snd { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; background: var(--panel); border: 1px solid var(--panel-b); color: var(--ink); border-radius: 999px; padding: .55em 1em; font-size: 1rem; font-weight: 600; backdrop-filter: blur(6px); }
+  .snd.off { background: var(--fake); border-color: transparent; animation: pulse .8s ease-in-out infinite alternate; }
+
+  /* stats */
+  .stats { max-width: 110rem; margin: 0 auto; height: 100%; display: flex; flex-direction: column; }
+  .stats h2 { font-size: 2.8rem; margin: .2rem 0 .3rem; letter-spacing: -.02em; }
+  .stats .sub { color: var(--muted); font-size: 1.25rem; margin-bottom: 1.4rem; }
+  .sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; flex: 1; align-content: start; }
+  .scard { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 20px; padding: 1.3rem 1.5rem; display: flex; flex-direction: column; gap: .5rem; opacity: 0; animation: enter .7s var(--ease-out) forwards; }
+  .scard .lbl { font-size: 1.05rem; color: var(--muted); font-weight: 600; letter-spacing: .02em; display: flex; align-items: center; gap: .5em; }
+  .scard .lbl .e { font-size: 1.8rem; }
+  .scard .t { font-family: var(--serif); font-size: 1.55rem; line-height: 1.2; font-weight: 600; color: var(--ink); }
+  .scard .who { font-size: 2.3rem; font-weight: 700; letter-spacing: -.02em; }
+  .scard .val { font-size: 1.1rem; color: var(--muted); margin-top: auto; }
+  .scard .val b { color: var(--ink); }
+  .scard.good { border-color: rgba(31,216,164,.4); } .scard.bad { border-color: rgba(255,79,109,.45); } .scard.gold { border-color: rgba(255,203,71,.5); background: linear-gradient(160deg, rgba(255,203,71,.12), var(--panel)); }
+  .mini { display: flex; gap: .4rem; align-items: flex-end; height: 4.2rem; margin-top: .3rem; }
+  .mini div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .2rem; font-size: .9rem; color: var(--muted); height: 100%; justify-content: flex-end; }
+  .mini i { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: rgba(255,255,255,.25); min-height: 4px; }
+  .mini div.f i { background: var(--fake); } .mini div.f { color: var(--fake); font-weight: 700; }
   .hint-host { position: fixed; right: 1rem; bottom: .6rem; font-size: .8rem; color: rgba(255,255,255,.25); z-index: 3; }
   .conn { position: fixed; top: 0; left: 50%; transform: translateX(-50%); background: var(--fake); color: #fff; padding: .4em 1em; border-radius: 0 0 10px 10px; font-weight: 700; z-index: 99; display: none; }
 </style>
 </head>
 <body>
 <div class="conn" id="conn">Brak połączenia z serwerem…</div>
+<button class="snd off" id="snd">🔇 Kliknij, aby włączyć dźwięk</button>
 <div class="app">
   <header class="topbar">
     <div class="brand"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div>
@@ -142,6 +163,11 @@ const socket = io();
 const stage = $('#stage');
 let S = null, viewKey = '', ringRaf = null;
 G.snow(80);
+const snd = $('#snd');
+const sndUI = () => { const on = G.sfx.ready && !G.sfx.muted; snd.classList.toggle('off', !on); snd.textContent = on ? '🔊' : G.sfx.muted ? '🔇' : '🔇 Kliknij, aby włączyć dźwięk'; };
+snd.onclick = (e) => { e.stopPropagation(); if (!G.sfx.ready && !G.sfx.muted) G.sfx.unlock(); else G.sfx.toggle(); setTimeout(sndUI, 80); };
+document.addEventListener('click', () => { if (!G.sfx.ready && !G.sfx.muted) { G.sfx.unlock(); setTimeout(sndUI, 80); } });
+const play = (n) => G.sfx.play(n);
 
 socket.on('connect', () => { $('#conn').style.display = 'none'; socket.emit('screen:hello'); });
 socket.on('disconnect', () => { $('#conn').style.display = 'block'; });
@@ -153,13 +179,13 @@ function render(prev) {
   const key = S.phase + ':' + S.roundNo;
   const info = $('#info');
   if (S.phase === 'lobby') info.innerHTML = `<span class="pill">${S.settings.rounds} rund</span><span class="pill">od 2 do 5 tytułów</span>`;
-  else if (S.phase === 'final') info.innerHTML = `<span class="pill">Koniec gry</span>`;
+  else if (S.phase === 'final' || S.phase === 'stats') info.innerHTML = `<span class="pill">Koniec gry</span>`;
   else info.innerHTML = `<span class="pill">Runda <b>${S.roundNo}</b> / ${S.totalRounds} ${S.round ? tierPips(S.round.tier) : ''}</span><span class="pill">👥 ${S.players.filter((p) => p.connected).length}</span>`;
 
   if (key !== viewKey) {
     viewKey = key;
     cancelAnimationFrame(ringRaf);
-    ({ lobby: renderLobby, question: renderQuestion, reveal: renderReveal, leaderboard: renderLeaderboard, final: renderFinal })[S.phase]();
+    ({ lobby: renderLobby, question: renderQuestion, reveal: renderReveal, leaderboard: renderLeaderboard, final: renderFinal, stats: renderStats })[S.phase]();
   } else update();
 }
 
@@ -173,7 +199,9 @@ function update() {
 }
 
 // ---------------- lobby
+let lobbyReady = false;
 async function renderLobby() {
+  lobbyReady = false; setTimeout(() => (lobbyReady = true), 300);
   let url = location.origin + '/play';
   stage.innerHTML = `
     <div class="lobby">
@@ -206,7 +234,7 @@ function renderPlayers() {
   [...box.children].forEach((c) => { if (!ids.has(c.dataset.id)) c.remove(); });
   for (const p of S.players) {
     let elp = box.querySelector(`[data-id="${p.id}"]`);
-    if (!elp) { elp = document.createElement('span'); elp.className = 'p pop'; elp.dataset.id = p.id; elp.textContent = p.name; box.appendChild(elp); }
+    if (!elp) { elp = document.createElement('span'); elp.className = 'p pop'; elp.dataset.id = p.id; elp.textContent = p.name; box.appendChild(elp); if (lobbyReady) play('pop'); }
     elp.classList.toggle('off', !p.connected);
   }
   const n = S.players.length;
@@ -258,11 +286,14 @@ function renderQuestion() {
       </div>
     </div>`;
   update();
+  play('start');
   const arc = $('#arc'), secs = $('#secs'), ring = $('#ring');
+  let lastS = null;
   const loop = () => {
     const left = Math.max(0, r.endsAt - G.now()); const k = Math.min(1, left / r.duration);
     arc.style.strokeDashoffset = String(276.5 * (1 - k));
     const s = Math.ceil(left / 1000); secs.textContent = s; ring.classList.toggle('low', s <= 5 && s > 0);
+    if (s !== lastS) { if (lastS !== null && s <= 5 && s > 0) play(s === 1 ? 'tickLast' : 'tick'); lastS = s; }
     if (left > 0) ringRaf = requestAnimationFrame(loop);
   };
   loop();
@@ -316,6 +347,8 @@ function renderReveal() {
       </div>
     </div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => stage.querySelectorAll('.track i').forEach((x) => (x.style.width = x.dataset.w + '%'))));
+  play('stamp');
+  setTimeout(() => play(st.total && st.correctCount / st.total >= .5 ? 'correct' : 'wrong'), 450);
 }
 
 // ---------------- leaderboard
@@ -339,6 +372,7 @@ function renderLeaderboard() {
     }));
   });
   if (!top.length) rows.innerHTML = '<p class="muted">Brak graczy 🤷</p>';
+  play('whoosh'); setTimeout(() => play('rank'), 600);
 }
 
 // ---------------- final
@@ -354,9 +388,34 @@ function renderFinal() {
       <div class="block" style="animation-delay:${delays[i]}s">${p.rank}</div></div>` : '<div class="pod"></div>').join('')}</div>
     <div class="rest">${R.slice(3, 30).map((p) => `<span class="pill"><b>${p.rank}.</b>${esc(p.name)} · ${G.fmtNum(p.score)}</span>`).join('')}</div>
   </div>`;
+  play('drumroll'); setTimeout(() => play('card'), 450); setTimeout(() => play('card'), 1250);
+  setTimeout(() => play('fanfare'), 2500);
   setTimeout(() => G.confetti({ count: 260, origin: { x: .5, y: .45 } }), 2900);
   setTimeout(() => G.confetti({ count: 160, origin: { x: .2, y: .6 } }), 3500);
   setTimeout(() => G.confetti({ count: 160, origin: { x: .8, y: .6 } }), 3900);
+}
+
+// ---------------- stats
+const pctTxt = (x) => Math.round(x * 100) + '%';
+const tyt = (n) => `${n} ${n >= 2 && n <= 4 ? 'tytuły' : 'tytułów'}`;
+function renderStats() {
+  const s = S.stats || {}; const cards = [];
+  if (s.easiest) cards.push(`<div class="scard good"><div class="lbl"><span class="e">🎯</span>Najłatwiejszy fake</div><div class="t">${esc(G.cleanTitle(s.easiest.title))}</div>
+    <div class="val">rozpoznało <b>${pctTxt(s.easiest.pct)}</b> (${s.easiest.votes}/${s.easiest.total}) · runda ${s.easiest.roundNo}, ${tyt(s.easiest.n)}</div></div>`);
+  if (s.hardest) cards.push(`<div class="scard bad"><div class="lbl"><span class="e">🕵️</span>Najlepiej udający fake</div><div class="t">${esc(G.cleanTitle(s.hardest.title))}</div>
+    <div class="val">rozpoznało tylko <b>${pctTxt(s.hardest.pct)}</b> (${s.hardest.votes}/${s.hardest.total}) · runda ${s.hardest.roundNo}</div></div>`);
+  if (s.trap) cards.push(`<div class="scard"><div class="lbl"><span class="e">🤯</span>Najbardziej podejrzany prawdziwy tytuł</div><div class="t">${esc(G.cleanTitle(s.trap.title))}</div>
+    <div class="val"><b>${pctTxt(s.trap.share)}</b> osób (${s.trap.votes}/${s.trap.total}) uznało go za fake${s.trap.year ? ` · arXiv ${s.trap.year}` : ''}</div></div>`);
+  if (s.ambiguous) { const a = s.ambiguous; const mx = Math.max(...a.counts, 1);
+    cards.push(`<div class="scard"><div class="lbl"><span class="e">🤷</span>Najbardziej niejednoznaczna plansza</div><div class="t" style="font-family:var(--ui);font-size:1.3rem">Runda ${a.roundNo}: głosy rozłożyły się niemal po równo na ${tyt(a.n)}</div>
+    <div class="mini">${a.counts.map((c, i) => `<div class="${i === a.correct ? 'f' : ''}"><span>${c}</span><i style="height:${Math.max(6, c / mx * 100)}%"></i><span>${L[i]}${i === a.correct ? ' ✗' : ''}</span></div>`).join('')}</div>
+    <div class="val">fake był pod literą <b>${L[a.correct]}</b>: „${esc(G.cleanTitle(a.fake))}”</div></div>`); }
+  if (s.streak) cards.push(`<div class="scard gold"><div class="lbl"><span class="e">🔥</span>Najdłuższa seria</div><div class="who">${esc(s.streak.name)}</div><div class="val"><b>${s.streak.value}</b> trafień z rzędu</div></div>`);
+  if (s.fastest) cards.push(`<div class="scard gold"><div class="lbl"><span class="e">⚡</span>Najszybszy refleks</div><div class="who">${esc(s.fastest.name)}</div><div class="val">średnio <b>${s.fastest.value.toFixed(1).replace('.', ',')} s</b> na trafną odpowiedź</div></div>`);
+  stage.innerHTML = `<div class="stats"><h2 class="fade">📈 Statystyki wieczoru</h2>
+    <div class="sub fade">${s.rounds || 0} ${(s.rounds || 0) === 1 ? 'plansza' : [2, 3, 4].includes((s.rounds || 0) % 10) && ![12, 13, 14].includes((s.rounds || 0) % 100) ? 'plansze' : 'plansz'}${s.overall != null ? ` · sala trafiła fake w <b style="color:var(--ink)">${pctTxt(s.overall)}</b> przypadków` : ''}</div>
+    <div class="sgrid">${cards.map((c, i) => c.replace('class="scard', `style="animation-delay:${.3 + i * .55}s" class="scard`)).join('') || '<p class="muted">Za mało danych na statystyki 🤷</p>'}</div></div>`;
+  cards.forEach((_, i) => setTimeout(() => play('card'), 300 + i * 550));
 }
 </script>
 </body>
