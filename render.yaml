@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: arxiv-czy-llm
+    runtime: node
+    plan: free
+    rootDir: arxiv-czy-llm
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_PIN
+        sync: false

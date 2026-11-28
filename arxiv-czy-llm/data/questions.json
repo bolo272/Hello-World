@@ -1,0 +1,3668 @@
+[
+ {
+  "title": "Class-Incremental Learning: Survey and Performance Evaluation on Image Classification",
+  "real": true,
+  "kind": "ideas",
+  "tier": 1,
+  "year": 2022,
+  "cites": 1228,
+  "authors": "Marc Masana, Xialei Liu, Bartłomiej Twardowski, Mikel Menta, Andrew D. Bagdanov, Joost van de Weijer",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 0
+ },
+ {
+  "title": "FeCAM: Exploiting the Heterogeneity of Class Distributions in Exemplar-Free Continual Learning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2023,
+  "cites": 182,
+  "authors": "Dipam Goswami, Yuyang Liu, Bartłomiej Twardowski, Joost van de Weijer",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 1
+ },
+ {
+  "title": "No Task Left Behind: Isotropic Model Merging with Common and Task-Specific Subspaces",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 138,
+  "authors": "Daniel Marczak, Simone Magistri, Sebastian Cygert, Bartłomiej Twardowski, Andrew D. Bagdanov, Joost van de Weijer",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 2
+ },
+ {
+  "title": "Resurrecting Old Classes with New Data for Exemplar-Free Continual Learning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 77,
+  "authors": "Dipam Goswami, Albin Soutif--Cormerais, Yuyang Liu, Sandesh Kamath, Bartłomiej Twardowski, Joost van de Weijer",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 3
+ },
+ {
+  "title": "ICICLE: Interpretable Class Incremental Continual Learning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2023,
+  "cites": 61,
+  "authors": "Dawid Rymarczyk, Joost van de Weijer, Bartosz Zieliński, Bartłomiej Twardowski",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 4
+ },
+ {
+  "title": "Planckian Jitter: countering the color-crippling effects of color jitter on self-supervised training",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2023,
+  "cites": 27,
+  "authors": "Simone Zini, Alexandra Gomez-Villa, Marco Buzzelli, Bartłomiej Twardowski, Andrew D. Bagdanov, Joost van de Weijer",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 5
+ },
+ {
+  "title": "The Art of Deception: Color Visual Illusions and Diffusion Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 19,
+  "authors": "Alexandra Gomez-Villa, Kai Wang, Carlos Alejandro Párraga, Bartłomiej Twardowski, Jesús Malo, Javier Vázquez-Corral i in.",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 6
+ },
+ {
+  "title": "Covariances for Free: Exploiting Mean Distributions for Training-free Federated Learning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 10,
+  "authors": "Dipam Goswami, Simone Magistri, K. W. Wang, Bartłomiej Twardowski, Andrew D. Bagdanov, Joost van de Weijer",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 7
+ },
+ {
+  "title": "BallTrack: Football ball tracking for real-time CCTV systems",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2019,
+  "cites": 10,
+  "authors": "Jacek Komorowski, Grzegorz Kurzejamski, Grzegorz Sarwas",
+  "ideas": [
+   "Grzegorz Kurzejamski"
+  ],
+  "id": 8
+ },
+ {
+  "title": "Graph-Based Multi-Camera Soccer Player Tracker",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2022,
+  "cites": 10,
+  "authors": "Jacek Komorowski, Grzegorz Kurzejamski",
+  "ideas": [
+   "Grzegorz Kurzejamski"
+  ],
+  "id": 9
+ },
+ {
+  "title": "ESC: Evolutionary Stitched Camera Calibration in the Wild",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 1,
+  "authors": "Grzegorz Rypeść, Grzegorz Kurzejamski",
+  "ideas": [
+   "Grzegorz Kurzejamski"
+  ],
+  "id": 10
+ },
+ {
+  "title": "Graph of Thoughts: Solving Elaborate Problems with Large Language Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 1,
+  "year": 2024,
+  "cites": 2560,
+  "authors": "Maciej Besta, Nils Blach, Ales Kubicek, Robert Gerstenberger, Michał Podstawski, Lukas Gianinazzi i in.",
+  "ideas": [
+   "Hubert Niewiadomski"
+  ],
+  "id": 11
+ },
+ {
+  "title": "Demystifying Chains, Trees, and Graphs of Thoughts",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 126,
+  "authors": "Maciej Besta, Florim Memedi, Zhenyu Zhang, Robert Gerstenberger, Guangyuan Piao, Nils Blach i in.",
+  "ideas": [
+   "Hubert Niewiadomski"
+  ],
+  "id": 12
+ },
+ {
+  "title": "Reasoning Language Models: A Blueprint",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 118,
+  "authors": "Maciej Besta, Julia Barth, Eric Schreiber, Ales Kubicek, Afonso Claudino Catarino, Robert Gerstenberger i in.",
+  "ideas": [
+   "Hubert Niewiadomski"
+  ],
+  "id": 13
+ },
+ {
+  "title": "Multi-Head RAG: Solving Multi-Aspect Problems with LLMs",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 51,
+  "authors": "Maciej Besta, Ales Kubicek, Robert Gerstenberger, Marcin Chrapek, Roman Niggli, Okanovic, Patrik i in.",
+  "ideas": [
+   "Hubert Niewiadomski"
+  ],
+  "id": 14
+ },
+ {
+  "title": "Affordable AI Assistants with Knowledge Graph of Thoughts",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 17,
+  "authors": "Maciej Besta, Lorenzo Paleari, Junyue Jiang, Robert Gerstenberger, You Wu, Jón Gunnar Hannesson i in.",
+  "ideas": [
+   "Hubert Niewiadomski"
+  ],
+  "id": 15
+ },
+ {
+  "title": "SAeUron: Interpretable Concept Unlearning in Diffusion Models with Sparse Autoencoders",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 109,
+  "authors": "Bartosz Cywiński, Kamil Deja",
+  "ideas": [
+   "Kamil Deja"
+  ],
+  "id": 16
+ },
+ {
+  "title": "There and Back Again: On the relation between Noise and Image Inversions in Diffusion Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 18,
+  "authors": "Łukasz Staniszewski, Łukasz Kuciński, Kamil Deja",
+  "ideas": [
+   "Kamil Deja",
+   "Łukasz Staniszewski"
+  ],
+  "id": 17
+ },
+ {
+  "title": "TADA! Tuning Audio Diffusion Models through Activation Steering",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 5,
+  "authors": "Łukasz Staniszewski, Katarzyna Zaleska, Mateusz Modrzejewski, Kamil Deja",
+  "ideas": [
+   "Kamil Deja",
+   "Łukasz Staniszewski"
+  ],
+  "id": 18
+ },
+ {
+  "title": "Attention, May I Have Your Decision? Localizing Generative Choices in Diffusion Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 2,
+  "authors": "Katarzyna Zaleska, Łukasz Popek, Monika Wysoczańska, Kamil Deja",
+  "ideas": [
+   "Kamil Deja"
+  ],
+  "id": 19
+ },
+ {
+  "title": "Think Before You Paint: Recursive Latent Reasoning for Diffusion Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Paweł Skierś, Małgorzata Grzanka, Wojciech Masarczyk, Jan-Willem van de Meent, Kamil Deja",
+  "ideas": [
+   "Kamil Deja"
+  ],
+  "id": 20
+ },
+ {
+  "title": "FoldSAE: Learning to Steer Protein Folding Through Sparse Representations",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 4,
+  "authors": "Wojciech Zarzecki, Paulina Szymczak, Ewa Szczurek, Kamil Deja",
+  "ideas": [
+   "Kamil Deja"
+  ],
+  "id": 21
+ },
+ {
+  "title": "Generative Diffusion Models for Fast Simulations of Particle Collisions at CERN",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 15,
+  "authors": "Mikołaj Kita, Jan Michal Dubinski, P. S. Rokita, Kamil Deja",
+  "ideas": [
+   "Kamil Deja"
+  ],
+  "id": 22
+ },
+ {
+  "title": "CNN-based transfer learning for forest aboveground biomass prediction from ALS point cloud tomography",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 17,
+  "authors": "Jannika Schäfer, Lukas Winiwarter, Hannah Weiser, Bernhard Höfle, Sebastian Schmidtlein, Jan Novotný i in.",
+  "ideas": [
+   "Krzysztof Stereńczak"
+  ],
+  "id": 23
+ },
+ {
+  "title": "A Central European tree species dataset of annotated terrestrial laser scanning point clouds - TreeScanPL10K",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 1,
+  "authors": "Krzysztof Stereńczak, Maksymilian Kulicki, Bartłomiej Kraszewski, Torana Arya Gasica, Krzysztof Mitelsztedt, Miłosz Mielcarek i in.",
+  "ideas": [
+   "Krzysztof Stereńczak",
+   "Elvis Tangwa",
+   "Grzegorz Krok",
+   "Torana Arya Gasica"
+  ],
+  "id": 24
+ },
+ {
+  "title": "The Two-Process Theory of Machine Self-Report",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 2,
+  "authors": "Hubert Plisiecki, Filip Chmielewski, Kacper Dudzic, Anna Sterna, Karolina Drożdż, Marcin Moskalewicz",
+  "ideas": [
+   "Marcin Moskalewicz"
+  ],
+  "id": 25
+ },
+ {
+  "title": "Phenomenological AI Phantoms: Stepping into the Psychotic Mind",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Karolina Drożdż, Kacper Dudzic, Marcin Moskalewicz, Anna Sterna",
+  "ideas": [
+   "Marcin Moskalewicz"
+  ],
+  "id": 26
+ },
+ {
+  "title": "How LLMs Respond to Escalating Delusions: Four Longitudinal Trajectories of Model Behavior",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Anna Sterna, Kacper Dudzic, Karolina Drożdż, Hubert Plisiecki, Marcin Rządeczka, Marcin Moskalewicz",
+  "ideas": [
+   "Marcin Moskalewicz",
+   "Anna Sterna",
+   "Hubert Plisiecki",
+   "Karolina Drożdż"
+  ],
+  "id": 27
+ },
+ {
+  "title": "Lost in Historical Time? A Polish History Matura Benchmark for Large Language Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Adrian Trzoss, Kacper Dudzic, Wiktor Werner, Marcin Moskalewicz",
+  "ideas": [
+   "Marcin Moskalewicz"
+  ],
+  "id": 28
+ },
+ {
+  "title": "Visual Stereotypes of Autism Spectrum in Janus-Pro-7B, DALL-E, Stable Diffusion, SDXL, FLUX, and Midjourney",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": null,
+  "authors": "Maciej Wodziński, Marcin Rządeczka, Anastazja Szuła, Kacper Dudzic, Marcin Moskalewicz",
+  "ideas": [
+   "Marcin Moskalewicz"
+  ],
+  "id": 29
+ },
+ {
+  "title": "The Efficacy of Conversational AI in Rectifying the Theory-of-Mind and Autonomy Biases: Comparative Analysis",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 49,
+  "authors": "Marcin Rządeczka, Anna Sterna, Julia Stolińska, Paulina Kaczyńska, Marcin Moskalewicz",
+  "ideas": [
+   "Marcin Moskalewicz",
+   "Julia Stolińska",
+   "Marcin Rządeczka"
+  ],
+  "id": 30
+ },
+ {
+  "title": "When AI Feels like Human: Anthropomorphism, Loneliness, and Problematic Use of Chatbots among School Teachers in Poland",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Maciej Ignatowski, Magdalena Duczmal, Marcin Moskalewicz",
+  "ideas": [
+   "Marcin Moskalewicz"
+  ],
+  "id": 31
+ },
+ {
+  "title": "A Cat-Like Robot Real-Time Learning to Run",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2009,
+  "cites": 48,
+  "authors": "Paweł Wawrzyński",
+  "ideas": [
+   "Paweł Wawrzyński"
+  ],
+  "id": 32
+ },
+ {
+  "title": "Learning to Control a 6-Degree-of-Freedom Walking Robot",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2007,
+  "cites": 28,
+  "authors": "Paweł Wawrzyński",
+  "ideas": [
+   "Paweł Wawrzyński"
+  ],
+  "id": 33
+ },
+ {
+  "title": "Predictive Control for Artificial Intelligence in Computer Games",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2008,
+  "cites": 5,
+  "authors": "Paweł Wawrzyński, Jarosław Arabas, Paweł Cichosz",
+  "ideas": [
+   "Paweł Wawrzyński"
+  ],
+  "id": 34
+ },
+ {
+  "title": "Numerosity Representation in InfoGAN: An Empirical Study",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2019,
+  "cites": 4,
+  "authors": "Andrea Zanetti, Alberto Testolin, Marco Zorzi, Paweł Wawrzyński",
+  "ideas": [
+   "Paweł Wawrzyński"
+  ],
+  "id": 35
+ },
+ {
+  "title": "SACn: Soft Actor-Critic with n-step Returns",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 2,
+  "authors": "Jakub Łyskawa, Jakub Lewandowski, Paweł Wawrzyński",
+  "ideas": [
+   "Paweł Wawrzyński"
+  ],
+  "id": 36
+ },
+ {
+  "title": "DCT-Conv: Coding filters in convolutional networks with Discrete Cosine Transform",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2020,
+  "cites": 18,
+  "authors": "Karol Cheinski, Paweł Wawrzyński",
+  "ideas": [
+   "Paweł Wawrzyński"
+  ],
+  "id": 37
+ },
+ {
+  "title": "No Train but Gain: Language Arithmetic for training-free Language Adapters enhancement",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 9,
+  "authors": "Mateusz Klimaszewski, Piotr Andruszkiewicz, Alexandra Birch",
+  "ideas": [
+   "Piotr Andruszkiewicz"
+  ],
+  "id": 38
+ },
+ {
+  "title": "Is a Document Educational or Just Wikipedia-Style? — Pitfalls of Classifier-Based Quality Filtering",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 5,
+  "authors": "Mateusz Klimaszewski, Piotr Andruszkiewicz",
+  "ideas": [
+   "Piotr Andruszkiewicz"
+  ],
+  "id": 39
+ },
+ {
+  "title": "SAMSEMO: New dataset for multilingual and multimodal emotion recognition",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 18,
+  "authors": "Paweł Bujnowski, Bartlomiej Kuzma, Bartłomiej Paziewski, Jacek Rutkowski, Joanna Marhula, Zuzanna Bordzicka i in.",
+  "ideas": [
+   "Piotr Andruszkiewicz"
+  ],
+  "id": 40
+ },
+ {
+  "title": "How Rich Are Mobile Rich Internet Applications?",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2011,
+  "cites": 2,
+  "authors": "Piotr Andruszkiewicz, Henryk Rybiński, Grzegorz Protaziuk, Marcin Gajda",
+  "ideas": [
+   "Piotr Andruszkiewicz"
+  ],
+  "id": 41
+ },
+ {
+  "title": "Scaling Laws for Fine-Grained Mixture of Experts",
+  "real": true,
+  "kind": "ideas",
+  "tier": 2,
+  "year": 2024,
+  "cites": 204,
+  "authors": "Jakub Krajewski, Jan Ludziejewski, Kamil Adamczewski, Maciej Pióro, Michał Krutul, Szymon Antoniak i in.",
+  "ideas": [
+   "Piotr Sankowski"
+  ],
+  "id": 42
+ },
+ {
+  "title": "Walking randomly, massively, and efficiently",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2020,
+  "cites": 45,
+  "authors": "Jakub Łącki, Slobodan Mitrović, Krzysztof Onak, Piotr Sankowski",
+  "ideas": [
+   "Piotr Sankowski"
+  ],
+  "id": 43
+ },
+ {
+  "title": "Online Bipartite Matching in Offline Time",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2014,
+  "cites": 81,
+  "authors": "Bartłomiej Bosek, Dariusz Leniowski, Piotr Sankowski, Anna Zych-Pawlewicz",
+  "ideas": [
+   "Piotr Sankowski"
+  ],
+  "id": 44
+ },
+ {
+  "title": "Optimal Dynamic Strings",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2018,
+  "cites": 82,
+  "authors": "Paweł Gawrychowski, Adam Karczmarz, Tomasz Kociumaka, Jakub Łącki, Piotr Sankowski",
+  "ideas": [
+   "Piotr Sankowski"
+  ],
+  "id": 45
+ },
+ {
+  "title": "Maximum Matchings via Gaussian Elimination",
+  "real": true,
+  "kind": "ideas",
+  "tier": 2,
+  "year": 2004,
+  "cites": 337,
+  "authors": "Marcin Mucha, Piotr Sankowski",
+  "ideas": [
+   "Piotr Sankowski"
+  ],
+  "id": 46
+ },
+ {
+  "title": "One Simple Trick to Fix Your Bayesian Neural Network",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2022,
+  "cites": 4,
+  "authors": "Piotr Tempczyk, Ksawery Smoczyński, Philip Smolenski-Jensen, Marek Cygan",
+  "ideas": [
+   "Piotr Tempczyk"
+  ],
+  "id": 47
+ },
+ {
+  "title": "Polite Teacher: Semi-Supervised Instance Segmentation With Mutual Learning and Pseudo-Label Thresholding",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 32,
+  "authors": "Dominik Filipiak, A Zapała, Piotr Tempczyk, Anna Fensel, Marek Cygan",
+  "ideas": [
+   "Piotr Tempczyk"
+  ],
+  "id": 48
+ },
+ {
+  "title": "Why We Need New Benchmarks for Local Intrinsic Dimension Estimation",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 2,
+  "authors": "Piotr Tempczyk, Dominik Filipiak, Łukasz Garncarek, Ksawery Smoczyński, Adam Kurpisz",
+  "ideas": [
+   "Piotr Tempczyk"
+  ],
+  "id": 49
+ },
+ {
+  "title": "A Wiener Process Perspective on Local Intrinsic Dimension Estimation Methods",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 4,
+  "authors": "Piotr Tempczyk, Łukasz Garncarek, Dominik Filipiak, Adam Kurpisz",
+  "ideas": [
+   "Piotr Tempczyk"
+  ],
+  "id": 50
+ },
+ {
+  "title": "Gaussian Splatting with NeRF-based color and opacity",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 61,
+  "authors": "Dawid Malarz, Weronika Smolak-Dyżewska, Jacek Tabor, Sławomir Tadeja, Przemysław Spurek",
+  "ideas": [
+   "Przemysław Spurek",
+   "Dawid Malarz",
+   "Weronika Smolak-Dyżewska"
+  ],
+  "id": 51
+ },
+ {
+  "title": "HyperShot: Few-Shot Learning by Kernel HyperNetworks",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2023,
+  "cites": 55,
+  "authors": "Marcin Sendera, Marcin Przewięźlikowski, Konrad Karanowski, Maciej Zięba, Jacek Tabor, Przemysław Spurek",
+  "ideas": [
+   "Przemysław Spurek"
+  ],
+  "id": 52
+ },
+ {
+  "title": "D-MiSo: Editing Dynamic 3D Scenes using Multi-Gaussians Soup",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 24,
+  "authors": "Joanna Waczyńska, Piotr Borycki, Joanna Kaleta, Sławomir Tadeja, Przemysław Spurek",
+  "ideas": [
+   "Przemysław Spurek"
+  ],
+  "id": 53
+ },
+ {
+  "title": "SVM with a neutral class",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2017,
+  "cites": 19,
+  "authors": "Marek Śmieja, Jacek Tabor, Przemysław Spurek",
+  "ideas": [
+   "Przemysław Spurek"
+  ],
+  "id": 54
+ },
+ {
+  "title": "As Good as It KAN Get: High-Fidelity Audio Representation",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 3,
+  "authors": "Patryk Marszałek, Maciej Rut, Piotr Kawa, Przemysław Spurek, Piotr Syga",
+  "ideas": [
+   "Przemysław Spurek"
+  ],
+  "id": 55
+ },
+ {
+  "title": "VeGaS: Video Gaussian Splatting",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 17,
+  "authors": "Weronika Smolak-Dyżewska, Dawid Malarz, Kornel Howil, Jan Kaczmarczyk, Marcin Mazur, Przemysław Spurek",
+  "ideas": [
+   "Przemysław Spurek",
+   "Dawid Malarz"
+  ],
+  "id": 56
+ },
+ {
+  "title": "QuantumGS: Quantum Encoding Framework for Gaussian Splatting",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Grzegorz Wilczyński, Rafał Tobiasz, Paweł Góra, Marcin Mazur, Przemysław Spurek",
+  "ideas": [
+   "Przemysław Spurek",
+   "Grzegorz Wilczyński",
+   "Rafał Tobiasz"
+  ],
+  "id": 57
+ },
+ {
+  "title": "HuSc3D: Human Sculpture Dataset for 3D Object Reconstruction",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 1,
+  "authors": "Weronika Smolak-Dyżewska, Dawid Malarz, Grzegorz Wilczyński, Rafał Tobiasz, Joanna Waczyńska, Piotr Borycki i in.",
+  "ideas": [
+   "Przemysław Spurek",
+   "Dawid Malarz",
+   "Grzegorz Wilczyński",
+   "Joanna Waczyńska",
+   "Piotr Borycki",
+   "Rafał Tobiasz"
+  ],
+  "id": 58
+ },
+ {
+  "title": "FaceParts: Segmentation and Editing of Gaussian Splatting Avatars",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Tymoteusz Dolega, Julia Farganus, Dominik Galus, Mikołaj Czachorowski, Piotr Syga, Przemysław Spurek",
+  "ideas": [
+   "Przemysław Spurek"
+  ],
+  "id": 59
+ },
+ {
+  "title": "RaySplats: Ray Tracing Based Gaussian Splatting",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 27,
+  "authors": "Krzysztof Byrski, Marcin Mazur, Jacek Tabor, Tadeusz Dziarmaga, Marcin Kądziołka, Dawid Baran i in.",
+  "ideas": [
+   "Przemysław Spurek"
+  ],
+  "id": 60
+ },
+ {
+  "title": "Processing of missing data by neural networks",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2018,
+  "cites": 138,
+  "authors": "Marek Śmieja, Łukasz Struski, Jacek Tabor, Bartosz Zieliński, Przemysław Spurek",
+  "ideas": [
+   "Przemysław Spurek"
+  ],
+  "id": 61
+ },
+ {
+  "title": "Hiding individuals and communities in a social network",
+  "real": true,
+  "kind": "ideas",
+  "tier": 2,
+  "year": 2018,
+  "cites": 338,
+  "authors": "Marcin Waniek, Tomasz Michalak, Michael J. Wooldridge, Talal Rahwan",
+  "ideas": [
+   "Tomasz Michalak"
+  ],
+  "id": 62
+ },
+ {
+  "title": "Defeating Terrorist Networks with Game Theory",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2015,
+  "cites": 37,
+  "authors": "Tomasz Michalak, Talal Rahwan, Oskar Skibski, Michael Wooldridge",
+  "ideas": [
+   "Tomasz Michalak"
+  ],
+  "id": 63
+ },
+ {
+  "title": "How to Hide One’s Relationships from Link Prediction Algorithms",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2019,
+  "cites": 45,
+  "authors": "Marcin Waniek, Kai Zhou, Yevgeniy Vorobeychik, Esteban Moro, Tomasz Michalak, Talal Rahwan",
+  "ideas": [
+   "Tomasz Michalak"
+  ],
+  "id": 64
+ },
+ {
+  "title": "Using the Shapley Value to Analyze Algorithm Portfolios",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2016,
+  "cites": 31,
+  "authors": "Alexandre Fréchette, Lars Kotthoff, Tomasz Michalak, Talal Rahwan, Holger H. Hoos, Kevin Leyton‐Brown",
+  "ideas": [
+   "Tomasz Michalak"
+  ],
+  "id": 65
+ },
+ {
+  "title": "Efficient Computation of the Shapley Value for Game-Theoretic Network Centrality",
+  "real": true,
+  "kind": "ideas",
+  "tier": 2,
+  "year": 2013,
+  "cites": 232,
+  "authors": "Tomasz Michalak, K. V. Aadithya, P. L. Szczepanski, Balaraman Ravindran, Nicholas R. Jennings",
+  "ideas": [
+   "Tomasz Michalak"
+  ],
+  "id": 66
+ },
+ {
+  "title": "On Stealing Graph Neural Network Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 2,
+  "authors": "Marcin Podhajski, Jan Michal Dubinski, Franziska Boenisch, Adam Dziedzic, Agnieszka Pręgowska, Tomasz Michalak",
+  "ideas": [
+   "Tomasz Michalak"
+  ],
+  "id": 67
+ },
+ {
+  "title": "BRIEF: Computing a Local Binary Descriptor Very Fast",
+  "real": true,
+  "kind": "ideas",
+  "tier": 2,
+  "year": 2011,
+  "cites": 896,
+  "authors": "Michael Calonder, Vincent Lepetit, Mustafa Özuysal, Tomasz Trzciński, Christoph Strecha, Pascal Fua",
+  "ideas": [
+   "Tomasz Trzciński"
+  ],
+  "id": 68
+ },
+ {
+  "title": "CLIP-DINOiser: Teaching CLIP a Few DINO Tricks for Open-Vocabulary Semantic Segmentation",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 161,
+  "authors": "Monika Wysoczańska, Oriane Siméoni, Michaël Ramamonjisoa, Andrei Bursuc, Tomasz Trzciński, Patrick Pérez",
+  "ideas": [
+   "Tomasz Trzciński"
+  ],
+  "id": 69
+ },
+ {
+  "title": "Overestimation, Overfitting, and Plasticity in Actor-Critic: the Bitter Lesson of Reinforcement Learning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 70,
+  "authors": "Michal Nauman, Michał Bortkiewicz, Piotr Miłoś, Tomasz Trzciński, Mateusz Ostaszewski, Marek Cygan",
+  "ideas": [
+   "Tomasz Trzciński"
+  ],
+  "id": 70
+ },
+ {
+  "title": "Divide and not forget: Ensemble of selectively trained experts in Continual Learning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 70,
+  "authors": "Grzegorz Rypeść, Sebastian Cygert, Valeriya Khan, Tomasz Trzciński, Bartosz Zieliński, Bartłomiej Twardowski",
+  "ideas": [
+   "Bartłomiej Twardowski",
+   "Tomasz Trzciński"
+  ],
+  "id": 71
+ },
+ {
+  "title": "I Know How You Feel: Emotion Recognition with Facial Landmarks",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2018,
+  "cites": 65,
+  "authors": "Ivona Tautkutė, Tomasz Trzciński, Adam Bielski",
+  "ideas": [
+   "Tomasz Trzciński"
+  ],
+  "id": 72
+ },
+ {
+  "title": "MAGMAX: Leveraging Model Merging for Seamless Continual Learning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 109,
+  "authors": "Daniel Marczak, Bartłomiej Twardowski, Tomasz Trzciński, Sebastian Cygert",
+  "ideas": [
+   "Bartłomiej Twardowski",
+   "Tomasz Trzciński",
+   "Daniel Marczak",
+   "Sebastian Cygert"
+  ],
+  "id": 73
+ },
+ {
+  "title": "CLIP-DIY: CLIP Dense Inference Yields Open-Vocabulary Semantic Segmentation For-Free",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 61,
+  "authors": "Monika Wysoczańska, Michaël Ramamonjisoa, Tomasz Trzciński, Oriane Siméoni",
+  "ideas": [
+   "Tomasz Trzciński"
+  ],
+  "id": 74
+ },
+ {
+  "title": "Predicting Popularity of Online Videos Using Support Vector Regression",
+  "real": true,
+  "kind": "ideas",
+  "tier": 2,
+  "year": 2017,
+  "cites": 210,
+  "authors": "Tomasz Trzciński, P. S. Rokita",
+  "ideas": [
+   "Tomasz Trzciński"
+  ],
+  "id": 75
+ },
+ {
+  "title": "Tight Arms Race: Overview of Current Malware Threats and Trends in Their Detection",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2020,
+  "cites": 192,
+  "authors": "Luca Caviglione, Michał Choraś, Igino Corona, Artur Janicki, Wojciech Mazurczyk, Marek Pawlicki i in.",
+  "ideas": [
+   "Wojciech Mazurczyk"
+  ],
+  "id": 76
+ },
+ {
+  "title": "Steganography of VoIP Streams",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2008,
+  "cites": 145,
+  "authors": "Wojciech Mazurczyk, Krzysztof Szczypiorski",
+  "ideas": [
+   "Wojciech Mazurczyk"
+  ],
+  "id": 77
+ },
+ {
+  "title": "Seeing the Unseen: Revealing Mobile Malware Hidden Communications via Energy Consumption and Artificial Intelligence",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2015,
+  "cites": 145,
+  "authors": "Luca Caviglione, Mauro Gaggero, Jean-François Lalande, Wojciech Mazurczyk, Marcin Urbanski",
+  "ideas": [
+   "Wojciech Mazurczyk"
+  ],
+  "id": 78
+ },
+ {
+  "title": "Asymmetric Resource Constrained Decoding for Lightweight Linguistic Steganography in Causal LLMs",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Paweł Moszczyński, Szymon Tokarski, Jakub Nowakowski, Wojciech Mazurczyk",
+  "ideas": [
+   "Wojciech Mazurczyk"
+  ],
+  "id": 79
+ },
+ {
+  "title": "Methodology for Systematic Security Testing of LLM-based Applications",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Dawid Nastaj, Wojciech Mazurczyk",
+  "ideas": [
+   "Wojciech Mazurczyk"
+  ],
+  "id": 80
+ },
+ {
+  "title": "Severity is not exploitability: A simple taxonomy and context score for better CVE triage",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 1,
+  "authors": "Grzegorz Siewruk, Tomasz Bondaruk",
+  "ideas": [
+   "Grzegorz Siewruk",
+   "Tomasz Bondaruk"
+  ],
+  "id": 81
+ },
+ {
+  "title": "Automatic generation of graphical game assets using GAN",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2021,
+  "cites": 29,
+  "authors": "Rafal Karp, Żaneta Świderska-Chadaj",
+  "ideas": [
+   "Żaneta Świderska-Chadaj"
+  ],
+  "id": 82
+ },
+ {
+  "title": "Guitar Segmentation in RGB Images Using Convolutional Neural Networks",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2020,
+  "cites": 5,
+  "authors": "Ilaria Tono, Jaime Gallego, Żaneta Świderska-Chadaj, Mel Slater",
+  "ideas": [
+   "Żaneta Świderska-Chadaj"
+  ],
+  "id": 83
+ },
+ {
+  "title": "Learning to detect lymphocytes in immunohistochemistry with deep learning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2019,
+  "cites": 186,
+  "authors": "Żaneta Świderska-Chadaj, Hans Pinckaers, Mart van Rijthoven, Maschenka C. A. Balkenhol, Margarita Melnikova, Oscar G. F. Geessink i in.",
+  "ideas": [
+   "Żaneta Świderska-Chadaj"
+  ],
+  "id": 84
+ },
+ {
+  "title": "SlideGuard: WSI Artifact Detection Benchmark",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 1,
+  "authors": "Gabriela Kaczmarek, Zuzanna Krawczyk, Mateusz Miller, Adam Krawczyk, Małgorzata Sokół, Martyna Przybylska i in.",
+  "ideas": [
+   "Żaneta Świderska-Chadaj",
+   "Gabriela Kaczmarek",
+   "Martyna Przybylska",
+   "Mateusz Miller",
+   "Małgorzata Sokół",
+   "Zuzanna Krawczyk"
+  ],
+  "id": 85
+ },
+ {
+  "title": "Universal Properties of Activation Sparsity in Modern Large Language Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 10,
+  "authors": "Filip Szatkowski, Patryk Będkowski, Alessio Devoto, Jan Dubiński, Pasquale Minervini, Mikołaj Piórczyński i in.",
+  "ideas": [
+   "Filip Szatkowski"
+  ],
+  "id": 86
+ },
+ {
+  "title": "The GATTACA Framework: Graph Neural Network-Based Reinforcement Learning for Controlling Biological Networks",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 1,
+  "authors": "Andrzej Mizera, Jakub Zarzycki",
+  "ideas": [
+   "Andrzej Mizera",
+   "Jakub Zarzycki"
+  ],
+  "id": 87
+ },
+ {
+  "title": "Optimizer Choice Matters For The Emergence of Neural Collapse",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": "Jim Zhao, Tin Sum Cheng, Wojciech Masarczyk, Aurelien Lucchi",
+  "ideas": [
+   "Wojciech Masarczyk"
+  ],
+  "id": 88
+ },
+ {
+  "title": "Activity is in the Activations: Inference-Time Steering of Peptide Models for Antimicrobial Design",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Grzegorz Siudak, Paulina Szymczak, Ewa Szczurek, Kamil Deja",
+  "ideas": [
+   "Kamil Deja"
+  ],
+  "id": 89
+ },
+ {
+  "title": "Adapt & Align: Continual Learning with Generative Models’ Latent Space Alignment",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 2,
+  "authors": "Kamil Deja, Bartosz Cywiński, Jan Rybarczyk, Tomasz Trzciński",
+  "ideas": [
+   "Kamil Deja",
+   "Tomasz Trzciński"
+  ],
+  "id": 90
+ },
+ {
+  "title": "ExpertSim: Fast Particle Detector Simulation Using Mixture-of-Generative-Experts",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 1,
+  "authors": "Patryk Będkowski, Jan Michal Dubinski, Filip Szatkowski, Kamil Deja, P. S. Rokita, Tomasz Trzciński",
+  "ideas": [
+   "Kamil Deja",
+   "Tomasz Trzciński"
+  ],
+  "id": 91
+ },
+ {
+  "title": "UnHype: CLIP-Guided Hypernetworks for Dynamic LoRA Unlearning",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": "Piotr Wójcik, Maksym Petrenko, Wojciech Gromski, Przemysław Spurek, Maciej Zieba",
+  "ideas": [
+   "Przemysław Spurek"
+  ],
+  "id": 92
+ },
+ {
+  "title": "GUIDE: Guidance-Based Incremental Learning with Diffusion Models",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 10,
+  "authors": "Bartosz Cywiński, Kamil Deja, Tomasz Trzciński, Bartłomiej Twardowski, Łukasz Kuciński",
+  "ideas": [
+   "Bartłomiej Twardowski",
+   "Kamil Deja",
+   "Tomasz Trzciński"
+  ],
+  "id": 93
+ },
+ {
+  "title": "Online Continual Learning with Dynamic Label Hierarchies",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 1,
+  "authors": "Xinrui Wang, Shao-Yuan Li, Bartłomiej Twardowski, Alexandra Gomez-Villa, Songcan Chen",
+  "ideas": [
+   "Bartłomiej Twardowski"
+  ],
+  "id": 94
+ },
+ {
+  "title": "One Policy to Run Them All: an End-to-end Learning Approach to Multi-Embodiment Locomotion",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2025,
+  "cites": 82,
+  "authors": "Nico Bohlinger, Grzegorz Czechmanowski, Maciej Krupka, Piotr Kicki, Krzysztof Walas, Jan Peters i in.",
+  "ideas": [
+   "Grzegorz Czechmanowski",
+   "Krzysztof Walas",
+   "Piotr Kicki"
+  ],
+  "id": 95
+ },
+ {
+  "title": "Secret Sharing with Snitching",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2024,
+  "cites": 20,
+  "authors": "Stefan Dziembowski, Sebastian Faust, Tomasz Lizurej, Marcin Mielniczuk",
+  "ideas": [
+   "Stefan Dziembowski"
+  ],
+  "id": 96
+ },
+ {
+  "title": "Deepfakes: current and future trends",
+  "real": true,
+  "kind": "ideas",
+  "tier": 2,
+  "year": 2024,
+  "cites": 225,
+  "authors": "Ángel Fernández Gambín, Anis Yazidi, Athanasios V. Vasilakos, Hårek Haugerud, Youcef Djenouri",
+  "ideas": [
+   "Youcef Djenouri"
+  ],
+  "id": 97
+ },
+ {
+  "title": "Entity tracking emerges in sub-billion parameter language models and exceeds human performance in naturalistic narratives",
+  "real": true,
+  "kind": "ideas",
+  "tier": 3,
+  "year": 2026,
+  "cites": 0,
+  "authors": "Karolina Drożdż, Micha Heilbron",
+  "ideas": [
+   "Karolina Drożdż"
+  ],
+  "id": 98
+ },
+ {
+  "title": "Attention Is All You Need",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2017,
+  "cites": 128317,
+  "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar i in.",
+  "id": 99
+ },
+ {
+  "title": "Deep Residual Learning for Image Recognition",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2016,
+  "cites": 290774,
+  "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren i in.",
+  "id": 100
+ },
+ {
+  "title": "Adam: A Method for Stochastic Optimization",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2015,
+  "cites": 138022,
+  "authors": "D.P. Kingma, L.J. Ba",
+  "id": 101
+ },
+ {
+  "title": "Generative Adversarial Networks",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2020,
+  "cites": 22783,
+  "authors": "Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza i in.",
+  "id": 102
+ },
+ {
+  "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2019,
+  "cites": 96547,
+  "authors": "Jacob Devlin, Ming-Wei Chang, Kenton Lee i in.",
+  "id": 103
+ },
+ {
+  "title": "Language Models are Few-Shot Learners",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2020,
+  "cites": 62223,
+  "authors": "Brown, Tom B., Benjamin Mann, Nick Ryder i in.",
+  "id": 104
+ },
+ {
+  "title": "You Only Look Once: Unified, Real-Time Object Detection",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2016,
+  "cites": 68351,
+  "authors": "Joseph Redmon, Santosh Divvala, Ross Girshick i in.",
+  "id": 105
+ },
+ {
+  "title": "Distilling the Knowledge in a Neural Network",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2015,
+  "cites": 31291,
+  "authors": "Geoffrey E. Hinton, Oriol Vinyals, Dean, Jeff i in.",
+  "id": 106
+ },
+ {
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2020,
+  "cites": 72135,
+  "authors": "Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov i in.",
+  "id": 107
+ },
+ {
+  "title": "Auto-Encoding Variational Bayes",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2013,
+  "cites": 47758,
+  "authors": "Diederik P. Kingma, Max Welling",
+  "id": 108
+ },
+ {
+  "title": "Denoising Diffusion Probabilistic Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2020,
+  "cites": 21000,
+  "authors": "Jonathan Ho, Ajay Jain, Pieter Abbeel i in.",
+  "id": 109
+ },
+ {
+  "title": "Playing Atari with Deep Reinforcement Learning",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2013,
+  "cites": 17529,
+  "authors": "Volodymyr Mnih, Koray Kavukcuoglu, David Silver i in.",
+  "id": 110
+ },
+ {
+  "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2015,
+  "cites": 42619,
+  "authors": "Sergey Ioffe, Christian Szegedy",
+  "id": 111
+ },
+ {
+  "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2014,
+  "cites": 27765,
+  "authors": "Dzmitry Bahdanau, Kyunghyun Cho, Yoshua Bengio i in.",
+  "id": 112
+ },
+ {
+  "title": "Efficient Estimation of Word Representations in Vector Space",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2013,
+  "cites": 44797,
+  "authors": "Tomáš Mikolov, Kai Chen, Greg S. Corrado i in.",
+  "id": 113
+ },
+ {
+  "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2015,
+  "cites": 117817,
+  "authors": "Olaf Ronneberger, Philipp Fischer, Thomas Brox i in.",
+  "id": 114
+ },
+ {
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2022,
+  "cites": 39245,
+  "authors": "J. Edward Hu, Yelong Shen, Phillip Wallis i in.",
+  "id": 115
+ },
+ {
+  "title": "LLaMA: Open and Efficient Foundation Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2023,
+  "cites": 30131,
+  "authors": "Hugo Touvron, Thibaut Lavril, Gautier Izacard i in.",
+  "id": 116
+ },
+ {
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2022,
+  "cites": 40465,
+  "authors": "Jason Wei, Xuezhi Wang, Dale Schuurmans i in.",
+  "id": 117
+ },
+ {
+  "title": "Training language models to follow instructions with human feedback",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2022,
+  "cites": 22604,
+  "authors": "Long Ouyang, Jeffrey Wu, Xu Jiang i in.",
+  "id": 118
+ },
+ {
+  "title": "Proximal Policy Optimization Algorithms",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2017,
+  "cites": 41381,
+  "authors": "John Schulman, Filip Wolski, Prafulla Dhariwal i in.",
+  "id": 119
+ },
+ {
+  "title": "Learning Transferable Visual Models From Natural Language Supervision",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2021,
+  "cites": 65042,
+  "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy i in.",
+  "id": 120
+ },
+ {
+  "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2022,
+  "cites": 38191,
+  "authors": "Robin Rombach, Andreas Blattmann, Dominik Lorenz i in.",
+  "id": 121
+ },
+ {
+  "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2018,
+  "cites": 3391,
+  "authors": "Jonathan Frankle, Michael Carbin",
+  "id": 122
+ },
+ {
+  "title": "Neural Ordinary Differential Equations",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2018,
+  "cites": 8226,
+  "authors": "Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt i in.",
+  "id": 123
+ },
+ {
+  "title": "Hopfield Networks is All You Need",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2021,
+  "cites": 1094,
+  "authors": "Hubert Ramsauer, Bernhard Schäfl, Johannes M. Lehner i in.",
+  "id": 124
+ },
+ {
+  "title": "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2022,
+  "cites": 1046,
+  "authors": "Alethea Power, Yuri Burda, Harri Edwards i in.",
+  "id": 125
+ },
+ {
+  "title": "Deep Double Descent: Where Bigger Models and More Data Hurt",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2021,
+  "cites": 1123,
+  "authors": "Preetum Nakkiran, Gal Kaplun, Yamini Bansal i in.",
+  "id": 126
+ },
+ {
+  "title": "Pay Attention to MLPs",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2021,
+  "cites": 666,
+  "authors": "Hanxiao Liu, Dai, Zihang, David R. So i in.",
+  "id": 127
+ },
+ {
+  "title": "MLP-Mixer: An all-MLP Architecture for Vision",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2021,
+  "cites": 4394,
+  "authors": "Ilya Tolstikhin, Neil Houlsby, Alexander Kolesnikov i in.",
+  "id": 128
+ },
+ {
+  "title": "Textbooks Are All You Need",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 1485,
+  "authors": "Suriya Gunasekar, Zhang, Yi, Jyoti Aneja i in.",
+  "id": 129
+ },
+ {
+  "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 1190,
+  "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo i in.",
+  "id": 130
+ },
+ {
+  "title": "Sparks of Artificial General Intelligence: Early experiments with GPT-4",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2023,
+  "cites": 7035,
+  "authors": "Sébastien Bubeck, Varun Chandrasekaran, Ronen Eldan i in.",
+  "id": 131
+ },
+ {
+  "title": "Vision Transformers Need Registers",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 1427,
+  "authors": "Timothée Darcet, Maxime Oquab, Julien Mairal i in.",
+  "id": 132
+ },
+ {
+  "title": "Lost in the Middle: How Language Models Use Long Contexts",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2024,
+  "cites": 7270,
+  "authors": "Nelson F. Liu, Kevin Lin, John Hewitt i in.",
+  "id": 133
+ },
+ {
+  "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2023,
+  "cites": 8806,
+  "authors": "Shunyu Yao, Dian Yu, Jeffrey Zhao i in.",
+  "id": 134
+ },
+ {
+  "title": "Who's Harry Potter? Approximate Unlearning in LLMs",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 521,
+  "authors": "Ronen Eldan, Mark Russinovich",
+  "id": 135
+ },
+ {
+  "title": "The Reversal Curse: LLMs trained on \"A is B\" fail to learn \"B is A\"",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 518,
+  "authors": "Berglund, Lukas, Meg Tong, Max Kaufmann i in.",
+  "id": 136
+ },
+ {
+  "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 1020,
+  "authors": "Evan Hubinger, Carson Denison, Jesse Mu i in.",
+  "id": 137
+ },
+ {
+  "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2023,
+  "cites": 8666,
+  "authors": "Tim Dettmers, Artidoro Pagnoni, Ari Holtzman i in.",
+  "id": 138
+ },
+ {
+  "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2023,
+  "cites": 8420,
+  "authors": "Timo Schick, Jane Dwivedi-Yu, Roberto Dessì i in.",
+  "id": 139
+ },
+ {
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2023,
+  "cites": 12914,
+  "authors": "Rafael Rafailov, Archit Sharma, Eric Mitchell i in.",
+  "id": 140
+ },
+ {
+  "title": "KAN: Kolmogorov-Arnold Networks",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2025,
+  "cites": 4893,
+  "authors": "Ziming Liu, Yixuan Wang, Sachin Vaidya i in.",
+  "id": 141
+ },
+ {
+  "title": "Cramming: Training a Language Model on a Single GPU in One Day",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 126,
+  "authors": "Jonas Geiping, Tom Goldstein",
+  "id": 142
+ },
+ {
+  "title": "Hungry Hungry Hippos: Towards Language Modeling with State Space Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 930,
+  "authors": "Daniel Y. Fu, Tri Dao, Khaled Kamal Saab i in.",
+  "id": 143
+ },
+ {
+  "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2023,
+  "cites": 13514,
+  "authors": "Albert Gu, Tri Dao",
+  "id": 144
+ },
+ {
+  "title": "Training Compute-Optimal Large Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2022,
+  "cites": 7149,
+  "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch i in.",
+  "id": 145
+ },
+ {
+  "title": "Large Language Models are Zero-Shot Reasoners",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2022,
+  "cites": 10416,
+  "authors": "Takeshi Kojima, Shixiang Gu, Machel Reid i in.",
+  "id": 146
+ },
+ {
+  "title": "Frustratingly Easy Domain Adaptation",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2009,
+  "cites": 884,
+  "authors": "Hal Daumé",
+  "id": 147
+ },
+ {
+  "title": "Do Transformers Really Perform Bad for Graph Representation?",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2021,
+  "cites": 545,
+  "authors": "Chengxuan Ying, Tianle Cai, Shengjie Luo i in.",
+  "id": 148
+ },
+ {
+  "title": "Bag of Tricks for Efficient Text Classification",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2017,
+  "cites": 6753,
+  "authors": "Armand Joulin, Édouard Grave, Piotr Bojanowski i in.",
+  "id": 149
+ },
+ {
+  "title": "One Model To Learn Them All",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2017,
+  "cites": 431,
+  "authors": "Łukasz Kaiser, Aidan N. Gomez, Noam Shazeer i in.",
+  "id": 150
+ },
+ {
+  "title": "Stop Regressing: Training Value Functions via Classification for Scalable Deep RL",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 195,
+  "authors": "Jesse Farebrother, Jordi Orbay, Quan Vuong i in.",
+  "id": 151
+ },
+ {
+  "title": "Not All Tokens Are What You Need for Pretraining",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 132,
+  "authors": "Zhenghao Lin, Zhibin Gou, Yeyun Gong i in.",
+  "id": 152
+ },
+ {
+  "title": "Gorilla: Large Language Model Connected with Massive APIs",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 2212,
+  "authors": "Shishir G. Patil, Tianjun Zhang, Xin Wang i in.",
+  "id": 153
+ },
+ {
+  "title": "Segment Anything",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2023,
+  "cites": 19781,
+  "authors": "Alexander Kirillov, Eric Mintun, Nikhila Ravi i in.",
+  "id": 154
+ },
+ {
+  "title": "Scaling Laws for Neural Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2020,
+  "cites": 12827,
+  "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan i in.",
+  "id": 155
+ },
+ {
+  "title": "Constitutional AI: Harmlessness from AI Feedback",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2022,
+  "cites": 6332,
+  "authors": "Bai, Yuntao, Saurav Kadavath, Sandipan Kundu i in.",
+  "id": 156
+ },
+ {
+  "title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2018,
+  "cites": 2994,
+  "authors": "Jacot, Arthur, Franck Gabriel, Clément Hongler i in.",
+  "id": 157
+ },
+ {
+  "title": "Understanding deep learning requires rethinking generalization",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2016,
+  "cites": 4957,
+  "authors": "Chiyuan Zhang, Samy Bengio, Moritz Hardt i in.",
+  "id": 158
+ },
+ {
+  "title": "Intriguing properties of neural networks",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2013,
+  "cites": 17954,
+  "authors": "Christian Szegedy, Wojciech Zaremba, Ilya Sutskever i in.",
+  "id": 159
+ },
+ {
+  "title": "Explaining and Harnessing Adversarial Examples",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2014,
+  "cites": 25522,
+  "authors": "Ian Goodfellow, Jonathon Shlens, Christian Szegedy i in.",
+  "id": 160
+ },
+ {
+  "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2014,
+  "cites": 51927,
+  "authors": "Nitish Srivastava, Geoffrey E. Hinton, Alex Krizhevsky i in.",
+  "id": 161
+ },
+ {
+  "title": "Mastering the game of Go without human knowledge",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2017,
+  "cites": 13093,
+  "authors": "David Silver, Julian Schrittwieser, Karen Simonyan i in.",
+  "id": 162
+ },
+ {
+  "title": "Deep Learning Scaling is Predictable, Empirically",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2017,
+  "cites": 1622,
+  "authors": "Joel Hestness, Sharan Narang, Newsha Ardalani i in.",
+  "id": 163
+ },
+ {
+  "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2023,
+  "cites": 5024,
+  "authors": "Andy Zou, Zi Wang, Nicholas Carlini i in.",
+  "id": 164
+ },
+ {
+  "title": "Jailbroken: How Does LLM Safety Training Fail?",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 2925,
+  "authors": "Alexander Wei, Nika Haghtalab, Jacob Steinhardt i in.",
+  "id": 165
+ },
+ {
+  "title": "Model Soups: Averaging Weights of Multiple Fine-tuned Models Improves Accuracy without Increasing Inference Time",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2022,
+  "cites": 2183,
+  "authors": "Mitchell Wortsman, Gabriel Ilharco, Samir Yitzhak Gadre i in.",
+  "id": 166
+ },
+ {
+  "title": "Language Models (Mostly) Know What They Know",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2022,
+  "cites": 3461,
+  "authors": "Saurav Kadavath, Tom Conerly, Amanda Askell i in.",
+  "id": 167
+ },
+ {
+  "title": "Self-Rewarding Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 1280,
+  "authors": "Weizhe Yuan, Richard Yuanzhe Pang, Kyunghyun Cho i in.",
+  "id": 168
+ },
+ {
+  "title": "The Platonic Representation Hypothesis",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 538,
+  "authors": "Minyoung Huh, Brian Cheung, Wang, Tongzhou i in.",
+  "id": 169
+ },
+ {
+  "title": "Are Sixteen Heads Really Better than One?",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2019,
+  "cites": 1601,
+  "authors": "Paul Michel, Omer Levy, Graham Neubig i in.",
+  "id": 170
+ },
+ {
+  "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2021,
+  "cites": 15696,
+  "authors": "Emily M. Bender, Timnit Gebru, Angelina McMillan-Major i in.",
+  "id": 171
+ },
+ {
+  "title": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 1408,
+  "authors": "Freda Shi, Xinyun Chen, Kanishka Misra i in.",
+  "id": 172
+ },
+ {
+  "title": "Shortcut Learning in Deep Neural Networks",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2020,
+  "cites": 4923,
+  "authors": "Robert Geirhos, Jörn-Henrik Jacobsen, Claudio Michaelis i in.",
+  "id": 173
+ },
+ {
+  "title": "Rethinking the Inception Architecture for Computer Vision",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2016,
+  "cites": 38345,
+  "authors": "Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe i in.",
+  "id": 174
+ },
+ {
+  "title": "ImageNet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2018,
+  "cites": 3361,
+  "authors": "Robert Geirhos, Patricia Rubisch, Claudio Michaelis i in.",
+  "id": 175
+ },
+ {
+  "title": "Why Should I Trust You?: Explaining the Predictions of Any Classifier",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2016,
+  "cites": 29044,
+  "authors": "Marco Túlio Ribeiro, Sameer Singh, Carlos Guestrin i in.",
+  "id": 176
+ },
+ {
+  "title": "Deep Image Prior",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2018,
+  "cites": 3037,
+  "authors": "Victor Lempitsky, Andrea Vedaldi, Dmitry Ulyanov i in.",
+  "id": 177
+ },
+ {
+  "title": "Everybody Dance Now",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2019,
+  "cites": 930,
+  "authors": "Caroline Chan, Shiry Ginosar, Tinghui Zhou i in.",
+  "id": 178
+ },
+ {
+  "title": "Pix2seq: A Language Modeling Framework for Object Detection",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2022,
+  "cites": 530,
+  "authors": "Ting Chen, Saxena, Saurabh, Lala Li i in.",
+  "id": 179
+ },
+ {
+  "title": "Is Space-Time Attention All You Need for Video Understanding?",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2021,
+  "cites": 4125,
+  "authors": "Gedas Bertasius, Heng Wang, Lorenzo Torresani i in.",
+  "id": 180
+ },
+ {
+  "title": "GPT-4 Technical Report",
+  "real": true,
+  "kind": "famous",
+  "tier": 1,
+  "year": 2023,
+  "cites": 57378,
+  "authors": "OpenAI, Achiam, Josh, Adler, Steven i in.",
+  "id": 181
+ },
+ {
+  "title": "Scaling Instruction-Finetuned Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2022,
+  "cites": 6103,
+  "authors": "Hyung Won Chung, Le Hou, Shayne Longpre i in.",
+  "id": 182
+ },
+ {
+  "title": "Emergent Abilities of Large Language Models",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2022,
+  "cites": 6840,
+  "authors": "Wei, Jason, Yi Tay, Rishi Bommasani i in.",
+  "id": 183
+ },
+ {
+  "title": "In-context Learning and Induction Heads",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2022,
+  "cites": 2153,
+  "authors": "Catherine Olsson, Nelson Elhage, Neel Nanda i in.",
+  "id": 184
+ },
+ {
+  "title": "Measuring Massive Multitask Language Understanding",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2020,
+  "cites": 6632,
+  "authors": "Dan Hendrycks, Collin Burns, Steven Basart i in.",
+  "id": 185
+ },
+ {
+  "title": "Taking AI Welfare Seriously",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 283,
+  "authors": "Long, Robert, Jeff Sebo, Patrick Butlin i in.",
+  "id": 186
+ },
+ {
+  "title": "Alignment faking in large language models",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 916,
+  "authors": "Ryan Greenblatt, Carson Denison, Wright, Benjamin i in.",
+  "id": 187
+ },
+ {
+  "title": "Frontier Models are Capable of In-context Scheming",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 594,
+  "authors": "Alexander Meinke, Bronson Schoen, Jérémy Scheurer i in.",
+  "id": 188
+ },
+ {
+  "title": "s1: Simple test-time scaling",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2025,
+  "cites": 2012,
+  "authors": "Niklas Muennighoff, Zitong Yang, Weijia Shi i in.",
+  "id": 189
+ },
+ {
+  "title": "The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2025,
+  "cites": 625,
+  "authors": "Parshin Shojaee, Iman Mirzadeh, Keivan Alizadeh i in.",
+  "id": 190
+ },
+ {
+  "title": "Lazy Layers to Make Fine-Tuned Diffusion Models More Traceable",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 5,
+  "authors": "Haozhe Liu, Wentian Zhang, Bing Li i in.",
+  "id": 191
+ },
+ {
+  "title": "What Matters in Transformers? Not All Attention Is Needed",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2024,
+  "cites": 132,
+  "authors": "Shwai He, Guoheng Sun, Zheyu Shen i in.",
+  "id": 192
+ },
+ {
+  "title": "The Curse of Recursion: Training on Generated Data Makes Models Forget",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 900,
+  "authors": "Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao i in.",
+  "id": 193
+ },
+ {
+  "title": "Let's Verify Step by Step",
+  "real": true,
+  "kind": "famous",
+  "tier": 3,
+  "year": 2023,
+  "cites": 1500,
+  "authors": "Hunter Lightman, Vineet Kosaraju, Yura Burda i in.",
+  "id": 194
+ },
+ {
+  "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+  "real": true,
+  "kind": "famous",
+  "tier": 2,
+  "year": 2025,
+  "cites": 5000,
+  "authors": "DeepSeek-AI",
+  "id": 195
+ },
+ {
+  "title": "Close the Loop on the Retrievability Gap",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.28146",
+  "id": 196
+ },
+ {
+  "title": "The Socratic PAUSE: safeguarding scientific judgement at AI speed",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34222",
+  "id": 197
+ },
+ {
+  "title": "Will AI Replace Juniors? How Task Complexity Reduces Automation Risk",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34099",
+  "id": 198
+ },
+ {
+  "title": "Letting Models Manage Their Own Context: Where We Stand",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34147",
+  "id": 199
+ },
+ {
+  "title": "Who Should Know What? Empirical Information Design for Multi-Agent LLM Economies",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07667",
+  "id": 200
+ },
+ {
+  "title": "Trainspotting: Learning Object-Centric 3D Reconstruction from Found Photos",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.06849",
+  "id": 201
+ },
+ {
+  "title": "Kant-Q: A Q-Learning Algorithm for Kantian Equilibrium in Symmetric Markov Games",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34536",
+  "id": 202
+ },
+ {
+  "title": "You Only Look Multiple Times: YoloMT, a Real-Time Streaming Model on a T4",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34601",
+  "id": 203
+ },
+ {
+  "title": "Can World Models Predict Rice Growth? Toward Agricultural World Models",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26145",
+  "id": 204
+ },
+ {
+  "title": "Swarm Shepherd: Securing Multi-Agent Ecosystems Against Persistent Latent Compromise",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.18693",
+  "id": 205
+ },
+ {
+  "title": "ColorRef: Calibrating Verbal Feedback for Color Revision",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25653",
+  "id": 206
+ },
+ {
+  "title": "English Calibration Erodes Lithuanian in Expert-Pruned Mixture-of-Experts Language Models",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07654",
+  "id": 207
+ },
+ {
+  "title": "Context as a Resource",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26346",
+  "id": 208
+ },
+ {
+  "title": "Fractional physics-informed neural networks to model social media virality",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07215",
+  "id": 209
+ },
+ {
+  "title": "Frontier models need only one text to unmask its human or AI author",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26216",
+  "id": 210
+ },
+ {
+  "title": "The cost of being seen as AI in group bargaining",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34322",
+  "id": 211
+ },
+ {
+  "title": "GateTrace: Where Do Crowd Crossings Go Missing Under Occlusion?",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26388",
+  "id": 212
+ },
+ {
+  "title": "What If Chain-of-Thought Is Not Enough?",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26282",
+  "id": 213
+ },
+ {
+  "title": "Attention Head Specialization: Phase Transitions in Sample Complexity",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26228",
+  "id": 214
+ },
+ {
+  "title": "What Does Anti-Hallucination Training Buy? Saying Less, Cheap Pruning, and the Rest",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25814",
+  "id": 215
+ },
+ {
+  "title": "Serialization Tax in Shared-Latent Exchangeable Decisions",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26029",
+  "id": 216
+ },
+ {
+  "title": "Bigger Model or Bigger Table? How Much Backbone a Chorus N-gram Module Replaces",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34725",
+  "id": 217
+ },
+ {
+  "title": "Matriarchy Classics: A Computational Approach to Swap Only Gendered Words in Classic Novels",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07134",
+  "id": 218
+ },
+ {
+  "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34813",
+  "id": 219
+ },
+ {
+  "title": "On the trajectories of the ID algorithm",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25877",
+  "id": 220
+ },
+ {
+  "title": "The Delayed Societal Cost of Unfairness",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26030",
+  "id": 221
+ },
+ {
+  "title": "Who Is Ego? Scaling Cross-View Camera Wearer Identification and Segmentation beyond Humans",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34489",
+  "id": 222
+ },
+ {
+  "title": "Neural Collapse on Imbalanced Datasets and Open-Set Scenario",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07753",
+  "id": 223
+ },
+ {
+  "title": "More Agents, More Reliable? System-Level Reliability of Multi-Agent LLMs under Operational-Profile Uncertainty",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07140",
+  "id": 224
+ },
+ {
+  "title": "When to Trust a PFN: Detecting Harmful Shift in Tabular Foundation Models",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34767",
+  "id": 225
+ },
+ {
+  "title": "Echoes of Error: Residual-Directional Local Rollout Consistency for Timeseries Forecasting",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07473",
+  "id": 226
+ },
+ {
+  "title": "Minimal Memory for Correctable Visual Continuation",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25675",
+  "id": 227
+ },
+ {
+  "title": "Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34363",
+  "id": 228
+ },
+ {
+  "title": "LongBanana: An Expert-Verified Benchmark for Long-Context Multi-Reference Image Synthesis",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.06856",
+  "id": 229
+ },
+ {
+  "title": "The Gating Mechanism of KV Cache Eviction",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07605",
+  "id": 230
+ },
+ {
+  "title": "Learning to Defer under Expert Drift",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26440",
+  "id": 231
+ },
+ {
+  "title": "Spec2Weights: Certifying Networks that a Language Model Writes from a Specification",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34711",
+  "id": 232
+ },
+ {
+  "title": "Many Solutions, One Answer: Search Order Shapes the Default Solutions of Language Models",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25916",
+  "id": 233
+ },
+ {
+  "title": "Rank Before You Encode: Reading a Few Percent of a Whole-Slide Image",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34523",
+  "id": 234
+ },
+ {
+  "title": "Not Every Input Needs Everything: Unifying Expert Gating, Model Cascades, and Agent Orchestration",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34112",
+  "id": 235
+ },
+ {
+  "title": "Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26077",
+  "id": 236
+ },
+ {
+  "title": "Budget Internalization: Fixed-Budget RLVR Trades Test-Time Scaling for In-Budget Accuracy",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26172",
+  "id": 237
+ },
+ {
+  "title": "The Popular Get More Popular: Auditing Brand Bias in Generative Search",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07614",
+  "id": 238
+ },
+ {
+  "title": "Ask in the Crowd: Differentially Private LLM Inference via Dummy-Augmented Shuffling",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25669",
+  "id": 239
+ },
+ {
+  "title": "SAM 3 Sees More Than It Detects: Promptable Concept Maps Beyond Categories",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25747",
+  "id": 240
+ },
+ {
+  "title": "Counting Beyond Frames: Codec Motion Tells Frozen Diffusion VLMs How Many",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34657",
+  "id": 241
+ },
+ {
+  "title": "Coherent belief and opinion propagation produces more echo chambers: corrected version",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25879",
+  "id": 242
+ },
+ {
+  "title": "Controlling the Humanoid Robot H1-2 With a Simulated Biologically Plausible Network",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.26074",
+  "id": 243
+ },
+ {
+  "title": "Know the Design, Pick the Attack: Sentence-Keyed Watermarks for LLMs",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34505",
+  "id": 244
+ },
+ {
+  "title": "Stranger Things: When Objects Appear Without Their Typical Neighbors",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34881",
+  "id": 245
+ },
+ {
+  "title": "What a Drop Reveals: Sim-to-Real Material Estimation for Deformable Objects from Video",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34894",
+  "id": 246
+ },
+ {
+  "title": "Put the World Back: Timestamps Matter in Time Series Reasoning",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34848",
+  "id": 247
+ },
+ {
+  "title": "Teaching Agents the \"Principle\", Not the \"Reward\": Prescriptive Policy Learning",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07130",
+  "id": 248
+ },
+ {
+  "title": "Acoustic Anomaly Detection for Early Identification of Drill Jamming",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.07356",
+  "id": 249
+ },
+ {
+  "title": "Effect of class proportion shifts on classifier curvature",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.34702",
+  "id": 250
+ },
+ {
+  "title": "SiliconGym: A Versatile Reinforcement Learning Environment for Agentic EDA",
+  "real": true,
+  "kind": "arxiv",
+  "tier": 3,
+  "year": 2026,
+  "cites": null,
+  "authors": null,
+  "arxiv": "2611.25658",
+  "id": 251
+ },
+ {
+  "title": "Gradient Descent Is All You Need, Probably",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 252
+ },
+ {
+  "title": "Do Large Language Models Dream of Electric Tokens?",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 253
+ },
+ {
+  "title": "You Only Train Once: Why Your Second Epoch Is a Waste of Electricity",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 254
+ },
+ {
+  "title": "Santa-GPT: Scaling Gift Allocation with Reinforcement Learning from Elf Feedback",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 255
+ },
+ {
+  "title": "Reindeer Are All You Need: Sparse Routing for Global Last-Mile Delivery",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 256
+ },
+ {
+  "title": "Is My Neural Network Bored? Measuring Engagement in Overparameterized Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 257
+ },
+ {
+  "title": "The Unreasonable Laziness of Pretrained Transformers",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 258
+ },
+ {
+  "title": "Large Language Models Are Bad at Lying but Great at Pretending",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 259
+ },
+ {
+  "title": "Dropout Considered Harmful: Against Randomly Ignoring Your Neurons",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 260
+ },
+ {
+  "title": "Overfitting Is a Feature, Not a Bug",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 261
+ },
+ {
+  "title": "ChatGPT Wrote This Paper: An Empirical Study of Self-Referential Authorship",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 262
+ },
+ {
+  "title": "Hallucinations Are All You Need: Embracing Creativity in Factual Question Answering",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 263
+ },
+ {
+  "title": "Neural Networks Can Count, Just Not Past Seven",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 264
+ },
+ {
+  "title": "Prompt Engineering Is Dead, Long Live Prompt Engineering",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 265
+ },
+ {
+  "title": "Deep Learning on a Toaster: Edge Inference at Half a Watt",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 266
+ },
+ {
+  "title": "Why Does My Loss Go Up? A Practitioner's Lament",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 267
+ },
+ {
+  "title": "Pierogi-Net: Hierarchical Dumpling Segmentation in Polish Cuisine Images",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 268
+ },
+ {
+  "title": "CarpNet: Detecting Christmas Carp in Domestic Bathtubs",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 269
+ },
+ {
+  "title": "The Grinch Attack: Stealing Gradients During Federated Holiday Training",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 270
+ },
+ {
+  "title": "Mixture of Experts, Minus the Experts",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 271
+ },
+ {
+  "title": "Backpropagation Through Christmas: Temporal Credit Assignment for Gift Unwrapping",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 272
+ },
+ {
+  "title": "Your Transformer Is Secretly a Hidden Markov Model with Extra Steps",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 273
+ },
+ {
+  "title": "Can Neural Networks Feel Embarrassed? Probing Shame Representations in GPT-4",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 274
+ },
+ {
+  "title": "Self-Attention Is Selfish: Altruistic Heads for Cooperative Sequence Modeling",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 275
+ },
+ {
+  "title": "Training a Language Model on a Single Potato in One Week",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 276
+ },
+ {
+  "title": "Kolmogorov-Arnold-Schwarzenegger Networks: Terminating Vanishing Gradients",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 277
+ },
+ {
+  "title": "When Agents Unionize: Collective Bargaining in Multi-Agent Reinforcement Learning",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 278
+ },
+ {
+  "title": "LLMs Can't Say No: Measuring Sycophancy Toward Reviewer 2",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 279
+ },
+ {
+  "title": "Learning to Learn to Learn to Learn: A Fourth-Order Meta-Learning Framework",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 280
+ },
+ {
+  "title": "Sparse Autoencoders Find the Christmas Spirit Feature in Large Language Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 281
+ },
+ {
+  "title": "Snowflake Diffusion: No Two Samples Are Alike",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 282
+ },
+ {
+  "title": "Bigos-Bench: Evaluating LLMs on Leftover Reasoning After the Holidays",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 283
+ },
+ {
+  "title": "Attention Is All You Need, but Coffee Helps",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 284
+ },
+ {
+  "title": "Deep Reinforcement Learning That Matters Even Less",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 285
+ },
+ {
+  "title": "A Neural Network That Explains Itself and Then Changes Its Mind",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 286
+ },
+ {
+  "title": "Twelve Days of Fine-Tuning: A Festive Curriculum for Instruction Following",
+  "real": false,
+  "kind": "fake",
+  "tier": 1,
+  "id": 287
+ },
+ {
+  "title": "Attention Sinks Are Load-Bearing: Removing the First Token Collapses Long-Context Reasoning",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 288
+ },
+ {
+  "title": "Tokenizers Are the Real Bottleneck: Rethinking Byte-Level Pretraining at Scale",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 289
+ },
+ {
+  "title": "Forgetting by Design: Controlled Catastrophic Forgetting for Machine Unlearning",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 290
+ },
+ {
+  "title": "The Silent Collapse of Reward Models Under Distribution Shift",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 291
+ },
+ {
+  "title": "Diffusion Models Are Secretly Energy-Based Planners",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 292
+ },
+ {
+  "title": "Reasoning Models Overthink Simple Questions: Quantifying Token Waste in Test-Time Scaling",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 293
+ },
+ {
+  "title": "One Head Is Enough: Single-Head Attention Matches Multi-Head Transformers at Scale",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 294
+ },
+ {
+  "title": "GPT Goes to Kindergarten: Developmental Benchmarks for Language Model Cognition",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 295
+ },
+ {
+  "title": "Gaussian Splatting in the Dark: Low-Light Novel View Synthesis with Photon Priors",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 296
+ },
+ {
+  "title": "Language Models Know When They Are Being Benchmarked",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 297
+ },
+ {
+  "title": "The Lottery Ticket Hypothesis for Reward Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 298
+ },
+ {
+  "title": "Chain-of-Thought Considered Harmful for Small Language Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 299
+ },
+ {
+  "title": "Mamba Is Not All You Need: Revisiting Attention for Long-Range Retrieval",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 300
+ },
+ {
+  "title": "Benchmarks Are Leaking: Quantifying Test Set Contamination via Membership Inference",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 301
+ },
+ {
+  "title": "Do Vision Transformers Dream in Patches?",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 302
+ },
+ {
+  "title": "Teaching Robots to Fold Laundry from Failed YouTube Tutorials",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 303
+ },
+ {
+  "title": "Curriculum Learning Is Mostly Noise: A Large-Scale Replication Study",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 304
+ },
+ {
+  "title": "Agents That Procrastinate: Temporal Discounting in LLM-Based Planners",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 305
+ },
+ {
+  "title": "Frozen Ducks: Quantifying Feature Reuse in Fine-Tuned Foundation Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 306
+ },
+ {
+  "title": "On the Surprising Effectiveness of Random Prompts",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 307
+ },
+ {
+  "title": "KV-Cache Is Memory: Treating Inference State as Episodic Recall",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 308
+ },
+ {
+  "title": "Polish Is Hard: Morphological Robustness of Multilingual Language Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 309
+ },
+ {
+  "title": "Grokking at the Edge of Stability",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 310
+ },
+ {
+  "title": "Every Model Is a World Model If You Squint Hard Enough",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 311
+ },
+ {
+  "title": "Scaling Laws for Forgetting in Continual Pretraining",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 312
+ },
+ {
+  "title": "Reward Hacking Is a Data Problem",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 313
+ },
+ {
+  "title": "Large Language Models Are Overconfident Peer Reviewers",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 314
+ },
+ {
+  "title": "Is Gaussian Splatting All You Need for Medical Imaging?",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 315
+ },
+ {
+  "title": "The Reviewer Is Always Right: Aligning Language Models with Academic Feedback",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 316
+ },
+ {
+  "title": "Diffusion Models Memorize Christmas Cards: Membership Inference on Seasonal Data",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 317
+ },
+ {
+  "title": "Steering Language Models with a Single Neuron",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 318
+ },
+ {
+  "title": "LoRA Adapters Are Secretly Low-Rank Gossip Channels Between Tasks",
+  "real": false,
+  "kind": "fake",
+  "tier": 2,
+  "id": 319
+ },
+ {
+  "title": "FlexMoE-R: Router-Aware Expert Pruning for Efficient Long-Context Inference",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 320
+ },
+ {
+  "title": "GraSP-VLA: Grasp-Aware Spatial Priors for Vision-Language-Action Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 321
+ },
+ {
+  "title": "TempoSplat: Temporally Consistent Gaussian Splatting for Dynamic Monocular Video",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 322
+ },
+ {
+  "title": "CoDiR: Contrastive Diffusion Representations for Few-Shot Medical Image Segmentation",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 323
+ },
+ {
+  "title": "Beyond Next-Token Prediction: Latent Plan Supervision for Long-Horizon Reasoning",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 324
+ },
+ {
+  "title": "ReLAX: Reward-Calibrated Latent Exploration for Offline Reinforcement Learning",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 325
+ },
+ {
+  "title": "Spectral Drift Compensation for Exemplar-Free Class-Incremental Learning",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 326
+ },
+ {
+  "title": "HyperSplat: Hypernetwork-Driven Gaussian Splatting for Few-Shot Scene Adaptation",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 327
+ },
+ {
+  "title": "MERGE-CL: Task-Vector Merging for Rehearsal-Free Continual Learning",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 328
+ },
+ {
+  "title": "Token-Level Credit Assignment for RLHF via Implicit Value Decomposition",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 329
+ },
+ {
+  "title": "StableRoute: Load-Balanced Routing for Sparse Mixture-of-Experts without Auxiliary Losses",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 330
+ },
+ {
+  "title": "Sparse Autoencoders Reveal Compositional Concept Circuits in Diffusion Transformers",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 331
+ },
+ {
+  "title": "Contrastive Activation Steering for Controllable Text-to-Audio Generation",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 332
+ },
+ {
+  "title": "EgoPlan-3D: Egocentric Task Planning with Persistent Spatial Memory",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 333
+ },
+ {
+  "title": "LiDAR-Grounded Tree Species Classification with Point Cloud Transformers",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 334
+ },
+ {
+  "title": "Steganographic Channels in LLM Token Sampling: Detection and Mitigation",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 335
+ },
+ {
+  "title": "Shapley Heads: Game-Theoretic Attribution of Attention Heads in Transformers",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 336
+ },
+ {
+  "title": "Phenomenology of Machine Time: Temporal Self-Models in Large Language Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 337
+ },
+ {
+  "title": "Adaptive Rank Allocation for Federated LoRA under Client Heterogeneity",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 338
+ },
+ {
+  "title": "Learning Rate Warmup Is Implicit Curvature Regularization",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 339
+ },
+ {
+  "title": "VeriThink: Verifier-Guided Test-Time Scaling for Mathematical Reasoning",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 340
+ },
+ {
+  "title": "Cross-Modal Hallucination Attribution in Large Vision-Language Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 341
+ },
+ {
+  "title": "PolyGlot-Bench: Evaluating Code-Switching Robustness in Multilingual LLMs",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 342
+ },
+ {
+  "title": "ChronoKV: Time-Aware KV-Cache Eviction for Streaming Video LLMs",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 343
+ },
+ {
+  "title": "Probing the Geometry of Refusal in Instruction-Tuned Language Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 344
+ },
+ {
+  "title": "AgentForge: Self-Evolving Tool Libraries for Long-Horizon Web Agents",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 345
+ },
+ {
+  "title": "Counterfactual Augmentation for Robust Football Player Re-Identification",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 346
+ },
+ {
+  "title": "HyperUnlearn: Hypernetwork-Generated LoRA Masks for Concept Erasure in Diffusion Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 347
+ },
+ {
+  "title": "Matryoshka Experts: Nested Mixture-of-Experts for Elastic Inference",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 348
+ },
+ {
+  "title": "CausalSplat: Disentangling Lighting and Geometry in 3D Gaussian Splatting via Causal Priors",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 349
+ },
+ {
+  "title": "Continual Learning of Diffusion Models via Latent Replay Alignment",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 350
+ },
+ {
+  "title": "PRISM-Judge: Rubric-Conditioned Reward Models for Open-Ended Evaluation",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 351
+ },
+ {
+  "title": "Quantifying Temporal Disturbances in Depression with Language Model Embeddings",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 352
+ },
+ {
+  "title": "Covert Timing Channels in Federated Learning Aggregation Protocols",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 353
+ },
+ {
+  "title": "Rethinking Plasticity Loss in Off-Policy Actor-Critic Methods",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 354
+ },
+ {
+  "title": "SlimKAN: Pruning Kolmogorov-Arnold Networks for Efficient Scientific Regression",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 355
+ },
+ {
+  "title": "DriftGuard: Detecting Representation Drift in Deployed Vision Foundation Models",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 356
+ },
+ {
+  "title": "WhisperSteer: Activation Steering for Accent Control in Speech Synthesis",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 357
+ },
+ {
+  "title": "OrbitNeRF: Satellite-Constrained Neural Radiance Fields for Large-Scale Forest Mapping",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 358
+ },
+ {
+  "title": "Low-Rank Interval Regions for Certified Continual Learning",
+  "real": false,
+  "kind": "fake",
+  "tier": 3,
+  "id": 359
+ }
+]

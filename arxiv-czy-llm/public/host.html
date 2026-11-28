@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c1a">
+<title>Czy to arXiv czy to LLM? – prowadzący</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .app { max-width: 720px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 40px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  header .brand { font-size: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .field { display: grid; grid-template-columns: 140px 1fr auto; gap: 12px; align-items: center; margin: 12px 0; }
+  .field label { color: var(--muted); font-size: 15px; }
+  .field output { font-weight: 700; min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: #7c8cff; }
+  .seg { display: inline-flex; background: rgba(0,0,0,.25); border-radius: 12px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+  .seg button { background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 9px; font-weight: 600; font-size: 14px; }
+  .seg button.on { background: #3b4cff; color: #fff; }
+  .big-next { width: 100%; font-size: 22px; padding: 22px; border-radius: 18px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row .btn { flex: 1; }
+  .status { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .status .ph { font-size: 22px; font-weight: 700; }
+  .peek { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.25); font-size: 14px; }
+  .peek b.r { color: var(--real); } .peek b.f { color: var(--fake); } .peek b.g { color: var(--gold); }
+  .plist { display: flex; flex-wrap: wrap; gap: 8px; }
+  .plist span { background: rgba(255,255,255,.06); border: 1px solid var(--panel-b); padding: 6px 10px; border-radius: 999px; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+  .plist span.off { opacity: .45; }
+  .plist button { background: none; color: var(--fake); font-weight: 700; padding: 0 2px; font-size: 15px; }
+  .login { max-width: 360px; margin: 18vh auto 0; display: flex; flex-direction: column; gap: 14px; }
+  .login input { font-size: 28px; text-align: center; letter-spacing: .3em; padding: 14px; border-radius: 14px; border: 1px solid var(--panel-b); background: rgba(255,255,255,.06); color: var(--ink); }
+  .toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+  .toggle input { width: 22px; height: 22px; accent-color: #1fd8a4; }
+  a { color: #9fb0ff; }
+  @media (max-width: 480px) { .field { grid-template-columns: 1fr auto; } .field label { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/common.js"></script>
+<script>
+const { $, esc } = G;
+const socket = io();
+const app = $('#app');
+let pin = null; try { pin = sessionStorage.getItem('axllm_pin'); } catch (e) {}
+let S = null, authed = false, built = false;
+
+socket.on('connect', () => { if (pin) auth(pin, true); else login(); });
+socket.on('state', (s) => { if (!s.host) return; S = s; render(); });
+
+function login(err) {
+  authed = false; built = false;
+  app.innerHTML = `<div class="login"><div class="brand" style="font-size:22px;justify-content:center"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div>
+    <p class="muted" style="text-align:center;margin:0">Panel prowadzącego</p>
+    <input id="pin" inputmode="numeric" placeholder="PIN" autocomplete="off"><button class="btn" id="go">Wejdź</button>
+    <div style="color:var(--fake);text-align:center">${esc(err || '')}</div></div>`;
+  const go = () => auth($('#pin').value.trim());
+  $('#go').onclick = go; $('#pin').onkeydown = (e) => e.key === 'Enter' && go();
+}
+function auth(p, silent) {
+  socket.emit('host:auth', p, (r) => {
+    if (r.ok) { pin = p; authed = true; try { sessionStorage.setItem('axllm_pin', p); } catch (e) {} }
+    else { try { sessionStorage.removeItem('axllm_pin'); } catch (e) {} login(silent ? '' : 'Zły PIN'); }
+  });
+}
+
+const PH = { lobby: 'Poczekalnia', question: 'Pytanie trwa', reveal: 'Odsłonięcie odpowiedzi', leaderboard: 'Ranking', final: 'Koniec gry' };
+const NEXT = { lobby: '▶ Start gry', question: '⏭ Odsłoń odpowiedź teraz', reveal: '📊 Pokaż ranking', leaderboard: '➡ Następne pytanie', final: '—' };
+
+function build() {
+  built = true;
+  app.innerHTML = `
+  <header><div class="brand"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div>
+    <a href="/screen" target="_blank">Otwórz ekran ↗</a></header>
+  <div class="card"><div class="status"><span class="ph" id="ph"></span><span class="muted" id="rn"></span></div>
+    <div class="peek" id="peek" style="display:none"></div>
+    <div style="margin-top:14px"><button class="btn go big-next" id="next"></button></div></div>
+  <div class="card" id="setCard"><h3>Ustawienia gry</h3>
+    <div class="field"><label>Liczba rund</label><input type="range" id="rounds" min="3" max="40" step="1"><output id="roundsO"></output></div>
+    <div class="field"><label>Czas na odpowiedź</label><input type="range" id="time" min="8" max="45" step="1"><output id="timeO"></output></div>
+    <div class="field"><label>Udział prac IDEAS</label><input type="range" id="ideas" min="0" max="100" step="5"><output id="ideasO"></output></div>
+    <div class="field"><label>Tryb</label><div class="seg" id="mode">
+      <button data-m="mixed">Mieszany</button><button data-m="single">Real / Fake</button><button data-m="pair">Który fake?</button></div><span></span></div>
+    <div class="field"><label>Autopilot</label><label class="toggle"><input type="checkbox" id="auto"> sam przełącza ekrany</label><span></span></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">Trudność rośnie z każdą rundą: najpierw klasyki w stylu „Attention Is All You Need”, na końcu świeże tytuły z arXiv i podchwytliwe fejki.</p>
+  </div>
+  <div class="card"><h3>Gracze <span id="pc"></span></h3><div class="plist" id="plist"></div></div>
+  <div class="card"><h3>Awaryjne</h3><div class="row">
+    <button class="btn ghost" id="restart">↺ Nowa gra (ci sami gracze)</button>
+    <button class="btn danger" id="wipe">🗑 Reset + usuń graczy</button></div></div>`;
+  const send = (o) => socket.emit('host:settings', o);
+  $('#rounds').oninput = (e) => { $('#roundsO').textContent = e.target.value; };
+  $('#rounds').onchange = (e) => send({ rounds: e.target.value });
+  $('#time').oninput = (e) => { $('#timeO').textContent = e.target.value + ' s'; };
+  $('#time').onchange = (e) => send({ time: e.target.value });
+  $('#ideas').oninput = (e) => { $('#ideasO').textContent = e.target.value + '%'; };
+  $('#ideas').onchange = (e) => send({ ideasRatio: e.target.value / 100 });
+  $('#auto').onchange = (e) => send({ auto: e.target.checked });
+  $('#mode').querySelectorAll('button').forEach((b) => (b.onclick = () => send({ mode: b.dataset.m })));
+  $('#next').onclick = () => socket.emit('host:next');
+  $('#restart').onclick = () => confirm('Wrócić do poczekalni i wyzerować punkty?') && socket.emit('host:reset', true);
+  $('#wipe').onclick = () => confirm('Usunąć wszystkich graczy i wrócić do poczekalni?') && socket.emit('host:reset', false);
+}
+
+function render() {
+  if (!built) build();
+  const st = S.settings;
+  $('#ph').textContent = PH[S.phase];
+  $('#rn').textContent = S.phase === 'lobby' ? '' : `runda ${S.roundNo} / ${S.totalRounds}`;
+  const nb = $('#next'); nb.textContent = NEXT[S.phase]; nb.disabled = S.phase === 'final';
+  if (S.phase === 'lobby') nb.disabled = !S.players.length;
+  if (document.activeElement?.type !== 'range') {
+    $('#rounds').value = st.rounds; $('#roundsO').textContent = st.rounds;
+    $('#time').value = st.time; $('#timeO').textContent = st.time + ' s';
+    $('#ideas').value = Math.round(st.ideasRatio * 100); $('#ideasO').textContent = Math.round(st.ideasRatio * 100) + '%';
+  }
+  $('#auto').checked = st.auto;
+  $('#mode').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.m === st.mode));
+  $('#setCard').style.opacity = S.phase === 'lobby' || S.phase === 'final' ? '1' : '.6';
+
+  const peek = $('#peek');
+  if (S.phase === 'question' && S.upcoming && S.round) {
+    const u = S.upcoming;
+    const ans = S.round.type === 'single' ? (u.correct === 'real' ? '<b class="r">REAL</b>' : '<b class="f">FAKE</b>') : `fake to <b class="f">${u.correct ? 'B' : 'A'}</b>`;
+    peek.style.display = 'block';
+    peek.innerHTML = `🤫 Tylko dla Ciebie: ${ans}${u.items.some((i) => i.kind === 'ideas') ? ' · <b class="g">⭐ praca IDEAS</b>' : ''}<br><span class="muted">Odpowiedziało: ${S.round.answered} / ${S.players.filter((p) => p.connected).length}</span>`;
+  } else if (S.phase === 'final' && S.ranking) {
+    peek.style.display = 'block';
+    peek.innerHTML = S.ranking.slice(0, 5).map((p) => `${p.rank}. ${esc(p.name)}: ${G.fmtNum(p.score)}`).join('<br>');
+  } else peek.style.display = 'none';
+
+  $('#pc').textContent = `(${S.players.length})`;
+  $('#plist').innerHTML = S.players.map((p) => `<span class="${p.connected ? '' : 'off'}">${esc(p.name)}<button data-id="${p.id}" title="Usuń">×</button></span>`).join('') || '<span class="muted" style="border:0;background:none">Nikt jeszcze nie dołączył</span>';
+  $('#plist').querySelectorAll('button').forEach((b) => (b.onclick = () => confirm('Usunąć gracza?') && socket.emit('host:kick', b.dataset.id)));
+}
+</script>
+</body>
+</html>
