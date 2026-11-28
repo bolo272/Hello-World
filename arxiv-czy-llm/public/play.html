@@ -51,6 +51,10 @@
   .pair-cards .paper.chosen { box-shadow: 0 0 0 4px var(--fake), 0 20px 50px -20px rgba(255,79,109,.8); }
   .pair-cards.locked .paper:not(.chosen) { opacity: .3; filter: grayscale(1); }
   .pair-cards .label { font-size: 12px; }
+  .pair-cards.many { gap: 9px; }
+  .pair-cards.many .paper { font-size: 16px; padding: 16px 14px 10px; }
+  .pair-cards.many .paper .tap { margin-top: 4px; font-size: 11px; }
+  .truth .t { font-size: 15px; }
   .locked-msg { text-align: center; font-weight: 600; color: var(--muted); }
 
   .result { text-align: center; }
@@ -163,8 +167,8 @@ function renderQuestion() {
     view.querySelectorAll('.ans').forEach((b) => (b.onclick = () => answer(b.dataset.c, b, '#answers')));
   } else {
     view.innerHTML = `<div class="timer" id="timer"><i id="tbar"></i></div>
-      <div class="qhint">Stuknij tytuł, który jest <b style="color:var(--fake)">FAKE</b></div>
-      <div class="pair-cards ${mine != null ? 'locked' : ''}" id="pc">${r.items.map((it, i) => `<div class="paper ${i ? 'enter-2' : 'enter'} ${mine === i ? 'chosen' : ''}" data-c="${i}"><div class="label">${i ? 'B' : 'A'}</div><div class="title">${esc(G.cleanTitle(it.title))}</div><div class="tap">${mine === i ? '✓ Twój typ: FAKE' : 'To jest fake →'}</div></div>`).join('')}</div>
+      <div class="qhint">Stuknij tytuł, który jest <b style="color:var(--fake)">FAKE</b>${r.items.length > 2 ? ` <span class="muted">(1 z ${r.items.length})</span>` : ''}</div>
+      <div class="pair-cards ${r.items.length > 3 ? 'many' : ''} ${mine != null ? 'locked' : ''}" id="pc">${r.items.map((it, i) => `<div class="paper enter ${mine === i ? 'chosen' : ''}" data-c="${i}" style="animation-delay:${i * .07}s"><div class="label">${'ABCDE'[i]}</div><div class="title">${esc(G.cleanTitle(it.title))}</div><div class="tap">${mine === i ? '✓ Twój typ: FAKE' : 'To jest fake →'}</div></div>`).join('')}</div>
       <div class="locked-msg" id="lm">${mine != null ? 'Odpowiedź zapisana, czekamy na resztę ⏳' : ''}</div>`;
     view.querySelectorAll('.pair-cards .paper').forEach((b) => (b.onclick = () => answer(Number(b.dataset.c), b, '#pc')));
   }
@@ -186,10 +190,10 @@ function renderReveal() {
   const r = S.round; const res = S.myResult || {}; const ideasItem = r.items.find((q) => q.kind === 'ideas');
   let head;
   if (res.correct) head = `<div class="result ok pop"><div class="icon">🎯</div><h2>Dobrze!</h2><div class="pts" id="pts">+0</div>
-      <div class="bonuses">${res.speed ? `<span class="bonus">⚡ szybkość +${res.speed}</span>` : ''}${res.streakMult > 1 ? `<span class="bonus hot">🔥 seria ${res.streak} · ×${String(res.streakMult).replace('.', ',')}</span>` : res.streak >= 2 ? `<span class="bonus hot">🔥 seria ${res.streak}</span>` : ''}${res.ideasMult > 1 ? '<span class="bonus gold">⭐ IDEAS ×2</span>' : ''}</div></div>`;
+      <div class="bonuses">${res.base > 100 ? `<span class="bonus">🧩 ${r.items.length} tytułów · baza ${res.base}</span>` : ''}${res.speed ? `<span class="bonus">⚡ szybkość +${res.speed}</span>` : ''}${res.streakMult > 1 ? `<span class="bonus hot">🔥 seria ${res.streak} · ×${String(res.streakMult).replace('.', ',')}</span>` : res.streak >= 2 ? `<span class="bonus hot">🔥 seria ${res.streak}</span>` : ''}${res.ideasMult > 1 ? '<span class="bonus gold">⭐ IDEAS ×2</span>' : ''}</div></div>`;
   else if (res.missed) head = `<div class="result bad pop"><div class="icon">⏰</div><h2>Za późno!</h2><p class="muted">Brak odpowiedzi, seria przepada.</p></div>`;
   else head = `<div class="result bad pop shake"><div class="icon">🙈</div><h2>Pudło!</h2><p class="muted">${S.me.score ? 'Nic straconego, gramy dalej.' : 'Zdarza się najlepszym, nawet LLM-om.'}</p></div>`;
-  const truth = r.items.map((it, i) => `<div style="${i ? 'margin-top:10px' : ''}"><div class="t">${r.type === 'pair' ? (i ? 'B: ' : 'A: ') : ''}${esc(G.cleanTitle(it.title))}</div>
+  const truth = r.items.map((it, i) => `<div style="${i ? 'margin-top:10px' : ''}"><div class="t">${r.type === 'pick' ? 'ABCDE'[i] + ': ' : ''}${esc(G.cleanTitle(it.title))}</div>
      ${it.real ? `<span class="ok">✓ prawdziwy</span> <span class="muted">· ${esc([it.year, it.kind === 'ideas' ? 'IDEAS' : G.kindLabel(it)].filter(Boolean).join(' · '))}</span>` : '<span class="no">✗ fake, wymyślone przez LLM 🤖</span>'}
      ${it.kind === 'ideas' && it.ideas?.length ? `<div style="margin-top:6px">${it.ideas.slice(0, 4).map((p) => `<span class="person" style="font-size:13px">${esc(p)}</span>`).join('')}</div>` : ''}</div>`).join('');
   view.innerHTML = head + `<div class="truth fade">${truth}</div>`;

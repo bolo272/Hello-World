@@ -9,6 +9,7 @@ window.G = (() => {
   // tytuły z arXiv mają czasem LaTeX – minimalne czyszczenie
   const cleanTitle = (t) => String(t).replace(/\$([^$]*)\$/g, '$1').replace(/\\mu/g, 'μ').replace(/\{|\}/g, '');
 
+  const cites = (n) => { const a = n % 10, b = n % 100; return `${(n ?? 0).toLocaleString('pl-PL')} ${n === 1 ? 'cytowanie' : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 'cytowania' : 'cytowań'}`; };
   const fmtNum = (n) => (n == null ? '—' : n.toLocaleString('pl-PL'));
   const kindLabel = (q) => ({ famous: 'klasyk arXiv', arxiv: 'świeżynka z arXiv', ideas: 'praca z IDEAS', fake: 'wymyślone przez LLM' }[q.kind] || '');
 
@@ -74,5 +75,5 @@ window.G = (() => {
     requestAnimationFrame(step);
   }
 
-  return { $, esc, syncClock, now, cleanTitle, fmtNum, kindLabel, redacted, fakeId, confetti, snow, countUp };
+  return { $, esc, cites, syncClock, now, cleanTitle, fmtNum, kindLabel, redacted, fakeId, confetti, snow, countUp };
 })();

@@ -21,8 +21,8 @@ Panel `/host` jest chroniony PIN-em ze zmiennej `ADMIN_PIN`.
 
 Tryby gry:
 - **Real / Fake:** jeden tytuł na rundę.
-- **Który fake?:** dwa tytuły, jeden prawdziwy, drugi zmyślony.
-- **Mieszany:** co trzecia runda jest parowa.
+- **Wskaż fake:** kilka tytułów, z których dokładnie jeden jest zmyślony, a gracz zawsze wskazuje fake. Liczba tytułów rośnie z etapem gry: 2, potem 3, 4 i na końcu 5. Punkty bazowe to odpowiednio 100, 150, 200 i 250.
+- **Mieszany:** co trzecia runda to „wskaż fake”, a przy 6+ rundach ostatnia runda jest finałem z 5 tytułami.
 
 ## Hosting na Render (darmowy, bez admina na laptopie)
 

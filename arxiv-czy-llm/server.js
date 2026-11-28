@@ -71,11 +71,13 @@ function buildRounds({ rounds: n, mode, ideasRatio }) {
   };
   const pickFake = (tier) => pick((q) => !q.real, tier);
 
+  // ile kart w planszy "wskaż fake" – rośnie z postępem gry
+  const pickSize = (p) => (p < 0.3 ? 2 : p < 0.6 ? 3 : p < 0.85 ? 4 : 5);
   const types = [];
   for (let i = 0; i < n; i++) {
     if (mode === 'single') types.push('single');
-    else if (mode === 'pair') types.push('pair');
-    else types.push(i % 3 === 2 ? 'pair' : 'single');
+    else if (mode === 'pair') types.push('pick');
+    else types.push(i % 3 === 2 || (i === n - 1 && n >= 6) ? 'pick' : 'single');
   }
   const singles = types.filter((t) => t === 'single').length;
   const realFlags = shuffle(Array.from({ length: singles }, (_, i) => i % 2 === 0));
@@ -90,9 +92,11 @@ function buildRounds({ rounds: n, mode, ideasRatio }) {
       if (!item) continue;
       out.push({ type: 'single', tier, items: [item] });
     } else {
-      const real = pickReal(tier); const fake = pickFake(tier);
-      if (!real || !fake) continue;
-      out.push({ type: 'pair', tier, items: shuffle([real, fake]) });
+      const size = pickSize(p);
+      const fake = pickFake(tier);
+      const reals = Array.from({ length: size - 1 }, () => pickReal(tier)).filter(Boolean);
+      if (!fake || reals.length < size - 1) continue;
+      out.push({ type: 'pick', tier, items: shuffle([fake, ...reals]) });
     }
   }
   return out;
@@ -119,7 +123,7 @@ function ranking() {
 
 function roundStats() {
   const r = round(); const ans = game.current ? [...game.current.answers.values()] : [];
-  const counts = r.type === 'single' ? { real: 0, fake: 0 } : { 0: 0, 1: 0 };
+  const counts = r.type === 'single' ? { real: 0, fake: 0 } : Object.fromEntries(r.items.map((_, i) => [i, 0]));
   for (const a of ans) counts[a.choice] = (counts[a.choice] || 0) + 1;
   const correct = correctAnswer(r);
   const correctCount = ans.filter((a) => String(a.choice) === String(correct)).length;
@@ -208,9 +212,11 @@ function reveal() {
       const speed = Math.round(50 * Math.min(1, left));
       const streakMult = p.streak >= 5 ? 2 : p.streak >= 3 ? 1.5 : 1;
       const ideasMult = ideas ? 2 : 1;
-      const points = Math.round((100 + speed) * streakMult * ideasMult);
+      // plansze z większą liczbą tytułów są trudniejsze: 2 karty = 100, 3 = 150, 4 = 200, 5 = 250
+      const base = r.type === 'pick' ? 100 + 50 * (r.items.length - 2) : 100;
+      const points = Math.round((base + speed) * streakMult * ideasMult);
       p.score += points; p.lastGain = points;
-      game.current.results.set(p.token, { correct: true, points, speed, streak: p.streak, streakMult, ideasMult });
+      game.current.results.set(p.token, { correct: true, points, base, speed, streak: p.streak, streakMult, ideasMult });
     } else {
       p.streak = 0; p.lastGain = 0;
       game.current.results.set(p.token, { correct: false, points: 0, missed: !a, streak: 0 });
@@ -323,7 +329,7 @@ io.on('connection', (socket) => {
     const p = game.players.get(socket.data.token);
     if (!p || game.phase !== 'question') return cb && cb({ ok: false });
     const r = round();
-    const valid = r.type === 'single' ? ['real', 'fake'].includes(choice) : [0, 1].includes(choice);
+    const valid = r.type === 'single' ? ['real', 'fake'].includes(choice) : Number.isInteger(choice) && choice >= 0 && choice < r.items.length;
     const now = Date.now();
     if (!valid || game.current.answers.has(p.token) || now < game.current.startedAt - 200 || now > game.current.endsAt + 300) return cb && cb({ ok: false });
     game.current.answers.set(p.token, { choice, t: now });

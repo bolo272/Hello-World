@@ -52,6 +52,22 @@
   .cards.pair { align-items: stretch; padding: 1.5rem 0; }
   .cards.pair .paper { font-size: 2.9rem; flex: 1; max-width: 18em; display: flex; flex-direction: column; justify-content: center; }
   .cards.pair .paper > * { flex-shrink: 0; }
+  .cards.multi { display: grid; gap: 1.3rem 1.6rem; align-content: center; width: 100%; }
+  .cards.n3 { grid-template-columns: repeat(3, 1fr); }
+  .cards.n4 { grid-template-columns: repeat(2, 1fr); max-width: 92rem; margin: 0 auto; }
+  .cards.n5 { grid-template-columns: repeat(6, 1fr); }
+  .cards.n5 .paper { grid-column: span 2; }
+  .cards.n5 .paper:nth-child(4) { grid-column: 2 / span 2; }
+  .cards.n5 .paper:nth-child(5) { grid-column: 4 / span 2; }
+  .cards.multi .paper { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .cards.multi .paper > * { flex-shrink: 0; }
+  .paper.compact { padding: 1.1em 1.2em 1em; border-radius: 16px; }
+  .paper.compact .meta { margin-bottom: .6em; }
+  .paper.compact.revealed { padding-bottom: 2.3em; }
+  .paper.compact .stamp { font-size: .55em; bottom: .5em; right: .8em; }
+  .dist.tight { gap: .25rem; }
+  .dist.tight .row { font-size: .95rem; }
+  .dist.tight .track { height: .8rem; }
   .q-foot { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 6.5rem; }
   .answered { font-size: 1.3rem; color: var(--muted); }
   .answered b { color: var(--ink); font-size: 1.8rem; font-variant-numeric: tabular-nums; }
@@ -136,7 +152,7 @@ function tierPips(t) { return `<span class="tier">${[1, 2, 3].map((i) => `<i cla
 function render(prev) {
   const key = S.phase + ':' + S.roundNo;
   const info = $('#info');
-  if (S.phase === 'lobby') info.innerHTML = `<span class="pill">${S.settings.rounds} rund</span><span class="pill">${{ single: 'tryb: prawda / fałsz', pair: 'tryb: który to fake?', mixed: 'tryb: mieszany' }[S.settings.mode]}</span>`;
+  if (S.phase === 'lobby') info.innerHTML = `<span class="pill">${S.settings.rounds} rund</span><span class="pill">${{ single: 'tryb: prawda / fałsz', pair: 'tryb: wskaż fake', mixed: 'tryb: mieszany' }[S.settings.mode]}</span>`;
   else if (S.phase === 'final') info.innerHTML = `<span class="pill">Koniec gry</span>`;
   else info.innerHTML = `<span class="pill">Runda <b>${S.roundNo}</b> / ${S.totalRounds} ${S.round ? tierPips(S.round.tier) : ''}</span><span class="pill">👥 ${S.players.filter((p) => p.connected).length}</span>`;
 
@@ -198,29 +214,44 @@ function renderPlayers() {
 }
 
 // ---------------- question
-function fsz(t, pair) { const n = t.length; return pair ? (n < 70 ? 2.9 : n < 110 ? 2.5 : 2.1) : (n < 60 ? 4.2 : n < 95 ? 3.5 : 2.9); }
-function paperHTML(item, i, pair) {
+const L = 'ABCDE';
+const nWord = { 2: 'dwóch', 3: 'trzech', 4: 'czterech', 5: 'pięciu' };
+function fsz(t, n) {
+  const k = t.length;
+  if (n === 1) return k < 60 ? 4.2 : k < 95 ? 3.5 : 2.9;
+  if (n === 2) return k < 70 ? 2.9 : k < 110 ? 2.5 : 2.1;
+  if (n === 3) return k < 70 ? 2.2 : k < 110 ? 1.95 : 1.7;
+  if (n === 4) return k < 70 ? 2.05 : k < 110 ? 1.8 : 1.6;
+  return k < 70 ? 1.85 : k < 110 ? 1.6 : 1.42;
+}
+const cardsClass = (r) => r.type === 'single' ? 'single' : r.items.length === 2 ? 'pair' : `multi n${r.items.length}`;
+function paperHTML(item, i, n) {
   const f = G.fakeId(item.title);
-  return `<div class="paper ${i ? 'enter-2' : 'enter'}" data-i="${i}" style="font-size:${fsz(item.title, pair)}rem">
-    ${pair ? `<div class="label">${i === 0 ? 'A' : 'B'}</div>` : ''}
+  return `<div class="paper enter ${n > 2 ? 'compact' : ''}" data-i="${i}" style="font-size:${fsz(item.title, n)}rem;animation-delay:${i * .1}s">
+    ${n > 1 ? `<div class="label">${L[i]}</div>` : ''}
     <div class="meta"><span>${f.id}</span><span class="cat">[${f.cat}]</span></div>
     <div class="title">${esc(G.cleanTitle(item.title))}</div>
     <div class="authors">${G.redacted(item.title)}</div>
   </div>`;
 }
 function renderQuestion() {
-  const r = S.round; const pair = r.type === 'pair';
+  const r = S.round; const n = r.items.length; const pick = r.type === 'pick';
+  const head = !pick ? 'Prawdziwy czy <span style="color:var(--fake)">zmyślony</span>?'
+    : n === 2 ? 'Który tytuł jest <span style="color:var(--fake)">zmyślony</span>?'
+    : `Który z ${n} tytułów jest <span style="color:var(--fake)">zmyślony</span>?`;
+  const sub = !pick ? 'Głosuj na telefonie: REAL albo FAKE'
+    : n === 2 ? 'Jeden jest z arXiv, drugi napisał LLM'
+    : `Tylko jeden z ${nWord[n]} napisał LLM, wskaż go na telefonie · ${100 + 50 * (n - 2)} pkt bazowo`;
   stage.innerHTML = `
     <div class="q-wrap">
       <div class="q-head fade">
-        <h2>${pair ? 'Który tytuł jest <span style="color:var(--fake)">zmyślony</span>?' : 'Prawdziwy czy <span style="color:var(--fake)">zmyślony</span>?'}
-          <span class="sub">${pair ? 'Jeden jest z arXiv, drugi napisał LLM' : 'Głosuj na telefonie: REAL albo FAKE'}</span></h2>
+        <h2>${head}<span class="sub">${sub}</span></h2>
         <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/>
           <circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/>
           <defs><linearGradient id="g"><stop offset="0" stop-color="#1fd8a4"/><stop offset="1" stop-color="#7c8cff"/></linearGradient></defs></svg>
           <div class="num" id="secs"></div></div>
       </div>
-      <div class="cards ${pair ? 'pair' : 'single'}">${r.items.map((it, i) => paperHTML(it, i, pair)).join('')}</div>
+      <div class="cards ${cardsClass(r)}">${r.items.map((it, i) => paperHTML(it, i, n)).join('')}</div>
       <div class="q-foot fade">
         <div class="answered">Odpowiedzi: <b id="ans">0</b> / <span id="ansOf">0</span><div class="bar"><i id="ansBar" style="width:0"></i></div></div>
         <div></div>
@@ -238,33 +269,39 @@ function renderQuestion() {
 }
 
 // ---------------- reveal
-function revealPaper(item, i, pair, correctIdx) {
+function shortAuthors(a, n) {
+  if (!a || n <= 2) return a;
+  const parts = a.replace(/ i in\.$/, '').split(', ');
+  return parts.length > 3 ? parts.slice(0, 3).join(', ') + ' i in.' : a;
+}
+function revealPaper(item, i, n) {
   const f = G.fakeId(item.title);
   const ideas = item.kind === 'ideas';
   const cls = item.real ? (ideas ? 'is-ideas' : 'is-real') : 'is-fake';
-  const authors = item.real ? (item.authors ? esc(item.authors) : `<span style="font-family:var(--mono)">arXiv:${esc(item.arxiv || '')}</span>`) : '<i>Autor: model językowy 🤖</i>';
-  const facts = item.real ? [item.year, item.cites != null ? `${G.fmtNum(item.cites)} cytowań` : (item.kind === 'arxiv' ? 'świeżo z arXiv' : null), G.kindLabel(item)].filter(Boolean).join(' · ') : 'wymyślone przez LLM';
-  return `<div class="paper revealed ${cls}" style="font-size:${fsz(item.title, pair)}rem">
-    ${pair ? `<div class="label">${i === 0 ? 'A' : 'B'}</div>` : ''}
+  const authors = item.real ? (item.authors ? esc(shortAuthors(item.authors, n)) : `<span style="font-family:var(--mono)">arXiv:${esc(item.arxiv || '')}</span>`) : '<i>Autor: model językowy 🤖</i>';
+  const facts = item.real ? [item.year, item.cites != null ? G.cites(item.cites) : (item.kind === 'arxiv' ? 'świeżo z arXiv' : null), G.kindLabel(item)].filter(Boolean).join(' · ') : 'wymyślone przez LLM';
+  return `<div class="paper revealed ${n > 2 ? 'compact' : ''} ${cls}" style="font-size:${fsz(item.title, n)}rem">
+    ${n > 1 ? `<div class="label">${L[i]}</div>` : ''}
     <div class="meta"><span>${item.real && item.arxiv ? 'arXiv:' + esc(item.arxiv) : f.id}</span><span class="cat">[${f.cat}]</span></div>
     <div class="title">${esc(G.cleanTitle(item.title))}</div>
     <div class="authors fade">${authors}</div>
     <div class="factline fade">${esc(facts)}</div>
-    <div class="stamp ${item.real ? (ideas ? 'ideas' : 'real') : 'fake'}">${item.real ? (ideas ? '★ IDEAS' : '✓ Prawdziwy') : '✗ Fake'}</div>
+    <div class="stamp ${item.real ? (ideas ? 'ideas' : 'real') : 'fake'}" style="animation-delay:${item.real ? .35 + i * .12 : 0}s">${item.real ? (ideas ? '★ IDEAS' : '✓ Prawdziwy') : '✗ Fake'}</div>
   </div>`;
 }
 function renderReveal() {
-  const r = S.round; const pair = r.type === 'pair'; const st = r.stats;
-  const ideasItem = r.items.find((q) => q.kind === 'ideas');
+  const r = S.round; const n = r.items.length; const pick = r.type === 'pick'; const st = r.stats;
+  const ideasItems = r.items.filter((q) => q.kind === 'ideas');
+  const people = [...new Set(ideasItems.flatMap((q) => q.ideas || []))];
   const pct = st.total ? Math.round(st.correctCount / st.total * 100) : 0;
-  const labels = pair ? ['A', 'B'] : ['REAL', 'FAKE'];
-  const keys = pair ? ['0', '1'] : ['real', 'fake'];
+  const labels = pick ? [...L.slice(0, n)] : ['REAL', 'FAKE'];
+  const keys = pick ? labels.map((_, i) => String(i)) : ['real', 'fake'];
   const dist = keys.map((k, i) => {
-    const n = st.counts[k] || 0; const ok = String(r.correct) === k;
-    return `<div class="row ${ok ? 'ok' : 'bad'}"><span>${pair ? 'fake = ' : ''}${labels[i]}${ok ? ' ✓' : ''}</span><div class="track"><i data-w="${st.total ? n / st.total * 100 : 0}"></i></div><span>${n}</span></div>`;
+    const c = st.counts[k] || 0; const ok = String(r.correct) === k;
+    return `<div class="row ${ok ? 'ok' : 'bad'}"><span>${pick ? 'fake = ' : ''}${labels[i]}${ok ? ' ✓' : ''}</span><div class="track"><i data-w="${st.total ? c / st.total * 100 : 0}"></i></div><span>${c}</span></div>`;
   }).join('');
   let verdict;
-  if (pair) verdict = `<span class="big fake">Fake to ${labels[r.correct]}</span>`;
+  if (pick) verdict = `<span class="big fake">Fake to ${labels[r.correct]}</span>`;
   else verdict = r.items[0].real ? `<span class="big real">Prawdziwy tytuł z arXiv</span>` : `<span class="big fake">Fake! Napisał to LLM 🤖</span>`;
   stage.innerHTML = `
     <div class="q-wrap">
@@ -272,14 +309,14 @@ function renderReveal() {
         <div class="verdict">${verdict}<span class="pill">trafiło ${pct}% (${st.correctCount}/${st.total})</span></div>
         <div></div>
       </div>
-      <div class="cards ${pair ? 'pair' : 'single'}">${r.items.map((it, i) => revealPaper(it, i, pair, r.correct)).join('')}</div>
+      <div class="cards ${cardsClass(r)}">${r.items.map((it, i) => revealPaper(it, i, n)).join('')}</div>
       <div class="q-foot">
-        <div class="ideas-panel">${ideasItem ? `<span class="ideas-badge pop">⭐ Praca z IDEAS, punkty ×2</span>${(ideasItem.ideas || []).map((p, i) => `<span class="person pop" style="animation-delay:${.25 + i * .12}s">${esc(p)}</span>`).join('')}` : ''}</div>
-        <div class="dist">${dist}</div>
+        <div class="ideas-panel">${ideasItems.length ? `<span class="ideas-badge pop">⭐ ${ideasItems.length > 1 ? `${ideasItems.length} prace` : 'Praca'} z IDEAS, punkty ×2</span>${people.slice(0, 8).map((p, i) => `<span class="person pop" style="animation-delay:${.25 + i * .12}s">${esc(p)}</span>`).join('')}` : ''}</div>
+        <div class="dist ${n > 3 ? 'tight' : ''}">${dist}</div>
       </div>
     </div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => stage.querySelectorAll('.track i').forEach((x) => (x.style.width = x.dataset.w + '%'))));
-  if (ideasItem) setTimeout(() => G.confetti({ count: 220, colors: ['#ffcb47', '#ffe08a', '#ffae2b', '#ffffff'], origin: { x: .5, y: .55 } }), 350);
+  if (ideasItems.length) setTimeout(() => G.confetti({ count: 220, colors: ['#ffcb47', '#ffe08a', '#ffae2b', '#ffffff'], origin: { x: .5, y: .55 } }), 350);
 }
 
 // ---------------- leaderboard

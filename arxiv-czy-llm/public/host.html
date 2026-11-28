@@ -84,9 +84,9 @@ function build() {
     <div class="field"><label>Czas na odpowiedź</label><input type="range" id="time" min="8" max="45" step="1"><output id="timeO"></output></div>
     <div class="field"><label>Udział prac IDEAS</label><input type="range" id="ideas" min="0" max="100" step="5"><output id="ideasO"></output></div>
     <div class="field"><label>Tryb</label><div class="seg" id="mode">
-      <button data-m="mixed">Mieszany</button><button data-m="single">Real / Fake</button><button data-m="pair">Który fake?</button></div><span></span></div>
+      <button data-m="mixed">Mieszany</button><button data-m="single">Real / Fake</button><button data-m="pair">Wskaż fake</button></div><span></span></div>
     <div class="field"><label>Autopilot</label><label class="toggle"><input type="checkbox" id="auto"> sam przełącza ekrany</label><span></span></div>
-    <p class="muted" style="font-size:13px;margin:6px 0 0">Trudność rośnie z każdą rundą: najpierw klasyki w stylu „Attention Is All You Need”, na końcu świeże tytuły z arXiv i podchwytliwe fejki.</p>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">Trudność rośnie z każdą rundą: najpierw klasyki w stylu „Attention Is All You Need”, na końcu świeże tytuły z arXiv i podchwytliwe fejki. Plansze „wskaż fake” rosną z 2 do 5 tytułów (zawsze dokładnie jeden fake), a ostatnia runda to finał z 5 tytułami.</p>
   </div>
   <div class="card"><h3>Gracze <span id="pc"></span></h3><div class="plist" id="plist"></div></div>
   <div class="card"><h3>Awaryjne</h3><div class="row">
@@ -125,7 +125,7 @@ function render() {
   const peek = $('#peek');
   if (S.phase === 'question' && S.upcoming && S.round) {
     const u = S.upcoming;
-    const ans = S.round.type === 'single' ? (u.correct === 'real' ? '<b class="r">REAL</b>' : '<b class="f">FAKE</b>') : `fake to <b class="f">${u.correct ? 'B' : 'A'}</b>`;
+    const ans = S.round.type === 'single' ? (u.correct === 'real' ? '<b class="r">REAL</b>' : '<b class="f">FAKE</b>') : `fake to <b class="f">${'ABCDE'[u.correct]}</b> (z ${u.items.length})`;
     peek.style.display = 'block';
     peek.innerHTML = `🤫 Tylko dla Ciebie: ${ans}${u.items.some((i) => i.kind === 'ideas') ? ' · <b class="g">⭐ praca IDEAS</b>' : ''}<br><span class="muted">Odpowiedziało: ${S.round.answered} / ${S.players.filter((p) => p.connected).length}</span>`;
   } else if (S.phase === 'final' && S.ranking) {
