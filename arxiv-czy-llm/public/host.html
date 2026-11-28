@@ -82,7 +82,6 @@ function build() {
   <div class="card" id="setCard"><h3>Ustawienia gry</h3>
     <div class="field"><label>Liczba rund</label><input type="range" id="rounds" min="3" max="40" step="1"><output id="roundsO"></output></div>
     <div class="field"><label>Czas (2 tytuły)</label><input type="range" id="time" min="8" max="45" step="1"><output id="timeO"></output></div>
-    <div class="field"><label>Udział prac IDEAS</label><input type="range" id="ideas" min="0" max="100" step="5"><output id="ideasO"></output></div>
     <div class="field"><label>Autopilot</label><label class="toggle"><input type="checkbox" id="auto"> sam przełącza ekrany</label><span></span></div>
     <p class="muted" style="font-size:13px;margin:6px 0 0">Każda runda to plansza „wskaż fake”: dokładnie jeden tytuł jest zmyślony. Liczba tytułów rośnie z 2 do 5 (każdy dodatkowy tytuł to +5 s), a trudność od klasyków w stylu „Attention Is All You Need” po świeże tytuły z arXiv i podchwytliwe fejki.</p>
   </div>
@@ -95,8 +94,6 @@ function build() {
   $('#rounds').onchange = (e) => send({ rounds: e.target.value });
   $('#time').oninput = (e) => { $('#timeO').textContent = e.target.value + ' s'; };
   $('#time').onchange = (e) => send({ time: e.target.value });
-  $('#ideas').oninput = (e) => { $('#ideasO').textContent = e.target.value + '%'; };
-  $('#ideas').onchange = (e) => send({ ideasRatio: e.target.value / 100 });
   $('#auto').onchange = (e) => send({ auto: e.target.checked });
   $('#next').onclick = () => socket.emit('host:next');
   $('#restart').onclick = () => confirm('Wrócić do poczekalni i wyzerować punkty?') && socket.emit('host:reset', true);
@@ -113,7 +110,6 @@ function render() {
   if (document.activeElement?.type !== 'range') {
     $('#rounds').value = st.rounds; $('#roundsO').textContent = st.rounds;
     $('#time').value = st.time; $('#timeO').textContent = st.time + ' s';
-    $('#ideas').value = Math.round(st.ideasRatio * 100); $('#ideasO').textContent = Math.round(st.ideasRatio * 100) + '%';
   }
   $('#auto').checked = st.auto;
   $('#setCard').style.opacity = S.phase === 'lobby' || S.phase === 'final' ? '1' : '.6';
@@ -123,7 +119,7 @@ function render() {
     const u = S.upcoming;
     const ans = `fake to <b class="f">${'ABCDE'[u.correct]}</b> (z ${u.items.length})`;
     peek.style.display = 'block';
-    peek.innerHTML = `🤫 Tylko dla Ciebie: ${ans}${u.items.some((i) => i.kind === 'ideas') ? ' · <b class="g">⭐ praca IDEAS</b>' : ''}<br><span class="muted">Odpowiedziało: ${S.round.answered} / ${S.players.filter((p) => p.connected).length}</span>`;
+    peek.innerHTML = `🤫 Tylko dla Ciebie: ${ans}<br><span class="muted">Odpowiedziało: ${S.round.answered} / ${S.players.filter((p) => p.connected).length}</span>`;
   } else if (S.phase === 'final' && S.ranking) {
     peek.style.display = 'block';
     peek.innerHTML = S.ranking.slice(0, 5).map((p) => `${p.rank}. ${esc(p.name)}: ${G.fmtNum(p.score)}`).join('<br>');

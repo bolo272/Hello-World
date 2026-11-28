@@ -34,7 +34,7 @@ app.get('/qr.svg', async (req, res) => {
 });
 
 // ---------------------------------------------------------------- game state
-const DEFAULT_SETTINGS = { rounds: 15, time: 20, ideasRatio: 0.4, auto: false };
+const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: false };
 const game = {
   phase: 'lobby', // lobby | question | reveal | leaderboard | final
   settings: { ...DEFAULT_SETTINGS },
@@ -49,7 +49,7 @@ const game = {
 
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-function buildRounds({ rounds: n, ideasRatio }) {
+function buildRounds({ rounds: n }) {
   const used = new Set();
   const pick = (pred, tier) => {
     // najpierw dokładny poziom, potem najbliższe poziomy
@@ -61,14 +61,7 @@ function buildRounds({ rounds: n, ideasRatio }) {
     if (!pool.length) return null;
     const q = pool[Math.floor(Math.random() * pool.length)]; used.add(q.id); return q;
   };
-  const pickReal = (tier) => {
-    if (Math.random() < ideasRatio) {
-      // IDEAS: na łatwym etapie bierzemy bardziej znane prace (tier 1-2), potem dowolne
-      const ideas = pick((q) => q.kind === 'ideas', tier === 1 ? 2 : 3);
-      if (ideas) return ideas;
-    }
-    return pick((q) => q.real && q.kind !== 'ideas', tier);
-  };
+  const pickReal = (tier) => pick((q) => q.real, tier);
   const pickFake = (tier) => pick((q) => !q.real, tier);
 
   // każda runda to plansza "wskaż fake": dokładnie jeden zmyślony tytuł,
@@ -89,14 +82,13 @@ function buildRounds({ rounds: n, ideasRatio }) {
 
 const round = () => game.rounds[game.idx];
 const correctAnswer = (r) => (r.type === 'single' ? (r.items[0].real ? 'real' : 'fake') : r.items.findIndex((q) => !q.real));
-const isIdeasRound = (r) => r.items.some((q) => q.kind === 'ideas');
 
 function publicItem(q, revealed) {
   const base = { title: q.title };
   if (!revealed) return base;
   return {
     ...base, real: q.real, kind: q.kind, year: q.year ?? null, cites: q.cites ?? null,
-    authors: q.authors ?? null, ideas: q.ideas ?? null, arxiv: q.arxiv ?? null,
+    authors: q.authors ?? null, arxiv: q.arxiv ?? null, note: q.note ?? null,
   };
 }
 
@@ -130,7 +122,7 @@ function screenState() {
       endsAt: game.current.endsAt, duration: game.current.duration,
       answered: game.current.answers.size,
     };
-    if (revealed) { s.round.correct = correctAnswer(r); s.round.ideas = isIdeasRound(r); s.round.stats = roundStats(); }
+    if (revealed) { s.round.correct = correctAnswer(r); s.round.stats = roundStats(); }
   }
   if (['leaderboard', 'final', 'reveal'].includes(game.phase)) {
     s.ranking = ranking();
@@ -188,7 +180,7 @@ function startQuestion() {
 function reveal() {
   if (game.phase !== 'question') return;
   clearTimers();
-  const r = round(); const correct = correctAnswer(r); const ideas = isIdeasRound(r);
+  const r = round(); const correct = correctAnswer(r);
   game.prevRanks = new Map(ranking().map((x) => [x.id, x.rank]));
   for (const p of game.players.values()) {
     const a = game.current.answers.get(p.token);
@@ -197,12 +189,11 @@ function reveal() {
       const left = Math.max(0, game.current.endsAt - a.t) / game.current.duration;
       const speed = Math.round(50 * Math.min(1, left));
       const streakMult = p.streak >= 5 ? 2 : p.streak >= 3 ? 1.5 : 1;
-      const ideasMult = ideas ? 2 : 1;
       // plansze z większą liczbą tytułów są trudniejsze: 2 karty = 100, 3 = 150, 4 = 200, 5 = 250
       const base = r.type === 'pick' ? 100 + 50 * (r.items.length - 2) : 100;
-      const points = Math.round((base + speed) * streakMult * ideasMult);
+      const points = Math.round((base + speed) * streakMult);
       p.score += points; p.lastGain = points;
-      game.current.results.set(p.token, { correct: true, points, base, speed, streak: p.streak, streakMult, ideasMult });
+      game.current.results.set(p.token, { correct: true, points, base, speed, streak: p.streak, streakMult });
     } else {
       p.streak = 0; p.lastGain = 0;
       game.current.results.set(p.token, { correct: false, points: 0, missed: !a, streak: 0 });
@@ -210,7 +201,7 @@ function reveal() {
   }
   game.phase = 'reveal';
   broadcast();
-  if (game.settings.auto) game.autoTimer = setTimeout(showLeaderboard, ideas ? 11000 : 8000);
+  if (game.settings.auto) game.autoTimer = setTimeout(showLeaderboard, 9000);
 }
 
 function showLeaderboard() {
@@ -272,7 +263,6 @@ io.on('connection', (socket) => {
     const st = game.settings;
     if (s.rounds) st.rounds = Math.max(3, Math.min(50, parseInt(s.rounds, 10) || 15));
     if (s.time) st.time = Math.max(5, Math.min(60, parseInt(s.time, 10) || 20));
-    if (s.ideasRatio !== undefined) st.ideasRatio = Math.max(0, Math.min(1, Number(s.ideasRatio)));
     if (s.auto !== undefined) st.auto = !!s.auto;
     broadcast();
   }));

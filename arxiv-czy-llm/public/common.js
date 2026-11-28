@@ -11,7 +11,7 @@ window.G = (() => {
 
   const cites = (n) => { const a = n % 10, b = n % 100; return `${(n ?? 0).toLocaleString('pl-PL')} ${n === 1 ? 'cytowanie' : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 'cytowania' : 'cytowań'}`; };
   const fmtNum = (n) => (n == null ? '—' : n.toLocaleString('pl-PL'));
-  const kindLabel = (q) => ({ famous: 'klasyk arXiv', arxiv: 'świeżynka z arXiv', ideas: 'praca z IDEAS', fake: 'wymyślone przez LLM' }[q.kind] || '');
+  const kindLabel = (q) => ({ famous: 'klasyk arXiv', arxiv: 'świeżynka z arXiv', absurd: 'prawdziwy absurd z arXiv', fake: 'wymyślone przez LLM' }[q.kind] || '');
 
   function redacted(seed) {
     let s = 0; for (const c of seed) s = (s * 31 + c.charCodeAt(0)) >>> 0;

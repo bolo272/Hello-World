@@ -16,8 +16,8 @@ Panel `/host` jest chroniony PIN-em ze zmiennej `ADMIN_PIN`.
 
 - Trafienie daje 100 pkt plus do 50 pkt za szybkość.
 - Seria 3 trafień z rzędu daje mnożnik ×1,5, a seria 5+ daje ×2.
-- Runda z pracą kogoś z IDEAS liczy się podwójnie (×2). Po odsłonięciu wyświetlają się nazwiska.
-- Trudność rośnie z każdą rundą: najpierw klasyki z dziesiątkami tysięcy cytowań, potem mniej znane prace, a na końcu świeże tytuły z arXiv i podchwytliwe fejki.
+- Trudność rośnie z każdą rundą: najpierw słynne prace z tysiącami cytowań, potem mniej znane, a na końcu prawdziwe absurdy z zakamarków arXiv i podchwytliwe fejki.
+- Po odsłonięciu ekran pokazuje prawdziwy tytuł, który najwięcej osób wzięło za fake.
 
 Każda runda to plansza „wskaż fake”: kilka tytułów, z których dokładnie jeden jest zmyślony, a gracz zawsze wskazuje fake. Liczba tytułów rośnie z etapem gry:
 
@@ -48,13 +48,13 @@ ADMIN_PIN=1234 npm start   # http://localhost:3000/screen
 
 ## Baza pytań
 
-Plik `data/questions.json` zawiera 360 pozycji:
+Plik `data/questions.json` zawiera 956 pozycji. Absurd jest celowy po obu stronach: prawdziwe tytuły są dziwne, a fejki równie dziwne.
 
 | Rodzaj (`kind`) | Liczba | Skąd |
 |---|---|---|
-| `famous` | 97 | klasyki AI, liczba cytowań z OpenAlex |
-| `arxiv`  | 56 | świeże tytuły z arXiv (cs.AI / LG / CL / CV, listopad 2026) |
-| `ideas`  | 99 | prace liderów i zespołów IDEAS (OpenAlex + baza POL-on) |
-| `fake`   | 108 | tytuły wymyślone przez LLM, sprawdzone, że nie istnieją |
+| `absurd` | 651 | prawdziwe tytuły o absurdalnym brzmieniu: przeszukanie arXiv po ~150 wzorcach („all you need”, „strikes back”, „secretly”, zwierzęta, jedzenie, popkultura…) oraz lista zweryfikowana w OpenAlex |
+| `famous` | 68 | słynne prace z tysiącami cytowań, na rozgrzewkę |
+| `arxiv`  | 23 | świeże, dziwne tytuły z arXiv (listopad 2026) |
+| `fake`   | 214 | tytuły wymyślone przez LLM, każdy sprawdzony w OpenAlex i arXiv, że nie istnieje |
 
-Każda pozycja ma `tier` (1 = łatwe, 3 = trudne). Prace IDEAS mają pole `ideas` z osobami, których nazwiska pojawiają się po odsłonięciu. Plik można dowolnie edytować: dopisać tytuły, poprawić nazwiska albo usunąć pozycję.
+Każda pozycja ma `tier` (1 = łatwe, 3 = trudne), wyliczony głównie z liczby cytowań. Plik można dowolnie edytować: dopisać tytuły albo usunąć pozycje.

@@ -78,8 +78,8 @@
   .verdict { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
   .verdict .big { font-size: 2.2rem; font-weight: 700; letter-spacing: -.02em; }
   .verdict .big.real { color: var(--real); } .verdict .big.fake { color: var(--fake); }
-  .ideas-panel { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: 1.25rem; }
-  .ideas-panel .ideas-badge { font-size: 1.35rem; }
+  .note-panel { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: 1.25rem; }
+  .trap { font-size: 1.35rem; font-weight: 600; background: var(--panel); border: 1px solid var(--panel-b); padding: .5em 1em; border-radius: 999px; }
   .dist { display: flex; flex-direction: column; gap: .5rem; min-width: 26rem; }
   .dist .row { display: grid; grid-template-columns: 7rem 1fr 3.5rem; gap: .8rem; align-items: center; font-size: 1.1rem; }
   .dist .track { height: 1.1rem; background: rgba(255,255,255,.07); border-radius: 99px; overflow: hidden; }
@@ -184,7 +184,6 @@ async function renderLobby() {
           <span class="pill">🧩 więcej tytułów = więcej punktów</span>
           <span class="pill">⚡ szybciej = więcej punktów</span>
           <span class="pill"><span class="flame">🔥</span> seria 3+ trafień: ×1,5, a 5+: ×2</span>
-          <span class="pill">⭐ praca z IDEAS: ×2</span>
         </div>
       </div>
       <div class="enter-2">
@@ -277,9 +276,8 @@ function shortAuthors(a, n) {
 }
 function revealPaper(item, i, n) {
   const f = G.fakeId(item.title);
-  const ideas = item.kind === 'ideas';
-  const cls = item.real ? (ideas ? 'is-ideas' : 'is-real') : 'is-fake';
-  const authors = item.real ? (item.authors ? esc(shortAuthors(item.authors, n)) : `<span style="font-family:var(--mono)">arXiv:${esc(item.arxiv || '')}</span>`) : '<i>Autor: model językowy 🤖</i>';
+  const cls = item.real ? 'is-real' : 'is-fake';
+  const authors = item.real ? (item.authors ? esc(shortAuthors(item.authors, n)) : '') : '<i>Autor: model językowy 🤖</i>';
   const facts = item.real ? [item.year, item.cites != null ? G.cites(item.cites) : (item.kind === 'arxiv' ? 'świeżo z arXiv' : null), G.kindLabel(item)].filter(Boolean).join(' · ') : 'wymyślone przez LLM';
   return `<div class="paper revealed ${n > 2 ? 'compact' : ''} ${cls}" style="font-size:${fsz(item.title, n)}rem">
     ${n > 1 ? `<div class="label">${L[i]}</div>` : ''}
@@ -287,13 +285,14 @@ function revealPaper(item, i, n) {
     <div class="title">${esc(G.cleanTitle(item.title))}</div>
     <div class="authors fade">${authors}</div>
     <div class="factline fade">${esc(facts)}</div>
-    <div class="stamp ${item.real ? (ideas ? 'ideas' : 'real') : 'fake'}" style="animation-delay:${item.real ? .35 + i * .12 : 0}s">${item.real ? (ideas ? '★ IDEAS' : '✓ Prawdziwy') : '✗ Fake'}</div>
+    <div class="stamp ${item.real ? 'real' : 'fake'}" style="animation-delay:${item.real ? .35 + i * .12 : 0}s">${item.real ? '✓ Prawdziwy' : '✗ Fake'}</div>
   </div>`;
 }
 function renderReveal() {
   const r = S.round; const n = r.items.length; const pick = r.type === 'pick'; const st = r.stats;
-  const ideasItems = r.items.filter((q) => q.kind === 'ideas');
-  const people = [...new Set(ideasItems.flatMap((q) => q.ideas || []))];
+  // prawdziwy tytuł, który najwięcej osób wzięło za fake
+  let trap = null;
+  r.items.forEach((q, i) => { const c = st.counts[i] || 0; if (q.real && c > 0 && (!trap || c > trap.c)) trap = { i, c }; });
   const pct = st.total ? Math.round(st.correctCount / st.total * 100) : 0;
   const labels = pick ? [...L.slice(0, n)] : ['REAL', 'FAKE'];
   const keys = pick ? labels.map((_, i) => String(i)) : ['real', 'fake'];
@@ -312,12 +311,11 @@ function renderReveal() {
       </div>
       <div class="cards ${cardsClass(r)}">${r.items.map((it, i) => revealPaper(it, i, n)).join('')}</div>
       <div class="q-foot">
-        <div class="ideas-panel">${ideasItems.length ? `<span class="ideas-badge pop">⭐ ${ideasItems.length > 1 ? `${ideasItems.length} prace` : 'Praca'} z IDEAS, punkty ×2</span>${people.slice(0, 8).map((p, i) => `<span class="person pop" style="animation-delay:${.25 + i * .12}s">${esc(p)}</span>`).join('')}` : ''}</div>
+        <div class="note-panel">${trap ? `<span class="trap pop">🤯 ${L[trap.i]} jest prawdziwy, a ${trap.c} ${trap.c === 1 ? 'osoba wzięła' : [2, 3, 4].includes(trap.c % 10) && ![12, 13, 14].includes(trap.c % 100) ? 'osoby wzięły' : 'osób wzięło'} go za fake</span>` : st.total && st.correctCount === st.total ? '<span class="trap pop">🎯 Wszyscy trafili!</span>' : ''}</div>
         <div class="dist ${n > 3 ? 'tight' : ''}">${dist}</div>
       </div>
     </div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => stage.querySelectorAll('.track i').forEach((x) => (x.style.width = x.dataset.w + '%'))));
-  if (ideasItems.length) setTimeout(() => G.confetti({ count: 220, colors: ['#ffcb47', '#ffe08a', '#ffae2b', '#ffffff'], origin: { x: .5, y: .55 } }), 350);
 }
 
 // ---------------- leaderboard
