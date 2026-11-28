@@ -34,7 +34,7 @@ app.get('/qr.svg', async (req, res) => {
 });
 
 // ---------------------------------------------------------------- game state
-const DEFAULT_SETTINGS = { rounds: 15, mode: 'mixed', time: 20, ideasRatio: 0.4, auto: false };
+const DEFAULT_SETTINGS = { rounds: 15, time: 20, ideasRatio: 0.4, auto: false };
 const game = {
   phase: 'lobby', // lobby | question | reveal | leaderboard | final
   settings: { ...DEFAULT_SETTINGS },
@@ -49,7 +49,7 @@ const game = {
 
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-function buildRounds({ rounds: n, mode, ideasRatio }) {
+function buildRounds({ rounds: n, ideasRatio }) {
   const used = new Set();
   const pick = (pred, tier) => {
     // najpierw dokładny poziom, potem najbliższe poziomy
@@ -71,33 +71,18 @@ function buildRounds({ rounds: n, mode, ideasRatio }) {
   };
   const pickFake = (tier) => pick((q) => !q.real, tier);
 
-  // ile kart w planszy "wskaż fake" – rośnie z postępem gry
+  // każda runda to plansza "wskaż fake": dokładnie jeden zmyślony tytuł,
+  // liczba tytułów rośnie z postępem gry (2 → 3 → 4 → 5)
   const pickSize = (p) => (p < 0.3 ? 2 : p < 0.6 ? 3 : p < 0.85 ? 4 : 5);
-  const types = [];
-  for (let i = 0; i < n; i++) {
-    if (mode === 'single') types.push('single');
-    else if (mode === 'pair') types.push('pick');
-    else types.push(i % 3 === 2 || (i === n - 1 && n >= 6) ? 'pick' : 'single');
-  }
-  const singles = types.filter((t) => t === 'single').length;
-  const realFlags = shuffle(Array.from({ length: singles }, (_, i) => i % 2 === 0));
-  let si = 0;
   const out = [];
   for (let i = 0; i < n; i++) {
     const p = n === 1 ? 0 : i / (n - 1);
     const tier = p < 0.3 ? 1 : p < 0.65 ? 2 : 3;
-    if (types[i] === 'single') {
-      const isReal = realFlags[si++];
-      const item = isReal ? pickReal(tier) : pickFake(tier);
-      if (!item) continue;
-      out.push({ type: 'single', tier, items: [item] });
-    } else {
-      const size = pickSize(p);
-      const fake = pickFake(tier);
-      const reals = Array.from({ length: size - 1 }, () => pickReal(tier)).filter(Boolean);
-      if (!fake || reals.length < size - 1) continue;
-      out.push({ type: 'pick', tier, items: shuffle([fake, ...reals]) });
-    }
+    const size = pickSize(p);
+    const fake = pickFake(tier);
+    const reals = Array.from({ length: size - 1 }, () => pickReal(tier)).filter(Boolean);
+    if (!fake || reals.length < size - 1) continue;
+    out.push({ type: 'pick', tier, items: shuffle([fake, ...reals]) });
   }
   return out;
 }
@@ -192,7 +177,8 @@ function startQuestion() {
   clearTimers();
   game.idx++;
   if (game.idx >= game.rounds.length) return finish();
-  const duration = game.settings.time * 1000;
+  // więcej tytułów = więcej czytania: +5 s za każdy tytuł ponad dwa
+  const duration = (game.settings.time + 5 * (game.rounds[game.idx].items.length - 2)) * 1000;
   game.current = { startedAt: Date.now() + 600, endsAt: Date.now() + 600 + duration, duration, answers: new Map(), results: new Map() };
   game.phase = 'question';
   game.timer = setTimeout(reveal, duration + 600 + 250);
@@ -285,7 +271,6 @@ io.on('connection', (socket) => {
   socket.on('host:settings', hostOnly((s) => {
     const st = game.settings;
     if (s.rounds) st.rounds = Math.max(3, Math.min(50, parseInt(s.rounds, 10) || 15));
-    if (['single', 'pair', 'mixed'].includes(s.mode)) st.mode = s.mode;
     if (s.time) st.time = Math.max(5, Math.min(60, parseInt(s.time, 10) || 20));
     if (s.ideasRatio !== undefined) st.ideasRatio = Math.max(0, Math.min(1, Number(s.ideasRatio)));
     if (s.auto !== undefined) st.auto = !!s.auto;

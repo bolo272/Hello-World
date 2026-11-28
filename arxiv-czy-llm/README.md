@@ -1,13 +1,13 @@
 # Czy to arXiv czy to LLM? 🎄
 
-Gra na Wigilię IDEAS. Gracze na telefonach zgadują, czy tytuł pracy o AI jest prawdziwy (arXiv), czy wymyślił go model językowy.
+Gra na Wigilię IDEAS. Gracze na telefonach szukają jedynego tytułu pracy o AI, który wymyślił model językowy. Reszta jest prawdziwa, prosto z arXiv.
 
 ## Widoki
 
 | Adres     | Dla kogo                    | Co robi |
 |-----------|-----------------------------|---------|
-| `/screen` | rzutnik lub TV              | kod QR, tytuły, odliczanie, odsłonięcie odpowiedzi, ranking, podium |
-| `/play`   | gracze (link z kodu QR)     | wpisanie nicka i głosowanie REAL / FAKE |
+| `/screen` | rzutnik lub TV              | kod QR, plansze z tytułami, odliczanie, odsłonięcie odpowiedzi, ranking, podium |
+| `/play`   | gracze (link z kodu QR)     | wpisanie nicka i wskazanie fejka |
 | `/host`   | prowadzący (np. na telefonie) | ustawienia, start, „dalej”, podgląd poprawnej odpowiedzi, usuwanie graczy |
 
 Panel `/host` jest chroniony PIN-em ze zmiennej `ADMIN_PIN`.
@@ -19,10 +19,16 @@ Panel `/host` jest chroniony PIN-em ze zmiennej `ADMIN_PIN`.
 - Runda z pracą kogoś z IDEAS liczy się podwójnie (×2). Po odsłonięciu wyświetlają się nazwiska.
 - Trudność rośnie z każdą rundą: najpierw klasyki z dziesiątkami tysięcy cytowań, potem mniej znane prace, a na końcu świeże tytuły z arXiv i podchwytliwe fejki.
 
-Tryby gry:
-- **Real / Fake:** jeden tytuł na rundę.
-- **Wskaż fake:** kilka tytułów, z których dokładnie jeden jest zmyślony, a gracz zawsze wskazuje fake. Liczba tytułów rośnie z etapem gry: 2, potem 3, 4 i na końcu 5. Punkty bazowe to odpowiednio 100, 150, 200 i 250.
-- **Mieszany:** co trzecia runda to „wskaż fake”, a przy 6+ rundach ostatnia runda jest finałem z 5 tytułami.
+Każda runda to plansza „wskaż fake”: kilka tytułów, z których dokładnie jeden jest zmyślony, a gracz zawsze wskazuje fake. Liczba tytułów rośnie z etapem gry:
+
+| Etap | Tytułów | Punkty bazowe |
+|---|---|---|
+| początek | 2 | 100 |
+| środek | 3 | 150 |
+| późniejszy | 4 | 200 |
+| finał | 5 | 250 |
+
+Czas ustawiony w panelu dotyczy planszy z 2 tytułami. Każdy dodatkowy tytuł dodaje 5 s.
 
 ## Hosting na Render (darmowy, bez admina na laptopie)
 

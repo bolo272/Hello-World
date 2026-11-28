@@ -152,7 +152,7 @@ function tierPips(t) { return `<span class="tier">${[1, 2, 3].map((i) => `<i cla
 function render(prev) {
   const key = S.phase + ':' + S.roundNo;
   const info = $('#info');
-  if (S.phase === 'lobby') info.innerHTML = `<span class="pill">${S.settings.rounds} rund</span><span class="pill">${{ single: 'tryb: prawda / fałsz', pair: 'tryb: wskaż fake', mixed: 'tryb: mieszany' }[S.settings.mode]}</span>`;
+  if (S.phase === 'lobby') info.innerHTML = `<span class="pill">${S.settings.rounds} rund</span><span class="pill">od 2 do 5 tytułów</span>`;
   else if (S.phase === 'final') info.innerHTML = `<span class="pill">Koniec gry</span>`;
   else info.innerHTML = `<span class="pill">Runda <b>${S.roundNo}</b> / ${S.totalRounds} ${S.round ? tierPips(S.round.tier) : ''}</span><span class="pill">👥 ${S.players.filter((p) => p.connected).length}</span>`;
 
@@ -179,8 +179,9 @@ async function renderLobby() {
     <div class="lobby">
       <div class="enter">
         <h1>Czy to <span class="chip-arxiv">arXiv</span><br>czy to <span class="chip-llm">LLM</span>?</h1>
-        <p class="lead">Na ekranie pojawi się tytuł pracy naukowej z AI. Prawdziwy, prosto z arXiv, albo zmyślony przez model językowy. Zgadnij, zanim skończy się czas.</p>
+        <p class="lead">W każdej rundzie zobaczysz kilka tytułów prac naukowych z AI. Wszystkie są prosto z arXiv, poza jednym, który zmyślił model językowy. Wskaż fake, zanim skończy się czas.</p>
         <div class="rules">
+          <span class="pill">🧩 więcej tytułów = więcej punktów</span>
           <span class="pill">⚡ szybciej = więcej punktów</span>
           <span class="pill"><span class="flame">🔥</span> seria 3+ trafień: ×1,5, a 5+: ×2</span>
           <span class="pill">⭐ praca z IDEAS: ×2</span>

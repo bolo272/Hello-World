@@ -112,7 +112,7 @@ function showJoin(msg) {
   key = 'join'; $('#me').textContent = '';
   view.innerHTML = `<div class="join enter" style="display:flex;flex-direction:column;gap:16px">
     <h1>Czy to <span class="chip-arxiv">arXiv</span><br>czy to <span class="chip-llm">LLM</span>?</h1>
-    <p class="muted" style="margin:0;font-size:17px;line-height:1.4">Zgaduj, które tytuły prac o AI są prawdziwe, a które wymyślił model językowy.</p>
+    <p class="muted" style="margin:0;font-size:17px;line-height:1.4">W każdej rundzie kilka tytułów prac o AI. Tylko jeden wymyślił model językowy. Znajdź go!</p>
     <input id="nick" maxlength="18" placeholder="Twoje imię lub nick" autocomplete="nickname" enterkeyhint="go">
     <button class="btn" id="go">Dołącz do gry →</button>
     <div class="err" id="err">${esc(msg || '')}</div></div>`;
