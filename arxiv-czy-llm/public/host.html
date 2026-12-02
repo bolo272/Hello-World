@@ -71,7 +71,8 @@ function login(err) {
     <input id="pin" type="text" placeholder="PIN" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" id="go">Wejdź</button>
     <div style="color:var(--fake);text-align:center">${esc(err || '')}</div></div>`;
   const go = () => auth($('#pin').value.trim());
-  $('#go').onclick = go; $('#pin').onkeydown = (e) => e.key === 'Enter' && go();
+  $('#go').onclick = go; $('#pin').onkeydown = (e) => { if (e.key === 'Enter') go(); };
+  $('#pin').focus();
 }
 function auth(p, silent) {
   socket.emit('host:auth', p, (r) => {
