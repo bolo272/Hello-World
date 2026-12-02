@@ -67,8 +67,8 @@ function buildRounds({ rounds: n }) {
   const pickFake = (tier) => pick((q) => !q.real, tier);
 
   // każda runda to plansza "wskaż fake": dokładnie jeden zmyślony tytuł,
-  // liczba tytułów rośnie z postępem gry (2 → 3 → 4 → 5)
-  const pickSize = (p) => (p < 0.3 ? 2 : p < 0.6 ? 3 : p < 0.85 ? 4 : 5);
+  // liczba tytułów rośnie z postępem gry: 2 → 3, a 4 tytuły dopiero w samej końcówce
+  const pickSize = (p) => (p < 0.5 ? 2 : p < 0.85 ? 3 : 4);
   const out = [];
   for (let i = 0; i < n; i++) {
     const p = n === 1 ? 0 : i / (n - 1);
@@ -195,7 +195,7 @@ function reveal() {
       const left = Math.max(0, game.current.endsAt - a.t) / game.current.duration;
       const speed = Math.round(50 * Math.min(1, left));
       const streakMult = p.streak >= 5 ? 2 : p.streak >= 3 ? 1.5 : 1;
-      // plansze z większą liczbą tytułów są trudniejsze: 2 karty = 100, 3 = 150, 4 = 200, 5 = 250
+      // plansze z większą liczbą tytułów są trudniejsze: 2 karty = 100, 3 = 150, 4 = 200
       const base = r.type === 'pick' ? 100 + 50 * (r.items.length - 2) : 100;
       const points = Math.round((base + speed) * streakMult);
       p.score += points; p.lastGain = points;

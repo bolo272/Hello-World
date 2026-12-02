@@ -24,14 +24,13 @@ Gra na Wigilię IDEAS. Gracze na telefonach szukają jedynego tytułu pracy o AI
 - Trudność rośnie z każdą rundą: najpierw słynne prace z tysiącami cytowań, potem mniej znane, a na końcu prawdziwe absurdy z zakamarków arXiv i podchwytliwe fejki.
 - Po odsłonięciu ekran pokazuje prawdziwy tytuł, który najwięcej osób wzięło za fake.
 
-Każda runda to plansza „wskaż fake”: kilka tytułów, z których dokładnie jeden jest zmyślony, a gracz zawsze wskazuje fake. Liczba tytułów rośnie z etapem gry:
+Każda runda to plansza „wskaż fake”: kilka tytułów, z których dokładnie jeden jest zmyślony, a gracz zawsze wskazuje fake. Liczba tytułów rośnie z etapem gry, maksymalnie do 4:
 
 | Etap | Tytułów | Punkty bazowe |
 |---|---|---|
-| początek | 2 | 100 |
-| środek | 3 | 150 |
-| późniejszy | 4 | 200 |
-| finał | 5 | 250 |
+| pierwsza połowa gry | 2 | 100 |
+| druga połowa | 3 | 150 |
+| końcówka (ostatnie ~15% plansz) | 4 | 200 |
 
 Czas ustawiony w panelu dotyczy planszy z 2 tytułami. Każdy dodatkowy tytuł dodaje 5 s.
 
