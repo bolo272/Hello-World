@@ -7,7 +7,7 @@ const QRCode = require('qrcode');
 const { Server } = require('socket.io');
 
 const PORT = process.env.PORT || 3000;
-const ADMIN_PIN = process.env.ADMIN_PIN || String(Math.floor(1000 + Math.random() * 9000));
+const ADMIN_PIN = (process.env.ADMIN_PIN || String(Math.floor(1000 + Math.random() * 9000))).trim();
 const PUBLIC_URL = process.env.PUBLIC_URL || '';
 const QUESTIONS = require('./data/questions.json');
 
@@ -313,7 +313,8 @@ io.on('connection', (socket) => {
   socket.on('screen:hello', () => { socket.join('screen'); socket.emit('state', screenState()); });
 
   socket.on('host:auth', (pin, cb) => {
-    if (String(pin) !== ADMIN_PIN) return cb && cb({ ok: false });
+    // bez rozróżniania wielkości liter i spacji na brzegach – PIN wpisywany na telefonie
+    if (String(pin ?? '').trim().toLowerCase() !== ADMIN_PIN.toLowerCase()) return cb && cb({ ok: false });
     socket.data.host = true; socket.join('host');
     cb && cb({ ok: true });
     socket.emit('hostState', { ...screenState(), host: true, upcoming: hostUpcoming() });

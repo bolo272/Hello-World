@@ -68,7 +68,7 @@ function login(err) {
   authed = false; built = false;
   app.innerHTML = `<div class="login"><div class="brand" style="font-size:22px;justify-content:center"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div>
     <p class="muted" style="text-align:center;margin:0">Panel prowadzącego</p>
-    <input id="pin" inputmode="numeric" placeholder="PIN" autocomplete="off"><button class="btn" id="go">Wejdź</button>
+    <input id="pin" type="text" placeholder="PIN" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" id="go">Wejdź</button>
     <div style="color:var(--fake);text-align:center">${esc(err || '')}</div></div>`;
   const go = () => auth($('#pin').value.trim());
   $('#go').onclick = go; $('#pin').onkeydown = (e) => e.key === 'Enter' && go();
