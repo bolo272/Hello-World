@@ -34,7 +34,7 @@ app.get('/qr.svg', async (req, res) => {
 });
 
 // ---------------------------------------------------------------- game state
-// autopilot domyślnie włączony: w trybie „tylko telefony” prowadzący też gra
+// autopilot domyślnie włączony: gra toczy się sama, prowadzący może ją przyspieszyć
 const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: true };
 const game = {
   phase: 'lobby', // lobby | question | reveal | leaderboard | final | stats
@@ -146,7 +146,6 @@ function playerState(p) {
   }
   s.playersCount = game.players.size;
   s.activeCount = [...game.players.values()].filter((x) => x.connected).length;
-  s.hostOnline = (io.sockets.adapter.rooms.get('host')?.size || 0) > 0;
   if (game.phase === 'lobby') s.lobby = [...game.players.values()].map((x) => x.name);
   if (game.current) {
     const a = game.current.answers.get(p.token);

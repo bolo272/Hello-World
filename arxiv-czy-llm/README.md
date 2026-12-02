@@ -4,18 +4,18 @@ Gra na Wigilię IDEAS. Gracze na telefonach szukają jedynego tytułu pracy o AI
 
 ## Jak grać (same telefony, bez rzutnika i laptopa)
 
-1. Organizator otwiera link do gry na swoim telefonie, wpisuje nick, stuka **🎛️** u góry i podaje PIN (`ADMIN_PIN`). Od tej chwili ma na dole pasek sterowania, a przy tym nadal gra jak wszyscy.
-2. Każdy telefon w poczekalni pokazuje **kod QR** i przycisk „Udostępnij link”, więc gracze sami zapraszają kolejnych.
-3. Organizator stuka **▶ Start gry**. Domyślnie działa **autopilot**: plansza, odpowiedź, ranking i kolejna plansza przechodzą same. Ustawienia (⚙️) pozwalają wyłączyć autopilot, zmienić liczbę rund i czas oraz usuwać graczy.
-4. Wszystko widać na telefonach: numer planszy, licznik odpowiedzi, rozkład głosów, ranking top 5 z Twoją pozycją, podium i statystyki wieczoru.
+1. Prowadzący otwiera na swoim telefonie `…/host` i wpisuje PIN (`ADMIN_PIN`). Panel od razu pokazuje **kod QR** do zeskanowania oraz przyciski „Udostępnij link” i „Kopiuj link”.
+2. Gracze skanują kod (albo klikają link), wpisują nick i czekają w poczekalni. Każdy telefon gracza też pokazuje kod QR, więc mogą zapraszać kolejnych.
+3. Prowadzący stuka **▶ Start gry**. Domyślnie działa **autopilot**: plansza, odpowiedź, ranking i kolejna plansza przechodzą same, a przycisk w panelu pozwala przyspieszyć. W trakcie panel pokazuje tytuły z oznaczonym fejkiem, licznik odpowiedzi, wynik rundy i top 5. Przycisk „Pokaż kod QR dla spóźnionych” wpuszcza kolejnych graczy w trakcie gry.
+4. Gracze widzą wszystko na telefonach: planszę, odliczanie, rozkład głosów, ranking, podium i statystyki wieczoru. Po statystykach prowadzący może kliknąć „Zagraj jeszcze raz”.
 
 ## Widoki
 
 | Adres     | Dla kogo | Co robi |
 |-----------|----------|---------|
-| `/play`   | wszyscy (link z kodu QR) | gra; po wpisaniu PIN-u pod 🎛️ także sterowanie |
+| `/play`   | gracze (link z kodu QR) | cała gra na telefonie |
+| `/host`   | prowadzący (telefon, PIN) | kod QR, start, „dalej”, autopilot, podgląd odpowiedzi, ranking, usuwanie graczy |
 | `/screen` | opcjonalnie: rzutnik lub TV | duży ekran z kodem QR, planszami, rankingiem, podium i statystykami |
-| `/host`   | opcjonalnie: prowadzący, który nie gra | osobny panel sterowania z podglądem poprawnej odpowiedzi |
 
 ## Zasady punktacji
 
@@ -37,7 +37,7 @@ Czas ustawiony w panelu dotyczy planszy z 2 tytułami. Każdy dodatkowy tytuł d
 
 ## Przebieg i sterowanie
 
-Grą steruje się jednym dużym przyciskiem (pasek 🎛️ na telefonie albo panel `/host`): start, odsłonięcie, ranking, następna plansza, a po podium statystyki. Pytanie odsłania się samo, gdy minie czas albo wszyscy odpowiedzą. Opcja **Autopilot** (domyślnie włączona) przełącza ekrany automatycznie: odsłonięcie trwa 9 s, ranking 6 s, a podium 15 s, po czym pojawiają się statystyki.
+Grą steruje się z panelu `/host` jednym dużym przyciskiem: start, odsłonięcie, ranking, następna plansza, a po podium statystyki. Pytanie odsłania się samo, gdy minie czas albo wszyscy odpowiedzą. Opcja **Autopilot** (domyślnie włączona) przełącza ekrany automatycznie: odsłonięcie trwa 9 s, ranking 6 s, a podium 15 s, po czym pojawiają się statystyki.
 
 Po podium wyświetlają się **statystyki wieczoru**:
 - najłatwiejszy fake,
