@@ -34,7 +34,8 @@ app.get('/qr.svg', async (req, res) => {
 });
 
 // ---------------------------------------------------------------- game state
-const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: false };
+// autopilot domyślnie włączony: w trybie „tylko telefony” prowadzący też gra
+const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: true };
 const game = {
   phase: 'lobby', // lobby | question | reveal | leaderboard | final | stats
   history: [], // podsumowanie każdej rundy do statystyk końcowych
@@ -140,9 +141,13 @@ function playerState(p) {
   if (s.ranking) {
     const me = s.ranking.find((x) => x.id === p.id);
     s.me.rank = me ? me.rank : null; s.me.of = s.ranking.length;
-    s.ranking = s.ranking.slice(0, 3);
+    s.ranking = s.ranking.slice(0, 5);
+    if (s.prevRanks) s.prevRanks = Object.fromEntries(Object.entries(s.prevRanks).filter(([id]) => id === p.id || s.ranking.some((x) => x.id === id)));
   }
   s.playersCount = game.players.size;
+  s.activeCount = [...game.players.values()].filter((x) => x.connected).length;
+  s.hostOnline = (io.sockets.adapter.rooms.get('host')?.size || 0) > 0;
+  if (game.phase === 'lobby') s.lobby = [...game.players.values()].map((x) => x.name);
   if (game.current) {
     const a = game.current.answers.get(p.token);
     s.myAnswer = a ? a.choice : null;
@@ -153,7 +158,7 @@ function playerState(p) {
 
 function broadcast() {
   io.to('screen').emit('state', screenState());
-  io.to('host').emit('state', { ...screenState(), host: true, upcoming: hostUpcoming() });
+  io.to('host').emit('hostState', { ...screenState(), host: true, upcoming: hostUpcoming() });
   for (const p of game.players.values()) if (p.socketId) io.to(p.socketId).emit('state', playerState(p));
 }
 let bTimer = null;
@@ -312,7 +317,8 @@ io.on('connection', (socket) => {
     if (String(pin) !== ADMIN_PIN) return cb && cb({ ok: false });
     socket.data.host = true; socket.join('host');
     cb && cb({ ok: true });
-    socket.emit('state', { ...screenState(), host: true, upcoming: hostUpcoming() });
+    socket.emit('hostState', { ...screenState(), host: true, upcoming: hostUpcoming() });
+    broadcastSoon();
   });
   const hostOnly = (fn) => (...args) => { if (socket.data.host) fn(...args); };
   socket.on('host:settings', hostOnly((s) => {
@@ -373,6 +379,7 @@ io.on('connection', (socket) => {
   socket.on('disconnect', () => {
     const p = game.players.get(socket.data.token);
     if (p && p.socketId === socket.id) { p.connected = false; p.socketId = null; broadcastSoon(); }
+    if (socket.data.host) broadcastSoon();
   });
 });
 

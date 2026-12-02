@@ -9,47 +9,49 @@
 <style>
   body { min-height: 100dvh; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
   .app { min-height: 100dvh; display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; }
-  .top { display: flex; justify-content: space-between; align-items: center; font-size: 15px; min-height: 36px; }
+  body.hosting .app { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 15px; min-height: 36px; gap: 8px; }
   .top .brand { font-size: 17px; }
-  .me { color: var(--muted); font-size: 14px; text-align: right; line-height: 1.2; }
+  .me { color: var(--muted); font-size: 14px; text-align: right; line-height: 1.2; white-space: nowrap; }
   .me b { color: var(--ink); font-variant-numeric: tabular-nums; }
-  .top-r { display: flex; align-items: center; gap: 10px; }
-  .mute { background: var(--panel); border: 1px solid var(--panel-b); color: var(--ink); border-radius: 999px; width: 34px; height: 34px; font-size: 15px; display: grid; place-items: center; padding: 0; }
-  .pstats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-  .pstats div { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 14px; padding: 12px; text-align: center; }
-  .pstats b { display: block; font-size: 28px; }
-  .pstats span { color: var(--muted); font-size: 13px; }
-  .view { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 10px 0; }
+  .top-r { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { background: var(--panel); border: 1px solid var(--panel-b); color: var(--ink); border-radius: 999px; min-width: 34px; height: 34px; font-size: 15px; display: grid; place-items: center; padding: 0 8px; }
+  .view { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 10px 0; }
 
   h1 { font-size: 38px; line-height: 1.02; margin: 0; letter-spacing: -.03em; }
-  .join input { width: 100%; font-size: 22px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--panel-b); background: rgba(255,255,255,.06); color: var(--ink); outline: none; font-weight: 600; }
+  h2 { letter-spacing: -.02em; }
+  .join input, .sheet input[type=password], .pin input { width: 100%; font-size: 22px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--panel-b); background: rgba(255,255,255,.06); color: var(--ink); outline: none; font-weight: 600; }
   .join input:focus { border-color: #7c8cff; box-shadow: 0 0 0 4px rgba(124,140,255,.25); }
   .join .btn { width: 100%; font-size: 20px; padding: 18px; }
   .err { color: var(--fake); font-weight: 600; min-height: 1.3em; }
+  .card { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 16px; padding: 14px 16px; }
 
-  .wait { text-align: center; }
-  .wait .big { font-size: 64px; animation: bob 2s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(-10px) rotate(6deg); } }
-  .wait h2 { font-size: 28px; margin: 8px 0 4px; }
+  /* lobby */
+  .hello { text-align: center; }
+  .hello h2 { font-size: 26px; margin: 4px 0 2px; }
+  .qr { background: #fff; color: #0b1020; border-radius: 20px; padding: 14px 14px 12px; text-align: center; box-shadow: 0 30px 70px -30px rgba(0,0,0,.8); }
+  .qr img { width: min(56vw, 220px); height: auto; display: block; margin: 0 auto; }
+  .qr .u { font-family: var(--mono); font-weight: 600; font-size: 13px; margin-top: 6px; word-break: break-all; }
+  .qr .cap { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .share { width: 100%; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .chips span { background: var(--panel); border: 1px solid var(--panel-b); padding: 5px 11px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  .chips span.me-chip { border-color: var(--real); color: var(--real); }
+  .hint { text-align: center; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .warn { text-align: center; font-size: 14px; color: var(--gold); background: rgba(255,203,71,.1); border: 1px solid rgba(255,203,71,.35); border-radius: 12px; padding: 10px 12px; }
 
-  .timer { height: 8px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; }
+  /* question */
+  .qtop { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--muted); }
+  .qtop b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .qtop .secs { font-size: 22px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .qtop .secs.low { color: var(--fake); }
+  .timer { height: 8px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; margin-top: -8px; }
   .timer i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--real), #7c8cff); border-radius: inherit; transform-origin: left; }
   .timer.low i { background: var(--fake); }
+  .qhint { text-align: center; color: var(--muted); font-size: 15px; }
 
   .paper { font-size: 26px; padding: 18px 18px 16px; border-radius: 16px; }
   .paper .title { font-size: 1em; }
-  .paper .meta { font-size: 11px; }
-  .qhint { text-align: center; color: var(--muted); font-size: 15px; }
-
-  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .ans { height: 130px; border-radius: 22px; font-size: 26px; font-weight: 700; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: transform .12s, opacity .3s, filter .3s; }
-  .ans small { font-size: 13px; font-weight: 500; opacity: .85; }
-  .ans.real { background: linear-gradient(160deg, #2cf0b8, var(--real-d)); color: #032419; box-shadow: 0 14px 36px -12px rgba(31,216,164,.8); }
-  .ans.fake { background: linear-gradient(160deg, #ff7189, var(--fake-d)); box-shadow: 0 14px 36px -12px rgba(255,79,109,.8); }
-  .ans:active { transform: scale(.95); }
-  .ans.chosen { outline: 4px solid #fff; outline-offset: 3px; }
-  .answers.locked .ans:not(.chosen) { opacity: .25; filter: grayscale(1); }
-
   .pair-cards { display: flex; flex-direction: column; gap: 12px; }
   .pair-cards .paper { font-size: 19px; text-align: left; cursor: pointer; transition: transform .12s, opacity .3s, filter .3s; padding-top: 22px; }
   .pair-cards .paper:active { transform: scale(.98); }
@@ -60,74 +62,220 @@
   .pair-cards.many { gap: 9px; }
   .pair-cards.many .paper { font-size: 16px; padding: 16px 14px 10px; }
   .pair-cards.many .paper .tap { margin-top: 4px; font-size: 11px; }
-  .truth .t { font-size: 15px; }
-  .locked-msg { text-align: center; font-weight: 600; color: var(--muted); }
+  .locked-msg { text-align: center; font-weight: 600; color: var(--muted); min-height: 1.2em; }
 
+  /* reveal */
   .result { text-align: center; }
-  .result .icon { font-size: 84px; line-height: 1; }
-  .result h2 { font-size: 40px; margin: 6px 0 2px; letter-spacing: -.02em; }
+  .result .icon { font-size: 72px; line-height: 1; }
+  .result h2 { font-size: 38px; margin: 6px 0 2px; }
   .result.ok h2 { color: var(--real); } .result.bad h2 { color: var(--fake); }
-  .result .pts { font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .result .pts { font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .result p { margin: 4px 0; }
   .bonuses { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
-  .bonus { padding: 6px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--panel-b); font-weight: 600; font-size: 15px; }
-  .bonus.gold { background: rgba(255,203,71,.15); border-color: rgba(255,203,71,.5); color: var(--gold); }
+  .bonus { padding: 6px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--panel-b); font-weight: 600; font-size: 14px; }
   .bonus.hot { background: rgba(255,120,60,.15); border-color: rgba(255,120,60,.5); color: #ffa26b; }
-  .truth { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.4; }
-  .truth .t { font-family: var(--serif); font-size: 17px; font-weight: 600; }
-  .truth .ok { color: var(--real); font-weight: 700; } .truth .no { color: var(--fake); font-weight: 700; }
+  .sum { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+  .sum span { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 999px; padding: 5px 12px; }
+  .sum .trap { border-color: rgba(255,203,71,.45); color: var(--gold); }
+  .truth { display: flex; flex-direction: column; gap: 8px; }
+  .titem { background: var(--panel); border: 1px solid var(--panel-b); border-left: 4px solid var(--real); border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.35; }
+  .titem.fk { border-left-color: var(--fake); background: rgba(255,79,109,.08); }
+  .titem .t { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+  .titem .m { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; color: var(--muted); }
+  .titem .ok { color: var(--real); font-weight: 700; } .titem .no { color: var(--fake); font-weight: 700; }
+  .titem .mine { color: var(--ink); font-weight: 700; }
 
-  .rank { text-align: center; }
-  .rank .n { font-size: 110px; font-weight: 700; line-height: 1; letter-spacing: -.04em; background: linear-gradient(180deg, #fff, #9aa3d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .rank .n.gold { background: linear-gradient(180deg, #ffe08a, #e0a516); -webkit-background-clip: text; background-clip: text; }
-  .rank .of { color: var(--muted); font-size: 18px; }
-  .rank .score { font-size: 26px; font-weight: 700; margin-top: 10px; }
-  .podium-mini { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .podium-mini div { display: flex; justify-content: space-between; background: var(--panel); border: 1px solid var(--panel-b); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
+  /* ranking */
+  .lbh { display: flex; justify-content: space-between; align-items: baseline; }
+  .lbh h2 { font-size: 28px; margin: 0; }
+  .lbh small { color: var(--muted); }
+  .lb { display: flex; flex-direction: column; gap: 7px; }
+  .lrow { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--panel-b); border-radius: 12px; padding: 11px 12px; font-size: 16px; opacity: 0; animation: enter .5s var(--ease-out) forwards; }
+  .lrow .rk { font-weight: 700; color: var(--muted); }
+  .lrow .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lrow .g { font-size: 13px; font-weight: 700; color: var(--real); }
+  .lrow .sc { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lrow.r1 { border-color: rgba(255,203,71,.5); background: linear-gradient(90deg, rgba(255,203,71,.18), var(--panel)); } .lrow.r1 .rk { color: var(--gold); }
+  .lrow.you { border-color: var(--real); box-shadow: 0 0 0 1px var(--real) inset; }
+  .lrow .up { color: var(--real); font-size: 12px; margin-left: 4px; }
+  .dots { text-align: center; color: var(--muted); letter-spacing: .3em; }
 
-  .kicked { text-align: center; }
+  /* final */
+  .podium { display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin-top: 6px; }
+  .pod { flex: 1; text-align: center; max-width: 140px; }
+  .pod .who { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0; animation: pop .5s var(--ease) forwards; }
+  .pod .pts { color: var(--muted); font-size: 12px; margin-bottom: 4px; opacity: 0; animation: fade .4s ease forwards; }
+  .pod .block { border-radius: 12px 12px 0 0; display: grid; place-items: start center; padding-top: 8px; font-size: 30px; font-weight: 700; transform-origin: bottom; animation: rise .9s var(--ease-out) both; }
+  @keyframes rise { from { transform: scaleY(0); } }
+  .pod.p1 .block { height: 150px; background: linear-gradient(180deg, var(--gold), #c58f14); color: #3a2600; }
+  .pod.p2 .block { height: 110px; background: linear-gradient(180deg, #dfe4ff, #8f98c4); color: #1b2142; }
+  .pod.p3 .block { height: 80px; background: linear-gradient(180deg, #f0b27f, #a9653a); color: #3b1a05; }
+  .mine-place { text-align: center; font-size: 17px; }
+  .mine-place b { font-size: 22px; }
+
+  /* stats */
+  .pstats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pstats div { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 14px; padding: 10px; text-align: center; }
+  .pstats b { display: block; font-size: 24px; }
+  .pstats span { color: var(--muted); font-size: 12px; }
+  .scard { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 14px; padding: 12px 14px; opacity: 0; animation: enter .5s var(--ease-out) forwards; }
+  .scard .l { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .scard .t { font-family: var(--serif); font-size: 16px; font-weight: 600; margin: 3px 0; line-height: 1.25; }
+  .scard .w { font-size: 22px; font-weight: 700; margin: 2px 0; }
+  .scard .v { font-size: 13px; color: var(--muted); }
+  .scard .v b { color: var(--ink); }
+  .sec { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 6px 0 -4px; }
+
+  /* host controls */
+  .hostbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 14px max(12px, env(safe-area-inset-bottom)); background: rgba(8,12,26,.92); backdrop-filter: blur(10px); border-top: 1px solid var(--panel-b); display: none; }
+  body.hosting .hostbar { display: block; }
+  .hostbar .in { max-width: 560px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+  .hostbar .lbl { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .hostbar .ph { font-size: 13px; color: var(--muted); }
+  .hostbar .next { flex: 1; font-size: 17px; padding: 15px 12px; border-radius: 14px; }
+  .hostbar .gear { width: 52px; height: 52px; border-radius: 14px; font-size: 22px; background: var(--panel); border: 1px solid var(--panel-b); color: var(--ink); }
+  .overlay { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.6); display: none; align-items: flex-end; justify-content: center; }
+  .overlay.open { display: flex; }
+  .sheet { width: 100%; max-width: 560px; max-height: 88dvh; overflow: auto; background: #10152c; border: 1px solid var(--panel-b); border-radius: 22px 22px 0 0; padding: 18px 16px max(18px, env(safe-area-inset-bottom)); animation: up .3s var(--ease-out); }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  .sheet h3 { margin: 0 0 12px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+  .field { margin: 14px 0; }
+  .field .row { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+  .field .row b { color: var(--ink); }
+  input[type=range] { width: 100%; accent-color: #7c8cff; }
+  .toggle { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .toggle input { width: 22px; height: 22px; accent-color: #1fd8a4; }
+  .plist { display: flex; flex-wrap: wrap; gap: 6px; }
+  .plist span { background: var(--panel); border: 1px solid var(--panel-b); padding: 5px 10px; border-radius: 999px; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+  .plist span.off { opacity: .45; }
+  .plist button { background: none; color: var(--fake); font-weight: 700; font-size: 15px; padding: 0 2px; }
+  .row2 { display: flex; gap: 8px; } .row2 .btn { flex: 1; font-size: 14px; padding: 12px; }
   .footer { text-align: center; font-size: 12px; color: rgba(255,255,255,.3); }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top"><div class="brand"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div><div class="top-r"><div class="me" id="me"></div><button class="mute" id="mute" aria-label="Dźwięk">🔊</button></div></div>
+  <div class="top"><div class="brand"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div>
+    <div class="top-r"><div class="me" id="me"></div><button class="icon-btn" id="hostBtn" aria-label="Prowadzę">🎛️</button><button class="icon-btn" id="mute" aria-label="Dźwięk">🔊</button></div></div>
   <div class="view" id="view"></div>
   <div class="footer" id="foot"></div>
 </div>
+
+<div class="hostbar" id="hostbar"><div class="in">
+  <div style="min-width:0;flex:0 0 auto;max-width:34%"><div class="lbl">🎛️ Prowadzisz</div><div class="ph" id="hbPhase"></div></div>
+  <button class="btn go next" id="hbNext">▶ Start</button>
+  <button class="gear" id="hbGear" aria-label="Ustawienia">⚙️</button>
+</div></div>
+
+<div class="overlay" id="pinOv"><div class="sheet pin">
+  <h3>🎛️ Panel prowadzącego <button class="icon-btn" data-close>✕</button></h3>
+  <p class="muted" style="margin-top:0">Wpisz PIN, żeby sterować grą z tego telefonu. Nadal grasz jak wszyscy.</p>
+  <input id="pinIn" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+  <div class="err" id="pinErr"></div>
+  <button class="btn" id="pinGo" style="width:100%">Prowadzę</button>
+</div></div>
+
+<div class="overlay" id="setOv"><div class="sheet">
+  <h3>⚙️ Ustawienia gry <button class="icon-btn" data-close>✕</button></h3>
+  <div class="field"><div class="row"><span>Liczba rund</span><b id="roundsO"></b></div><input type="range" id="rounds" min="3" max="40" step="1"></div>
+  <div class="field"><div class="row"><span>Czas na planszę z 2 tytułami (+5 s za każdy kolejny)</span><b id="timeO"></b></div><input type="range" id="time" min="8" max="45" step="1"></div>
+  <div class="field"><label class="toggle"><input type="checkbox" id="auto"> Autopilot: gra sama przechodzi dalej</label>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">Polecane, gdy prowadzisz i grasz jednocześnie. Wyłącz, jeśli chcesz sam decydować, kiedy przejść dalej.</p></div>
+  <div class="field"><div class="row"><span>Gracze</span><b id="pc"></b></div><div class="plist" id="plist"></div></div>
+  <div class="row2" style="margin-top:14px"><button class="btn ghost" id="restart">↺ Nowa gra</button><button class="btn danger" id="wipe">🗑 Reset + usuń graczy</button></div>
+  <button class="btn ghost" id="unhost" style="width:100%;margin-top:10px;font-size:14px">Przestań prowadzić na tym telefonie</button>
+</div></div>
+
 <script src="/socket.io/socket.io.js"></script>
 <script src="/common.js"></script>
 <script>
 const { $, esc } = G;
+const L = 'ABCDE';
 const play = (n) => G.sfx.play(n);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+const plural = (n, one, few, many) => n === 1 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many;
+
+// ---- dźwięk
 const muteBtn = $('#mute');
 const muteUI = () => { muteBtn.textContent = G.sfx.muted ? '🔇' : '🔊'; };
 muteUI();
 muteBtn.onclick = (e) => { e.stopPropagation(); G.sfx.toggle(); muteUI(); play('tap'); };
 document.addEventListener('pointerdown', () => G.sfx.unlock(), { once: true });
+
 const socket = io();
 const view = $('#view');
-const TOKEN_KEY = 'axllm_token';
-let token = null; try { token = localStorage.getItem(TOKEN_KEY); } catch (e) {}
-let S = null, key = '', raf = null, joined = false, pending = null;
+let token = store.get('axllm_token');
+let pin = store.get('axllm_pin');
+let S = null, H = null, key = '', raf = null, joined = false, pending = null, hosting = false;
 
 socket.on('connect', () => {
   $('#foot').textContent = '';
-  if (token) socket.emit('player:resume', token, (r) => { if (r.ok) joined = true; else { token = null; try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} showJoin(); } });
+  if (pin) authHost(pin, true);
+  if (token) socket.emit('player:resume', token, (r) => { if (r.ok) joined = true; else { token = null; store.set('axllm_token', null); showJoin(); } });
   else showJoin();
 });
 socket.on('disconnect', () => { $('#foot').textContent = 'Łączenie ponownie…'; });
-socket.on('kicked', () => { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} token = null; joined = false; key = ''; showJoin('Gra została zresetowana. Dołącz ponownie.'); });
+socket.on('kicked', () => { store.set('axllm_token', null); token = null; joined = false; key = ''; showJoin('Gra została zresetowana. Dołącz ponownie.'); });
 socket.on('state', (s) => { if (!joined) return; G.syncClock(s); S = s; render(); });
+socket.on('hostState', (s) => { H = s; hostUI(); });
 
+// ---------------------------------------------------------------- prowadzący
+const open = (id) => $(id).classList.add('open');
+const close = (id) => $(id).classList.remove('open');
+document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => b.closest('.overlay').classList.remove('open')));
+document.querySelectorAll('.overlay').forEach((o) => (o.onclick = (e) => { if (e.target === o) o.classList.remove('open'); }));
+$('#hostBtn').onclick = () => { if (hosting) open('#setOv'); else { $('#pinErr').textContent = ''; open('#pinOv'); setTimeout(() => $('#pinIn').focus(), 100); } };
+$('#pinGo').onclick = () => authHost($('#pinIn').value.trim());
+$('#pinIn').onkeydown = (e) => { if (e.key === 'Enter') authHost($('#pinIn').value.trim()); };
+function authHost(p, silent) {
+  socket.emit('host:auth', p, (r) => {
+    if (r && r.ok) { pin = p; store.set('axllm_pin', p); hosting = true; document.body.classList.add('hosting'); close('#pinOv'); if (!silent) play('pop'); }
+    else { if (silent) { pin = null; store.set('axllm_pin', null); } else { $('#pinErr').textContent = 'Zły PIN'; play('wrong'); } }
+  });
+}
+$('#unhost').onclick = () => { pin = null; store.set('axllm_pin', null); hosting = false; document.body.classList.remove('hosting'); close('#setOv'); socket.disconnect(); socket.connect(); };
+
+const NEXT = { lobby: '▶ Start gry', question: '⏭ Odsłoń teraz', reveal: '📊 Ranking', leaderboard: '➡ Następna plansza', final: '📈 Statystyki', stats: '↺ Zagraj jeszcze raz' };
+const PH = { lobby: 'Poczekalnia', question: 'Pytanie trwa', reveal: 'Odpowiedź', leaderboard: 'Ranking', final: 'Podium', stats: 'Koniec' };
+$('#hbNext').onclick = () => { play('tap'); if (H && H.phase === 'stats') { if (confirm('Wrócić do poczekalni i zagrać jeszcze raz?')) socket.emit('host:reset', true); } else socket.emit('host:next'); };
+$('#hbGear').onclick = () => open('#setOv');
+const send = (o) => socket.emit('host:settings', o);
+$('#rounds').oninput = (e) => { $('#roundsO').textContent = e.target.value; };
+$('#rounds').onchange = (e) => send({ rounds: e.target.value });
+$('#time').oninput = (e) => { $('#timeO').textContent = e.target.value + ' s'; };
+$('#time').onchange = (e) => send({ time: e.target.value });
+$('#auto').onchange = (e) => send({ auto: e.target.checked });
+$('#restart').onclick = () => confirm('Wrócić do poczekalni i wyzerować punkty?') && (socket.emit('host:reset', true), close('#setOv'));
+$('#wipe').onclick = () => confirm('Usunąć wszystkich graczy i wrócić do poczekalni?') && (socket.emit('host:reset', false), close('#setOv'));
+
+function hostUI() {
+  if (!H) return;
+  const st = H.settings;
+  $('#hbPhase').textContent = PH[H.phase] + (H.phase === 'lobby' || !H.totalRounds ? '' : ` · ${H.roundNo}/${H.totalRounds}`) + (st.auto && !['lobby', 'stats'].includes(H.phase) ? ' · auto' : '');
+  const nb = $('#hbNext'); nb.textContent = NEXT[H.phase];
+  nb.disabled = H.phase === 'lobby' && !H.players.length;
+  if (document.activeElement?.type !== 'range') {
+    $('#rounds').value = st.rounds; $('#roundsO').textContent = st.rounds;
+    $('#time').value = st.time; $('#timeO').textContent = st.time + ' s';
+  }
+  $('#auto').checked = st.auto;
+  $('#pc').textContent = H.players.length;
+  $('#plist').innerHTML = H.players.map((p) => `<span class="${p.connected ? '' : 'off'}">${esc(p.name)}<button data-id="${p.id}" aria-label="Usuń">×</button></span>`).join('') || '<span class="muted" style="border:0;background:none">Nikt jeszcze nie dołączył</span>';
+  $('#plist').querySelectorAll('button').forEach((b) => (b.onclick = () => confirm('Usunąć gracza?') && socket.emit('host:kick', b.dataset.id)));
+  if (S && S.phase === 'lobby') renderLobby();
+}
+
+// ---------------------------------------------------------------- dołączanie
 function showJoin(msg) {
   if (joined) return;
   key = 'join'; $('#me').textContent = '';
   view.innerHTML = `<div class="join enter" style="display:flex;flex-direction:column;gap:16px">
     <h1>Czy to <span class="chip-arxiv">arXiv</span><br>czy to <span class="chip-llm">LLM</span>?</h1>
-    <p class="muted" style="margin:0;font-size:17px;line-height:1.4">W każdej rundzie kilka tytułów prac o AI. Tylko jeden wymyślił model językowy. Znajdź go!</p>
+    <p class="muted" style="margin:0;font-size:17px;line-height:1.4">W każdej rundzie kilka tytułów prac o AI. Wszystkie są prawdziwe, poza jednym, który wymyślił model językowy. Znajdź go!</p>
     <input id="nick" maxlength="18" placeholder="Twoje imię lub nick" autocomplete="nickname" enterkeyhint="go">
     <button class="btn" id="go">Dołącz do gry →</button>
-    <div class="err" id="err">${esc(msg || '')}</div></div>`;
+    <div class="err" id="err">${esc(msg || '')}</div>
+    <p class="hint" style="margin:0">Organizujesz grę? Dołącz jak wszyscy, a potem stuknij 🎛️ u góry.</p></div>`;
   const inp = $('#nick');
   const go = () => {
     const name = inp.value.trim(); if (!name) { $('#err').textContent = 'Wpisz imię lub nick 🙂'; inp.focus(); return; }
@@ -135,114 +283,146 @@ function showJoin(msg) {
     socket.emit('player:join', name, (r) => {
       $('#go').disabled = false;
       if (!r.ok) { $('#err').textContent = r.error; view.querySelector('.join').classList.add('shake'); setTimeout(() => view.querySelector('.join')?.classList.remove('shake'), 500); return; }
-      token = r.token; try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
-      joined = true;
+      token = r.token; store.set('axllm_token', token); joined = true;
     });
   };
   $('#go').onclick = go; inp.onkeydown = (e) => { if (e.key === 'Enter') go(); };
 }
 
+// ---------------------------------------------------------------- render
 function render() {
   const m = S.me;
   $('#me').innerHTML = `${esc(m.name)}<br><b>${G.fmtNum(m.score)}</b> pkt${m.streak >= 2 ? ` · <span class="flame">🔥</span>${m.streak}` : ''}`;
   const k = S.phase + ':' + S.roundNo;
-  if (k === key) { if (S.phase === 'lobby') renderLobby(); return; }
+  if (k === key) { if (S.phase === 'lobby') renderLobby(); if (S.phase === 'question') updateCount(); return; }
   key = k; cancelAnimationFrame(raf); pending = null;
-  ({ lobby: renderLobby, question: renderQuestion, reveal: renderReveal, leaderboard: renderRank, final: renderFinal, stats: renderMyStats })[S.phase]();
+  ({ lobby: renderLobby, question: renderQuestion, reveal: renderReveal, leaderboard: renderRank, final: renderFinal, stats: renderStats })[S.phase]();
 }
 
+let joinUrl = location.origin + '/play';
+fetch('/join-info').then((r) => r.json()).then((j) => { joinUrl = j.url; const u = $('#qrUrl'); if (u) u.textContent = joinUrl.replace(/^https?:\/\//, ''); }).catch(() => {});
 function renderLobby() {
-  view.innerHTML = `<div class="wait fade"><div class="big">🎄</div><h2>Jesteś w grze!</h2>
-    <p class="muted" style="font-size:17px">Czekamy, aż prowadzący wystartuje grę.<br>Graczy w poczekalni: <b style="color:var(--ink)">${S.playersCount}</b></p>
-    <p class="muted" style="font-size:14px;margin-top:26px">Wskazówka: im szybciej odpowiesz, tym więcej punktów. Seria trafień daje mnożnik 🔥, a większe plansze są warte więcej 🧩</p></div>`;
+  const n = S.playersCount; const names = S.lobby || [];
+  view.innerHTML = `<div class="hello"><div style="font-size:44px">🎄</div><h2>Jesteś w grze, ${esc(S.me.name)}!</h2>
+      <div class="muted">${n} ${plural(n, 'gracz', 'graczy', 'graczy')} w poczekalni</div></div>
+    <div class="qr"><div class="cap">Pokaż znajomym, niech zeskanują</div><img src="/qr.svg" alt="Kod QR do gry"><div class="u" id="qrUrl">${esc(joinUrl.replace(/^https?:\/\//, ''))}</div></div>
+    ${navigator.share ? '<button class="btn ghost share" id="share">📤 Udostępnij link do gry</button>' : ''}
+    <div class="chips">${names.map((x) => `<span class="${x === S.me.name ? 'me-chip' : ''}">${esc(x)}</span>`).join('')}</div>
+    ${hosting ? `<div class="card" style="font-size:14px;line-height:1.5"><b>Prowadzisz grę.</b> ${S.settings.rounds} rund, ${S.settings.time} s na planszę, autopilot: ${S.settings.auto ? 'włączony' : 'wyłączony'} (⚙️ zmienia ustawienia). Gdy wszyscy dołączą, stuknij <b>▶ Start gry</b> na dole.</div>`
+      : S.hostOnline ? '<p class="hint">Czekamy, aż prowadzący wystartuje grę ⏳</p>' : '<div class="warn">Nikt jeszcze nie prowadzi gry. Organizator: stuknij 🎛️ u góry i wpisz PIN.</div>'}
+    <p class="hint">Każda plansza ma jeden zmyślony tytuł. Szybciej = więcej punktów, seria trafień daje mnożnik 🔥, a większe plansze są warte więcej 🧩</p>`;
+  const sh = $('#share'); if (sh) sh.onclick = () => navigator.share({ title: 'Czy to arXiv czy to LLM?', text: 'Dołącz do gry!', url: joinUrl }).catch(() => {});
 }
 
-function timerLoop() {
-  const bar = $('#tbar'), wrap = $('#timer'); const r = S.round;
-  const loop = () => { const left = Math.max(0, r.endsAt - G.now()); const k = Math.min(1, left / r.duration);
+function updateCount() {
+  const c = $('#cnt'); if (c) c.textContent = `${S.round.answered}/${S.activeCount}`;
+}
+function renderQuestion() {
+  const r = S.round; const mine = S.myAnswer; const n = r.items.length;
+  view.innerHTML = `<div class="qtop"><span>Plansza <b>${S.roundNo}</b>/${S.totalRounds} · odpowiedzi <b id="cnt"></b></span><span class="secs" id="secs"></span></div>
+    <div class="timer" id="timer"><i id="tbar"></i></div>
+    <div class="qhint">Stuknij tytuł, który jest <b style="color:var(--fake)">FAKE</b> <span class="muted">(1 z ${n} · ${100 + 50 * (n - 2)} pkt)</span></div>
+    <div class="pair-cards ${n > 3 ? 'many' : ''} ${mine != null ? 'locked' : ''}" id="pc2">${r.items.map((it, i) => `<div class="paper enter ${mine === i ? 'chosen' : ''}" data-c="${i}" style="animation-delay:${i * .07}s"><div class="label">${L[i]}</div><div class="title">${esc(G.cleanTitle(it.title))}</div><div class="tap">${mine === i ? '✓ Twój typ: FAKE' : 'To jest fake →'}</div></div>`).join('')}</div>
+    <div class="locked-msg" id="lm">${mine != null ? 'Odpowiedź zapisana, czekamy na resztę ⏳' : ''}</div>`;
+  view.querySelectorAll('.pair-cards .paper').forEach((b) => (b.onclick = () => answer(Number(b.dataset.c), b)));
+  updateCount();
+  play('start');
+  const bar = $('#tbar'), wrap = $('#timer'), secs = $('#secs'); let lastS = null;
+  const loop = () => {
+    const left = Math.max(0, r.endsAt - G.now()); const k = Math.min(1, left / r.duration);
     bar.style.transform = `scaleX(${k})`; wrap.classList.toggle('low', left < 5000);
-    if (left > 0) raf = requestAnimationFrame(loop); };
+    const s = Math.ceil(left / 1000); secs.textContent = s + ' s'; secs.classList.toggle('low', s <= 5);
+    if (s !== lastS) { if (lastS !== null && s <= 3 && s > 0 && S.myAnswer == null) play('tick'); lastS = s; }
+    if (left > 0) raf = requestAnimationFrame(loop);
+  };
   loop();
 }
 
-function renderQuestion() {
-  const r = S.round; const mine = S.myAnswer;
-  if (r.type === 'single') {
-    const it = r.items[0]; const f = G.fakeId(it.title);
-    view.innerHTML = `<div class="timer" id="timer"><i id="tbar"></i></div>
-      <div class="paper enter"><div class="meta"><span>${f.id}</span><span class="cat">[${f.cat}]</span></div><div class="title">${esc(G.cleanTitle(it.title))}</div></div>
-      <div class="qhint">Ten tytuł jest…</div>
-      <div class="answers ${mine ? 'locked' : ''}" id="answers">
-        <button class="ans real ${mine === 'real' ? 'chosen' : ''}" data-c="real">REAL<small>prawdziwy z arXiv</small></button>
-        <button class="ans fake ${mine === 'fake' ? 'chosen' : ''}" data-c="fake">FAKE<small>wymyślił LLM</small></button>
-      </div><div class="locked-msg" id="lm">${mine ? 'Odpowiedź zapisana, czekamy na resztę ⏳' : ''}</div>`;
-    view.querySelectorAll('.ans').forEach((b) => (b.onclick = () => answer(b.dataset.c, b, '#answers')));
-  } else {
-    view.innerHTML = `<div class="timer" id="timer"><i id="tbar"></i></div>
-      <div class="qhint">Stuknij tytuł, który jest <b style="color:var(--fake)">FAKE</b>${r.items.length > 2 ? ` <span class="muted">(1 z ${r.items.length})</span>` : ''}</div>
-      <div class="pair-cards ${r.items.length > 3 ? 'many' : ''} ${mine != null ? 'locked' : ''}" id="pc">${r.items.map((it, i) => `<div class="paper enter ${mine === i ? 'chosen' : ''}" data-c="${i}" style="animation-delay:${i * .07}s"><div class="label">${'ABCDE'[i]}</div><div class="title">${esc(G.cleanTitle(it.title))}</div><div class="tap">${mine === i ? '✓ Twój typ: FAKE' : 'To jest fake →'}</div></div>`).join('')}</div>
-      <div class="locked-msg" id="lm">${mine != null ? 'Odpowiedź zapisana, czekamy na resztę ⏳' : ''}</div>`;
-    view.querySelectorAll('.pair-cards .paper').forEach((b) => (b.onclick = () => answer(Number(b.dataset.c), b, '#pc')));
-  }
-  timerLoop();
-}
-
-function answer(choice, btn, wrapSel) {
+function answer(choice, btn) {
   if (S.myAnswer != null || pending != null || G.now() > S.round.endsAt) return;
-  pending = choice; btn.classList.add('chosen'); $(wrapSel).classList.add('locked'); play('tap');
+  pending = choice; btn.classList.add('chosen'); $('#pc2').classList.add('locked'); play('tap');
   if (navigator.vibrate) navigator.vibrate(25);
   const tap = btn.querySelector('.tap'); if (tap) tap.textContent = '✓ Twój typ: FAKE';
   socket.emit('player:answer', choice, (r) => {
     if (r.ok) { S.myAnswer = choice; $('#lm').textContent = 'Odpowiedź zapisana, czekamy na resztę ⏳'; }
-    else { pending = null; btn.classList.remove('chosen'); $(wrapSel).classList.remove('locked'); $('#lm').textContent = 'Nie udało się. Za późno?'; }
+    else { pending = null; btn.classList.remove('chosen'); $('#pc2').classList.remove('locked'); $('#lm').textContent = 'Nie udało się. Za późno?'; }
   });
 }
 
 function renderReveal() {
-  const r = S.round; const res = S.myResult || {};
+  const r = S.round; const res = S.myResult || {}; const st = r.stats || { counts: {}, total: 0, correctCount: 0 };
   let head;
   if (res.correct) head = `<div class="result ok pop"><div class="icon">🎯</div><h2>Dobrze!</h2><div class="pts" id="pts">+0</div>
-      <div class="bonuses">${res.base > 100 ? `<span class="bonus">🧩 ${r.items.length} tytułów · baza ${res.base}</span>` : ''}${res.speed ? `<span class="bonus">⚡ szybkość +${res.speed}</span>` : ''}${res.streakMult > 1 ? `<span class="bonus hot">🔥 seria ${res.streak} · ×${String(res.streakMult).replace('.', ',')}</span>` : res.streak >= 2 ? `<span class="bonus hot">🔥 seria ${res.streak}</span>` : ''}</div></div>`;
+      <div class="bonuses">${res.base > 100 ? `<span class="bonus">🧩 baza ${res.base}</span>` : ''}${res.speed ? `<span class="bonus">⚡ szybkość +${res.speed}</span>` : ''}${res.streakMult > 1 ? `<span class="bonus hot">🔥 seria ${res.streak} · ×${String(res.streakMult).replace('.', ',')}</span>` : res.streak >= 2 ? `<span class="bonus hot">🔥 seria ${res.streak}</span>` : ''}</div></div>`;
   else if (res.missed) head = `<div class="result bad pop"><div class="icon">⏰</div><h2>Za późno!</h2><p class="muted">Brak odpowiedzi, seria przepada.</p></div>`;
-  else head = `<div class="result bad pop shake"><div class="icon">🙈</div><h2>Pudło!</h2><p class="muted">${S.me.score ? 'Nic straconego, gramy dalej.' : 'Zdarza się najlepszym, nawet LLM-om.'}</p></div>`;
-  const truth = r.items.map((it, i) => `<div style="${i ? 'margin-top:10px' : ''}"><div class="t">${r.type === 'pick' ? 'ABCDE'[i] + ': ' : ''}${esc(G.cleanTitle(it.title))}</div>
-     ${it.real ? `<span class="ok">✓ prawdziwy</span> <span class="muted">· ${esc([it.year, G.kindLabel(it)].filter(Boolean).join(' · '))}</span>` : '<span class="no">✗ fake, wymyślone przez LLM 🤖</span>'}</div>`).join('');
-  view.innerHTML = head + `<div class="truth fade">${truth}</div>`;
+  else head = `<div class="result bad pop shake"><div class="icon">🙈</div><h2>Pudło!</h2><p class="muted">Fake był pod literą ${L[r.correct]}.</p></div>`;
+  let trap = null;
+  r.items.forEach((q, i) => { const c = st.counts[i] || 0; if (q.real && c > 0 && (!trap || c > trap.c)) trap = { i, c }; });
+  const pct = st.total ? Math.round(st.correctCount / st.total * 100) : 0;
+  const sum = `<div class="sum fade"><span>trafiło ${pct}% (${st.correctCount}/${st.total})</span>${trap ? `<span class="trap">🤯 ${L[trap.i]} jest prawdziwy, a ${trap.c} ${plural(trap.c, 'osoba wzięła', 'osoby wzięły', 'osób wzięło')} go za fake</span>` : st.total > 1 && st.correctCount === st.total ? '<span class="trap">🎯 Wszyscy trafili!</span>' : ''}</div>`;
+  const truth = r.items.map((it, i) => `<div class="titem ${it.real ? '' : 'fk'}"><div class="t">${L[i]}: ${esc(G.cleanTitle(it.title))}</div>
+     <div class="m"><span>${it.real ? `<span class="ok">✓ prawdziwy</span> · ${esc([it.year, it.cites ? G.cites(it.cites) : null].filter(Boolean).join(' · '))}` : '<span class="no">✗ fake, wymyślił LLM 🤖</span>'}</span>
+     <span>${S.myAnswer === i ? '<span class="mine">Twój typ · </span>' : ''}🗳 ${st.counts[i] || 0}</span></div></div>`).join('');
+  view.innerHTML = head + sum + `<div class="truth fade">${truth}</div>`;
   if (res.correct) {
-    G.countUp($('#pts'), 0, res.points, 800); setTimeout(() => ($('#pts').textContent = '+' + $('#pts').textContent), 820);
+    G.countUp($('#pts'), 0, res.points, 800); setTimeout(() => { const p = $('#pts'); if (p) p.textContent = '+' + p.textContent; }, 820);
     if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
-    G.confetti({ count: 70 + 25 * (r.items.length - 2), origin: { x: .5, y: .25 } });
+    G.confetti({ count: 70 + 25 * (r.items.length - 2), origin: { x: .5, y: .2 } });
     play('correct');
   } else { if (navigator.vibrate) navigator.vibrate(180); play('wrong'); }
 }
 
+function lbRow(p, i, you, prev) {
+  const pr = prev[p.id]; const up = pr && pr > p.rank ? `<span class="up">▲${pr - p.rank}</span>` : '';
+  return `<div class="lrow r${p.rank} ${you ? 'you' : ''}" style="animation-delay:${i * .08}s"><span class="rk">${p.rank}</span>
+    <span class="nm">${esc(p.name)}${you ? ' (Ty)' : ''}${p.streak >= 3 ? ' 🔥' : ''}${up}</span><span class="g">${p.gain ? '+' + p.gain : ''}</span><span class="sc">${G.fmtNum(p.score)}</span></div>`;
+}
 function renderRank() {
-  const m = S.me;
-  view.innerHTML = `<div class="rank pop"><div class="muted" style="font-size:18px">Twoje miejsce</div><div class="n ${m.rank === 1 ? 'gold' : ''}">#${m.rank}</div>
-    <div class="of">z ${m.of} graczy</div><div class="score" id="sc">${G.fmtNum(m.score)} pkt</div>
-    ${m.streak >= 2 ? `<p style="font-size:18px"><span class="flame">🔥</span> seria: ${m.streak} ${m.streak >= 5 ? '(×2!)' : m.streak >= 3 ? '(×1,5)' : '(jeszcze ' + (3 - m.streak) + ' do ×1,5)'}</p>` : ''}</div>
-    <p class="muted" style="text-align:center">Patrz na ekran, zaraz kolejna runda 👀</p>`;
+  const m = S.me; const R = S.ranking || []; const prev = S.prevRanks || {};
+  const inTop = R.some((p) => p.id === m.id);
+  view.innerHTML = `<div class="lbh"><h2>Ranking</h2><small>po planszy ${S.roundNo}/${S.totalRounds}</small></div>
+    <div class="lb">${R.map((p, i) => lbRow(p, i, p.id === m.id, prev)).join('')}
+    ${inTop ? '' : `<div class="dots">⋯</div>${lbRow({ id: m.id, name: m.name, rank: m.rank, score: m.score, streak: m.streak, gain: (S.myResult && S.myResult.points) || 0 }, R.length, true, prev)}`}</div>
+    ${m.streak >= 2 ? `<p class="hint" style="font-size:16px"><span class="flame">🔥</span> Twoja seria: ${m.streak} ${m.streak >= 5 ? '(×2!)' : m.streak >= 3 ? '(×1,5)' : '(jeszcze ' + (3 - m.streak) + ' do ×1,5)'}</p>` : ''}
+    <p class="hint">Zaraz kolejna plansza 👀</p>`;
+  play('rank');
 }
 
 function renderFinal() {
-  const m = S.me; const medal = ['🥇', '🥈', '🥉'][m.rank - 1] || '🎄';
-  view.innerHTML = `<div class="rank pop"><div style="font-size:72px">${medal}</div><div class="muted" style="font-size:18px">Koniec gry! Twoje miejsce:</div>
-    <div class="n ${m.rank === 1 ? 'gold' : ''}">#${m.rank}</div><div class="of">z ${m.of} · ${G.fmtNum(m.score)} pkt</div></div>
-    <div class="podium-mini">${(S.ranking || []).map((p, i) => `<div><span>${['🥇', '🥈', '🥉'][i]} ${esc(p.name)}</span><span>${G.fmtNum(p.score)}</span></div>`).join('')}</div>
-    <p class="muted" style="text-align:center">Wesołych Świąt od IDEAS 🎄</p>`;
-  if (m.rank <= 3) { setTimeout(() => G.confetti({ count: 200 }), 300); play('fanfare'); }
+  const m = S.me; const R = S.ranking || [];
+  const pod = [R[1], R[0], R[2]]; const cls = ['p2', 'p1', 'p3']; const d = [.6, 1.2, .2];
+  view.innerHTML = `<div style="text-align:center"><div style="font-size:15px" class="muted">Koniec gry!</div><h2 style="margin:2px 0 0;font-size:30px">🎄 Wyniki 🎄</h2></div>
+    <div class="podium">${pod.map((p, i) => p ? `<div class="pod ${cls[i]}"><div class="who" style="animation-delay:${d[i] + .5}s">${esc(p.name)}${p.id === m.id ? ' (Ty)' : ''}</div>
+      <div class="pts" style="animation-delay:${d[i] + .6}s">${G.fmtNum(p.score)} pkt</div><div class="block" style="animation-delay:${d[i]}s">${p.rank}</div></div>` : '<div class="pod"></div>').join('')}</div>
+    <div class="mine-place card">Twoje miejsce: <b>#${m.rank}</b> z ${m.of} · ${G.fmtNum(m.score)} pkt ${['🥇', '🥈', '🥉'][m.rank - 1] || ''}</div>
+    <div class="lb">${R.slice(3, 5).map((p, i) => lbRow(p, i + 3, p.id === m.id, {})).join('')}</div>
+    <p class="hint">Za chwilę statystyki wieczoru 📈</p>`;
+  play('drumroll'); setTimeout(() => play('fanfare'), 1600);
+  setTimeout(() => G.confetti({ count: m.rank <= 3 ? 220 : 120, origin: { x: .5, y: .3 } }), 1700);
 }
 
-function renderMyStats() {
-  const m = S.me; const n = S.totalRounds || 0;
-  view.innerHTML = `<div class="rank pop"><div style="font-size:60px">📈</div><div class="muted" style="font-size:18px">Twoje statystyki</div></div>
+const pctTxt = (x) => Math.round(x * 100) + '%';
+function renderStats() {
+  const m = S.me; const n = S.totalRounds || 0; const s = S.stats || {}; const c = [];
+  if (s.easiest) c.push(`<div class="scard"><div class="l">🎯 Najłatwiejszy fake</div><div class="t">${esc(G.cleanTitle(s.easiest.title))}</div><div class="v">rozpoznało <b>${pctTxt(s.easiest.pct)}</b> (${s.easiest.votes}/${s.easiest.total})</div></div>`);
+  if (s.hardest) c.push(`<div class="scard"><div class="l">🕵️ Najlepiej udający fake</div><div class="t">${esc(G.cleanTitle(s.hardest.title))}</div><div class="v">rozpoznało tylko <b>${pctTxt(s.hardest.pct)}</b> (${s.hardest.votes}/${s.hardest.total})</div></div>`);
+  if (s.trap) c.push(`<div class="scard"><div class="l">🤯 Najbardziej podejrzany prawdziwy tytuł</div><div class="t">${esc(G.cleanTitle(s.trap.title))}</div><div class="v"><b>${pctTxt(s.trap.share)}</b> osób uznało go za fake</div></div>`);
+  if (s.ambiguous) c.push(`<div class="scard"><div class="l">🤷 Najbardziej niejednoznaczna plansza</div><div class="t" style="font-family:var(--ui);font-size:15px">Plansza ${s.ambiguous.roundNo}: głosy ${s.ambiguous.counts.map((x, i) => `${L[i]}·${x}`).join('  ')}</div><div class="v">fake był pod <b>${L[s.ambiguous.correct]}</b>: „${esc(G.cleanTitle(s.ambiguous.fake))}”</div></div>`);
+  if (s.streak) c.push(`<div class="scard"><div class="l">🔥 Najdłuższa seria</div><div class="w">${esc(s.streak.name)}</div><div class="v"><b>${s.streak.value}</b> trafień z rzędu</div></div>`);
+  if (s.fastest) c.push(`<div class="scard"><div class="l">⚡ Najszybszy refleks</div><div class="w">${esc(s.fastest.name)}</div><div class="v">średnio <b>${s.fastest.value.toFixed(1).replace('.', ',')} s</b> na trafną odpowiedź</div></div>`);
+  view.innerHTML = `<div style="text-align:center"><h2 style="margin:0;font-size:28px">📈 Statystyki wieczoru</h2>
+      <div class="muted" style="font-size:14px">${s.overall != null ? `Wszyscy razem trafili fake w ${pctTxt(s.overall)} przypadków` : ''}</div></div>
+    <div class="sec">Ty</div>
     <div class="pstats fade">
       <div><b>${m.correct}/${n}</b><span>trafionych fejków</span></div>
       <div><b>${n ? Math.round(m.correct / n * 100) : 0}%</b><span>skuteczność</span></div>
       <div><b>${m.bestStreak}${m.bestStreak >= 3 ? ' 🔥' : ''}</b><span>najdłuższa seria</span></div>
       <div><b>#${m.rank}</b><span>miejsce z ${m.of}</span></div>
     </div>
-    <p class="muted" style="text-align:center">Statystyki całej sali są na ekranie 👀<br>Wesołych Świąt od IDEAS 🎄</p>`;
+    ${c.length ? '<div class="sec">Wszyscy</div>' : ''}
+    ${c.map((x, i) => x.replace('class="scard"', `class="scard" style="animation-delay:${.2 + i * .15}s"`)).join('')}
+    <p class="hint">Wesołych Świąt od IDEAS 🎄</p>`;
+  play('card');
 }
 </script>
 </body>

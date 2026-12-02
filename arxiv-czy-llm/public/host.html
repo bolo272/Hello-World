@@ -50,7 +50,7 @@ let pin = null; try { pin = sessionStorage.getItem('axllm_pin'); } catch (e) {}
 let S = null, authed = false, built = false;
 
 socket.on('connect', () => { if (pin) auth(pin, true); else login(); });
-socket.on('state', (s) => { if (!s.host) return; S = s; render(); });
+socket.on('hostState', (s) => { S = s; render(); });
 
 function login(err) {
   authed = false; built = false;
