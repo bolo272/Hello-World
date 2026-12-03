@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c1a">
+<title>Czy to arXiv czy to LLM? – prowadzący</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .app { max-width: 720px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 40px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  header .brand { font-size: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--panel-b); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .field { display: grid; grid-template-columns: 140px 1fr auto; gap: 12px; align-items: center; margin: 12px 0; }
+  .field label { color: var(--muted); font-size: 15px; }
+  .field output { font-weight: 700; min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: #7c8cff; }
+  .seg { display: inline-flex; background: rgba(0,0,0,.25); border-radius: 12px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+  .seg button { background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 9px; font-weight: 600; font-size: 14px; }
+  .seg button.on { background: #3b4cff; color: #fff; }
+  .big-next { width: 100%; font-size: 22px; padding: 22px; border-radius: 18px; }
+  .ctrl { display: flex; gap: 10px; margin-top: 14px; }
+  .ctrl .big-next { flex: 1; }
+  .pause-btn { flex: 0 0 auto; min-width: 96px; font-size: 17px; padding: 0 14px; border-radius: 18px; }
+  .pause-btn.on { background: var(--gold); color: #3a2600; box-shadow: 0 10px 30px -10px rgba(255,203,71,.8); border: 0; }
+  .paused-note { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,203,71,.12); border: 1px solid rgba(255,203,71,.45); color: var(--gold); font-weight: 600; text-align: center; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row .btn { flex: 1; }
+  .status { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .status .ph { font-size: 22px; font-weight: 700; }
+  .peek { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.25); font-size: 14px; }
+  .peek b.r { color: var(--real); } .peek b.f { color: var(--fake); } .peek b.g { color: var(--gold); }
+  .plist { display: flex; flex-wrap: wrap; gap: 8px; }
+  .plist span { background: rgba(255,255,255,.06); border: 1px solid var(--panel-b); padding: 6px 10px; border-radius: 999px; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+  .plist span.off { opacity: .45; }
+  .plist button { background: none; color: var(--fake); font-weight: 700; padding: 0 2px; font-size: 15px; }
+  .login { max-width: 360px; margin: 18vh auto 0; display: flex; flex-direction: column; gap: 14px; }
+  .login input { font-size: 28px; text-align: center; letter-spacing: .3em; padding: 14px; border-radius: 14px; border: 1px solid var(--panel-b); background: rgba(255,255,255,.06); color: var(--ink); }
+  .toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+  .toggle input { width: 22px; height: 22px; accent-color: #1fd8a4; }
+  a { color: #9fb0ff; }
+  .qr { background: #fff; color: #0b1020; border-radius: 18px; padding: 14px; text-align: center; }
+  .qr img { width: min(70vw, 260px); height: auto; display: block; margin: 0 auto; }
+  .qr .u { font-family: var(--mono); font-weight: 600; font-size: 14px; margin-top: 6px; word-break: break-all; }
+  .qr .cap { font-weight: 700; margin-bottom: 8px; }
+  .titles { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .titles div { font-family: var(--serif); font-size: 15px; line-height: 1.3; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.05); border-left: 3px solid rgba(255,255,255,.2); }
+  .titles div.f { border-left-color: var(--fake); background: rgba(255,79,109,.1); }
+  .titles div b { font-family: var(--ui); color: var(--muted); margin-right: 6px; }
+  .titles div.f b { color: var(--fake); }
+  .top5 { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; font-size: 15px; }
+  .top5 div { display: flex; justify-content: space-between; background: rgba(255,255,255,.05); border-radius: 10px; padding: 7px 10px; }
+  .top5 div:first-child { background: rgba(255,203,71,.15); }
+  @media (max-width: 480px) { .field { grid-template-columns: 1fr auto; } .field label { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/common.js"></script>
+<script>
+const { $, esc } = G;
+const socket = io();
+const app = $('#app');
+let pin = null; try { pin = localStorage.getItem('axllm_hostpin'); } catch (e) {}
+let S = null, authed = false, built = false;
+
+socket.on('connect', () => { if (pin) auth(pin, true); else login(); });
+socket.on('hostState', (s) => { S = s; render(); });
+
+function login(err) {
+  authed = false; built = false;
+  app.innerHTML = `<div class="login"><div class="brand" style="font-size:22px;justify-content:center"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div>
+    <p class="muted" style="text-align:center;margin:0">Panel prowadzącego</p>
+    <input id="pin" type="text" placeholder="PIN" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" id="go">Wejdź</button>
+    <div style="color:var(--fake);text-align:center">${esc(err || '')}</div></div>`;
+  const go = () => auth($('#pin').value.trim());
+  $('#go').onclick = go; $('#pin').onkeydown = (e) => { if (e.key === 'Enter') go(); };
+  $('#pin').focus();
+}
+function auth(p, silent) {
+  socket.emit('host:auth', p, (r) => {
+    if (r.ok) { pin = p; authed = true; try { localStorage.setItem('axllm_hostpin', p); } catch (e) {} }
+    else { try { localStorage.removeItem('axllm_hostpin'); } catch (e) {} login(silent ? '' : 'Zły PIN'); }
+  });
+}
+
+const PH = { quiz: '🧠 Przerwa: zgadnij!', stats: 'Statystyki końcowe', lobby: 'Poczekalnia', question: 'Pytanie trwa', reveal: 'Odsłonięcie odpowiedzi', leaderboard: 'Ranking', final: 'Koniec gry' };
+const NEXT = { lobby: '▶ Start gry', question: '⏭ Odsłoń odpowiedź teraz', reveal: '📊 Pokaż ranking', leaderboard: '➡ Następne pytanie', final: '📈 Pokaż statystyki', stats: '↺ Zagraj jeszcze raz', quiz: '' };
+let joinUrl = location.origin + '/play';
+fetch('/join-info').then((r) => r.json()).then((j) => { joinUrl = j.url; const u = $('#qrUrl'); if (u) u.textContent = joinUrl.replace(/^https?:\/\//, ''); }).catch(() => {});
+
+function build() {
+  built = true;
+  app.innerHTML = `
+  <header><div class="brand"><span class="chip-arxiv">arXiv</span><span class="q">czy</span><span class="chip-llm">LLM</span><span class="q">?</span></div>
+    <a href="/screen" target="_blank" style="font-size:13px">Rzutnik (opcjonalnie) ↗</a></header>
+  <div class="card" id="qrCard"><div class="qr"><div class="cap">Gracze skanują ten kod telefonem</div><img src="/qr.svg" alt="Kod QR do gry"><div class="u" id="qrUrl">${esc(joinUrl.replace(/^https?:\/\//, ''))}</div></div>
+    <div class="row" style="margin-top:10px">${navigator.share ? '<button class="btn ghost" id="share">📤 Udostępnij link</button>' : ''}<button class="btn ghost" id="copy">📋 Kopiuj link</button></div></div>
+  <button class="btn ghost" id="qrToggle" style="width:100%;margin-bottom:14px;display:none">📱 Pokaż kod QR dla spóźnionych</button>
+  <div class="card"><div class="status"><span class="ph" id="ph"></span><span class="muted" id="rn"></span></div>
+    <div class="peek" id="peek" style="display:none"></div>
+    <div class="paused-note" id="pausedNote" style="display:none">⏸ Gra zatrzymana: zegar stoi, odpowiedzi czekają</div>
+    <div class="ctrl"><button class="btn go big-next" id="next"></button><button class="btn ghost pause-btn" id="pause">⏸ Pauza</button></div></div>
+  <div class="card" id="setCard"><h3>Ustawienia gry</h3>
+    <div class="field"><label>Liczba rund</label><input type="range" id="rounds" min="3" max="40" step="1"><output id="roundsO"></output></div>
+    <div class="field"><label>Czas (2 tytuły)</label><input type="range" id="time" min="8" max="45" step="1"><output id="timeO"></output></div>
+    <div class="field"><label>Ciekawostek na przerwie</label><input type="range" id="qpb" min="0" max="4" step="1"><output id="qpbO"></output></div>
+    <div class="field"><label>Autopilot</label><label class="toggle"><input type="checkbox" id="auto"> sam przełącza ekrany</label><span></span></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">Każda runda to plansza „wskaż fake”: dokładnie jeden tytuł jest zmyślony. Liczba tytułów rośnie z 2 do 3, a 4 tytuły pojawiają się dopiero w samej końcówce (każdy dodatkowy tytuł to +5 s), a trudność od klasyków w stylu „Attention Is All You Need” po świeże tytuły z arXiv i podchwytliwe fejki.</p>
+  </div>
+  <div class="card"><h3>Gracze <span id="pc"></span></h3><div class="plist" id="plist"></div></div>
+  <div class="card"><h3>Awaryjne</h3><div class="row">
+    <button class="btn ghost" id="restart">↺ Nowa gra (ci sami gracze)</button>
+    <button class="btn danger" id="wipe">🗑 Reset + usuń graczy</button></div></div>`;
+  const send = (o) => socket.emit('host:settings', o);
+  $('#rounds').oninput = (e) => { $('#roundsO').textContent = e.target.value; };
+  $('#rounds').onchange = (e) => send({ rounds: e.target.value });
+  $('#time').oninput = (e) => { $('#timeO').textContent = e.target.value + ' s'; };
+  $('#time').onchange = (e) => send({ time: e.target.value });
+  $('#auto').onchange = (e) => send({ auto: e.target.checked });
+  $('#qpb').oninput = (e) => { $('#qpbO').textContent = e.target.value; };
+  $('#qpb').onchange = (e) => send({ quizPerBreak: e.target.value });
+  $('#next').onclick = () => { if (S.phase === 'stats') { if (confirm('Wrócić do poczekalni i zagrać jeszcze raz z tymi samymi graczami?')) socket.emit('host:reset', true); } else socket.emit('host:next'); };
+  if ($('#share')) $('#share').onclick = () => navigator.share({ title: 'Czy to arXiv czy to LLM?', text: 'Dołącz do gry!', url: joinUrl }).catch(() => {});
+  $('#copy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(joinUrl) : Promise.reject()).then(() => { $('#copy').textContent = '✓ Skopiowano'; setTimeout(() => ($('#copy').textContent = '📋 Kopiuj link'), 1500); }).catch(() => prompt('Link do gry:', joinUrl)); };
+  $('#qrToggle').onclick = () => { qrOpen = !qrOpen; render(); };
+  $('#pause').onclick = () => socket.emit('host:pause');
+  $('#restart').onclick = () => confirm('Wrócić do poczekalni i wyzerować punkty?') && socket.emit('host:reset', true);
+  $('#wipe').onclick = () => confirm('Usunąć wszystkich graczy i wrócić do poczekalni?') && socket.emit('host:reset', false);
+}
+
+let qrOpen = false;
+function render() {
+  if (!built) build();
+  const lobby = S.phase === 'lobby';
+  $('#qrCard').style.display = lobby || qrOpen ? 'block' : 'none';
+  $('#qrToggle').style.display = lobby ? 'none' : 'block';
+  $('#qrToggle').textContent = qrOpen ? 'Ukryj kod QR' : '📱 Pokaż kod QR dla spóźnionych';
+  const st = S.settings;
+  $('#ph').textContent = PH[S.phase];
+  $('#rn').textContent = S.phase === 'lobby' ? `${S.players.length} ${S.players.length === 1 ? 'gracz' : [2, 3, 4].includes(S.players.length % 10) && ![12, 13, 14].includes(S.players.length % 100) ? 'graczy' : 'graczy'}` : `plansza ${S.roundNo} / ${S.totalRounds}${st.auto && S.phase !== 'stats' ? ' · autopilot' : ''}`;
+  const nb = $('#next'); nb.textContent = S.phase === 'quiz' ? (S.quiz && S.quiz.stage === 'ask' ? '⏭ Pokaż odpowiedź' : '➡ Dalej') : NEXT[S.phase]; nb.disabled = false;
+  const pb = $('#pause'); const canPause = !['lobby', 'stats'].includes(S.phase);
+  pb.style.display = canPause ? '' : 'none';
+  pb.textContent = S.paused ? '▶ Wznów' : '⏸ Pauza'; pb.classList.toggle('on', !!S.paused);
+  $('#pausedNote').style.display = S.paused ? 'block' : 'none';
+  nb.classList.toggle('ghost', !!S.paused); nb.classList.toggle('go', !S.paused);
+  if (S.phase === 'lobby') nb.disabled = !S.players.length;
+  if (document.activeElement?.type !== 'range') {
+    $('#rounds').value = st.rounds; $('#roundsO').textContent = st.rounds;
+    $('#time').value = st.time; $('#timeO').textContent = st.time + ' s';
+    $('#qpb').value = st.quizPerBreak ?? 3; $('#qpbO').textContent = st.quizPerBreak ?? 3;
+  }
+  $('#auto').checked = st.auto;
+  $('#setCard').style.opacity = ['lobby', 'final', 'stats'].includes(S.phase) ? '1' : '.6';
+
+  const peek = $('#peek');
+  const active = S.players.filter((p) => p.connected).length;
+  const top5 = () => (S.ranking || []).slice(0, 5).map((p) => `<div><span>${p.rank}. ${esc(p.name)}${p.streak >= 3 ? ' 🔥' : ''}</span><b>${G.fmtNum(p.score)}</b></div>`).join('');
+  if (S.phase === 'question' && S.upcoming && S.round) {
+    const u = S.upcoming;
+    peek.style.display = 'block';
+    peek.innerHTML = `Odpowiedziało: <b>${S.round.answered} / ${active}</b> · fake to <b class="f">${'ABCDE'[u.correct]}</b> 🤫
+      <div class="titles">${S.round.items.map((it, i) => `<div class="${i === u.correct ? 'f' : ''}"><b>${'ABCDE'[i]}</b>${esc(G.cleanTitle(it.title))}</div>`).join('')}</div>`;
+  } else if (S.phase === 'quiz' && S.quiz) {
+    const z = S.quiz; peek.style.display = 'block';
+    peek.innerHTML = `<b>Ciekawostka ${z.no}/${z.total}</b> (bez punktów) · odpowiedzi: <b>${z.answered} / ${active}</b><div class="titles"><div style="font-family:var(--ui)">${esc(z.q)}</div>${z.options.map((o, i) => `<div class="${i === z.correct ? 'f' : ''}" style="${i === z.correct ? 'border-left-color:var(--real);background:rgba(31,216,164,.1)' : ''}"><b style="${i === z.correct ? 'color:var(--real)' : ''}">${'ABC'[i]}</b>${esc(o)}${z.counts ? ` · ${z.counts[i]}` : ''}</div>`).join('')}</div>${z.fact ? `<p style="margin:8px 0 0">${esc(z.fact)}</p>` : ''}`;
+  } else if (S.phase === 'reveal' && S.round && S.round.stats) {
+    const st2 = S.round.stats; const pct = st2.total ? Math.round(st2.correctCount / st2.total * 100) : 0;
+    peek.style.display = 'block';
+    peek.innerHTML = `Trafiło <b>${pct}%</b> (${st2.correctCount}/${st2.total}) · fake: <b class="f">${'ABCDE'[S.round.correct]}</b><div class="top5">${top5()}</div>`;
+  } else if (['leaderboard', 'final', 'stats'].includes(S.phase) && S.ranking) {
+    peek.style.display = 'block';
+    peek.innerHTML = `<b>${S.phase === 'leaderboard' ? 'Ranking' : 'Wyniki końcowe'}</b><div class="top5">${top5()}</div>`;
+  } else peek.style.display = 'none';
+
+  $('#pc').textContent = `(${S.players.length})`;
+  $('#plist').innerHTML = S.players.map((p) => `<span class="${p.connected ? '' : 'off'}">${esc(p.name)}<button data-id="${p.id}" title="Usuń">×</button></span>`).join('') || '<span class="muted" style="border:0;background:none">Nikt jeszcze nie dołączył</span>';
+  $('#plist').querySelectorAll('button').forEach((b) => (b.onclick = () => confirm('Usunąć gracza?') && socket.emit('host:kick', b.dataset.id)));
+}
+</script>
+</body>
+</html>

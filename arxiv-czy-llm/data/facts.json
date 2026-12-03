@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ai-week",
+    "q": "Ile nowych prac z AI (uczenie maszynowe, NLP, wizja, AI) trafia na arXiv w ciągu jednego tygodnia?",
+    "options": [
+      "ok. 400",
+      "ok. 3 900",
+      "ok. 25 000"
+    ],
+    "correct": 1,
+    "fact": "Ok. 3 900: w tygodniu 25.11–1.12.2026 było ich 3 916, czyli ok. 23 na godzinę. W trakcie naszej gry pojawi się ich mniej więcej tuzin.",
+    "source": "arXiv API, kategorie cs.AI, cs.LG, cs.CL, cs.CV"
+  },
+  {
+    "id": "ai-share",
+    "q": "Jaka część wszystkich nowych prac na arXiv w 2025 roku dotyczyła AI?",
+    "options": [
+      "ok. 1/10",
+      "ponad 1/3",
+      "ok. 3/4"
+    ],
+    "correct": 1,
+    "fact": "106 tys. z 284 tys. prac z 2025 roku to AI. W 2015 roku było ich 5,6 tys., czyli 19 razy mniej.",
+    "source": "arXiv API"
+  },
+  {
+    "id": "all-you-need",
+    "q": "Ile prac na arXiv ma w tytule „All You Need”?",
+    "options": [
+      "88",
+      "880",
+      "8 800"
+    ],
+    "correct": 1,
+    "fact": "880 prac. Wszystko zaczęło się od „Attention Is All You Need” (2017), a dziś „All You Need” są m.in. piksele, gradienty, zdrowy rozsądek i parametry.",
+    "source": "arXiv API, wyszukiwanie w tytułach"
+  },
+  {
+    "id": "chatgpt",
+    "q": "Ile prac na arXiv ma w tytule słowo „ChatGPT”?",
+    "options": [
+      "ok. 130",
+      "ok. 1 260",
+      "ok. 12 600"
+    ],
+    "correct": 1,
+    "fact": "1 262 prace, w tym m.in. „ChatGPT: Jack of all trades, master of none” i „Is ChatGPT a Good Translator? Yes With GPT-4 As The Engine”.",
+    "source": "arXiv API, wyszukiwanie w tytułach"
+  },
+  {
+    "id": "strikes-back",
+    "q": "Ile tytułów na arXiv ogłasza, że coś „Strikes Back”?",
+    "options": [
+      "8",
+      "85",
+      "850"
+    ],
+    "correct": 1,
+    "fact": "85, np. „ResNet strikes back”, „ReLU Strikes Back” i „Minimax Strikes Back”. A 132 tytuły zdradzają, że coś jest „Secretly…” czymś innym.",
+    "source": "arXiv API, wyszukiwanie w tytułach"
+  },
+  {
+    "id": "ideas-count",
+    "q": "Ile publikacji z afiliacją IDEAS jest w bazie OpenAlex?",
+    "options": [
+      "ok. 30",
+      "ok. 300",
+      "ok. 3 000"
+    ],
+    "correct": 1,
+    "fact": "Ok. 300, a liczba szybko rośnie: 6 w 2022 roku, 88 w 2024 i 100 w 2026.",
+    "source": "OpenAlex, instytucja IDEAS Research Institute"
+  },
+  {
+    "id": "ideas-top-cited",
+    "q": "Która z tych prac liderów IDEAS jest najczęściej cytowana?",
+    "options": [
+      "Graph of Thoughts",
+      "BRIEF: Computing a Local Binary Descriptor Very Fast",
+      "Class-Incremental Learning: Survey and Performance Evaluation"
+    ],
+    "correct": 0,
+    "fact": "„Graph of Thoughts” (współautor H. Niewiadomski): 2 560 cytowań. Dalej przegląd „Class-Incremental Learning” (B. Twardowski): 1 228 i „BRIEF” (T. Trzciński): 896.",
+    "source": "OpenAlex"
+  },
+  {
+    "id": "ideas-authors",
+    "q": "Ilu współautorów mają najliczniejsze prace osób z IDEAS (eksperyment ALICE w CERN)?",
+    "options": [
+      "ok. 50",
+      "ok. 200",
+      "ponad 1 000"
+    ],
+    "correct": 2,
+    "fact": "Ponad tysiąc. Prace eksperymentu ALICE w CERN, współtworzone m.in. przez K. Deję i T. Trzcińskiego, podpisuje cała kolaboracja.",
+    "source": "OpenAlex"
+  },
+  {
+    "id": "ideas-words",
+    "q": "Które hasło najczęściej pojawia się w tytułach prac z afiliacją IDEAS?",
+    "options": [
+      "Continual Learning",
+      "Gaussian Splatting",
+      "Reinforcement Learning"
+    ],
+    "correct": 0,
+    "fact": "Continual Learning (15 tytułów), tuż za nim Gaussian Splatting (14), a Reinforcement Learning ma 10.",
+    "source": "OpenAlex, tytuły prac z afiliacją IDEAS"
+  },
+  {
+    "id": "sankowski-venues",
+    "q": "Ile prac Piotr Sankowski opublikował na FOCS i STOC, dwóch najbardziej prestiżowych konferencjach teorii informatyki?",
+    "options": [
+      "4",
+      "co najmniej 16",
+      "ponad 60"
+    ],
+    "correct": 1,
+    "fact": "Co najmniej 16: 10 na FOCS i 6 na STOC. Cały dorobek to ok. 170 publikacji i 3,7 tys. cytowań.",
+    "source": "OpenAlex"
+  },
+  {
+    "id": "sankowski-top",
+    "q": "Czego dotyczy najczęściej cytowana praca Piotra Sankowskiego?",
+    "options": [
+      "Skojarzeń w grafach",
+      "Mixture of Experts w LLM-ach",
+      "Fizyki półprzewodników"
+    ],
+    "correct": 0,
+    "fact": "„Maximum Matchings via Gaussian Elimination” (FOCS 2004, z M. Muchą): 337 cytowań. Druga jest już praca z czasów IDEAS: „Scaling Laws for Fine-Grained Mixture of Experts” (2024): 209.",
+    "source": "OpenAlex"
+  }
+]
