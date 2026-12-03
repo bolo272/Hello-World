@@ -86,8 +86,8 @@ function auth(p, silent) {
   });
 }
 
-const PH = { stats: 'Statystyki końcowe', lobby: 'Poczekalnia', question: 'Pytanie trwa', reveal: 'Odsłonięcie odpowiedzi', leaderboard: 'Ranking', final: 'Koniec gry' };
-const NEXT = { lobby: '▶ Start gry', question: '⏭ Odsłoń odpowiedź teraz', reveal: '📊 Pokaż ranking', leaderboard: '➡ Następne pytanie', final: '📈 Pokaż statystyki', stats: '↺ Zagraj jeszcze raz' };
+const PH = { quiz: '🧠 Przerwa: zgadnij!', stats: 'Statystyki końcowe', lobby: 'Poczekalnia', question: 'Pytanie trwa', reveal: 'Odsłonięcie odpowiedzi', leaderboard: 'Ranking', final: 'Koniec gry' };
+const NEXT = { lobby: '▶ Start gry', question: '⏭ Odsłoń odpowiedź teraz', reveal: '📊 Pokaż ranking', leaderboard: '➡ Następne pytanie', final: '📈 Pokaż statystyki', stats: '↺ Zagraj jeszcze raz', quiz: '' };
 let joinUrl = location.origin + '/play';
 fetch('/join-info').then((r) => r.json()).then((j) => { joinUrl = j.url; const u = $('#qrUrl'); if (u) u.textContent = joinUrl.replace(/^https?:\/\//, ''); }).catch(() => {});
 
@@ -106,6 +106,7 @@ function build() {
   <div class="card" id="setCard"><h3>Ustawienia gry</h3>
     <div class="field"><label>Liczba rund</label><input type="range" id="rounds" min="3" max="40" step="1"><output id="roundsO"></output></div>
     <div class="field"><label>Czas (2 tytuły)</label><input type="range" id="time" min="8" max="45" step="1"><output id="timeO"></output></div>
+    <div class="field"><label>Ciekawostek na przerwie</label><input type="range" id="qpb" min="0" max="4" step="1"><output id="qpbO"></output></div>
     <div class="field"><label>Autopilot</label><label class="toggle"><input type="checkbox" id="auto"> sam przełącza ekrany</label><span></span></div>
     <p class="muted" style="font-size:13px;margin:6px 0 0">Każda runda to plansza „wskaż fake”: dokładnie jeden tytuł jest zmyślony. Liczba tytułów rośnie z 2 do 3, a 4 tytuły pojawiają się dopiero w samej końcówce (każdy dodatkowy tytuł to +5 s), a trudność od klasyków w stylu „Attention Is All You Need” po świeże tytuły z arXiv i podchwytliwe fejki.</p>
   </div>
@@ -119,6 +120,8 @@ function build() {
   $('#time').oninput = (e) => { $('#timeO').textContent = e.target.value + ' s'; };
   $('#time').onchange = (e) => send({ time: e.target.value });
   $('#auto').onchange = (e) => send({ auto: e.target.checked });
+  $('#qpb').oninput = (e) => { $('#qpbO').textContent = e.target.value; };
+  $('#qpb').onchange = (e) => send({ quizPerBreak: e.target.value });
   $('#next').onclick = () => { if (S.phase === 'stats') { if (confirm('Wrócić do poczekalni i zagrać jeszcze raz z tymi samymi graczami?')) socket.emit('host:reset', true); } else socket.emit('host:next'); };
   if ($('#share')) $('#share').onclick = () => navigator.share({ title: 'Czy to arXiv czy to LLM?', text: 'Dołącz do gry!', url: joinUrl }).catch(() => {});
   $('#copy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(joinUrl) : Promise.reject()).then(() => { $('#copy').textContent = '✓ Skopiowano'; setTimeout(() => ($('#copy').textContent = '📋 Kopiuj link'), 1500); }).catch(() => prompt('Link do gry:', joinUrl)); };
@@ -138,7 +141,7 @@ function render() {
   const st = S.settings;
   $('#ph').textContent = PH[S.phase];
   $('#rn').textContent = S.phase === 'lobby' ? `${S.players.length} ${S.players.length === 1 ? 'gracz' : [2, 3, 4].includes(S.players.length % 10) && ![12, 13, 14].includes(S.players.length % 100) ? 'graczy' : 'graczy'}` : `plansza ${S.roundNo} / ${S.totalRounds}${st.auto && S.phase !== 'stats' ? ' · autopilot' : ''}`;
-  const nb = $('#next'); nb.textContent = NEXT[S.phase]; nb.disabled = false;
+  const nb = $('#next'); nb.textContent = S.phase === 'quiz' ? (S.quiz && S.quiz.stage === 'ask' ? '⏭ Pokaż odpowiedź' : '➡ Dalej') : NEXT[S.phase]; nb.disabled = false;
   const pb = $('#pause'); const canPause = !['lobby', 'stats'].includes(S.phase);
   pb.style.display = canPause ? '' : 'none';
   pb.textContent = S.paused ? '▶ Wznów' : '⏸ Pauza'; pb.classList.toggle('on', !!S.paused);
@@ -148,6 +151,7 @@ function render() {
   if (document.activeElement?.type !== 'range') {
     $('#rounds').value = st.rounds; $('#roundsO').textContent = st.rounds;
     $('#time').value = st.time; $('#timeO').textContent = st.time + ' s';
+    $('#qpb').value = st.quizPerBreak ?? 2; $('#qpbO').textContent = st.quizPerBreak ?? 2;
   }
   $('#auto').checked = st.auto;
   $('#setCard').style.opacity = ['lobby', 'final', 'stats'].includes(S.phase) ? '1' : '.6';
@@ -160,6 +164,9 @@ function render() {
     peek.style.display = 'block';
     peek.innerHTML = `Odpowiedziało: <b>${S.round.answered} / ${active}</b> · fake to <b class="f">${'ABCDE'[u.correct]}</b> 🤫
       <div class="titles">${S.round.items.map((it, i) => `<div class="${i === u.correct ? 'f' : ''}"><b>${'ABCDE'[i]}</b>${esc(G.cleanTitle(it.title))}</div>`).join('')}</div>`;
+  } else if (S.phase === 'quiz' && S.quiz) {
+    const z = S.quiz; peek.style.display = 'block';
+    peek.innerHTML = `<b>Ciekawostka ${z.no}/${z.total}</b> (bez punktów) · odpowiedzi: <b>${z.answered} / ${active}</b><div class="titles"><div style="font-family:var(--ui)">${esc(z.q)}</div>${z.options.map((o, i) => `<div class="${i === z.correct ? 'f' : ''}" style="${i === z.correct ? 'border-left-color:var(--real);background:rgba(31,216,164,.1)' : ''}"><b style="${i === z.correct ? 'color:var(--real)' : ''}">${'ABC'[i]}</b>${esc(o)}${z.counts ? ` · ${z.counts[i]}` : ''}</div>`).join('')}</div>${z.fact ? `<p style="margin:8px 0 0">${esc(z.fact)}</p>` : ''}`;
   } else if (S.phase === 'reveal' && S.round && S.round.stats) {
     const st2 = S.round.stats; const pct = st2.total ? Math.round(st2.correctCount / st2.total * 100) : 0;
     peek.style.display = 'block';

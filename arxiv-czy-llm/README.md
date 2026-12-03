@@ -35,6 +35,12 @@ Każda runda to plansza „wskaż fake”: kilka tytułów, z których dokładni
 
 Czas ustawiony w panelu dotyczy planszy z 2 tytułami. Każdy dodatkowy tytuł dodaje 5 s.
 
+## Przerwy „🧠 Zgadnij!”
+
+Przy przejściu z 2 na 3 tytuły i z 3 na 4 gra robi przerwę z ciekawostkami o arXiv i IDEAS. Domyślnie są 2 ciekawostki na przerwę; w panelu można ustawić od 0 do 4. Każda ciekawostka to pytanie z 3 odpowiedziami (15 s), a potem odsłonięcie z rozkładem głosów i wyjaśnieniem. **Za ciekawostki nie ma punktów.** Pauza i autopilot działają tak samo jak przy planszach.
+
+Pytania są w `data/facts.json` (pola: `q`, `options`, `correct`, `fact`, `source`) i można je dowolnie edytować. Liczby z arXiv i OpenAlex pobrano 3.12.2026.
+
 ## Przebieg i sterowanie
 
 Grą steruje się z panelu `/host` jednym dużym przyciskiem: start, odsłonięcie, ranking, następna plansza, a po podium statystyki. Pytanie odsłania się samo, gdy minie czas albo wszyscy odpowiedzą. Opcja **Autopilot** (domyślnie włączona) przełącza ekrany automatycznie: odsłonięcie trwa 9 s, ranking 6 s, a podium 15 s, po czym pojawiają się statystyki.

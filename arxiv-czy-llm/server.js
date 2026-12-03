@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = (process.env.ADMIN_PIN || String(Math.floor(1000 + Math.random() * 9000))).trim();
 const PUBLIC_URL = process.env.PUBLIC_URL || '';
 const QUESTIONS = require('./data/questions.json');
+const FACTS = require('./data/facts.json'); // przerywniki „Zgadnij!” (bez punktów)
 
 const app = express();
 const server = http.createServer(app);
@@ -35,10 +36,12 @@ app.get('/qr.svg', async (req, res) => {
 
 // ---------------------------------------------------------------- game state
 // autopilot domyślnie włączony: gra toczy się sama, prowadzący może ją przyspieszyć
-const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: true };
+const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: true, quizPerBreak: 2 };
+const QUIZ_TIME = 15000; // czas na odpowiedź w przerywniku
 const game = {
   phase: 'lobby', // lobby | question | reveal | leaderboard | final | stats
   history: [], // podsumowanie każdej rundy do statystyk końcowych
+  quiz: null, quizBreak: null, quizQueue: [], // przerywniki z ciekawostkami między etapami
   settings: { ...DEFAULT_SETTINGS },
   rounds: [],
   idx: -1,
@@ -130,6 +133,7 @@ function screenState() {
     if (game.paused && !revealed) s.round.pausedLeft = game.pauseLeft;
   }
   if (game.phase === 'stats') s.stats = computeStats();
+  if (game.phase === 'quiz') s.quiz = quizState(false);
   if (['leaderboard', 'final', 'reveal', 'stats'].includes(game.phase)) {
     s.ranking = ranking();
     s.prevRanks = Object.fromEntries(game.prevRanks);
@@ -148,6 +152,7 @@ function playerState(p) {
     if (s.prevRanks) s.prevRanks = Object.fromEntries(Object.entries(s.prevRanks).filter(([id]) => id === p.id || s.ranking.some((x) => x.id === id)));
   }
   s.playersCount = game.players.size;
+  if (game.phase === 'quiz' && game.quiz) s.myQuiz = game.quiz.answers.has(p.token) ? game.quiz.answers.get(p.token) : null;
   s.activeCount = [...game.players.values()].filter((x) => x.connected).length;
   if (game.phase === 'lobby') s.lobby = [...game.players.values()].map((x) => x.name);
   if (game.current) {
@@ -160,7 +165,7 @@ function playerState(p) {
 
 function broadcast() {
   io.to('screen').emit('state', screenState());
-  io.to('host').emit('hostState', { ...screenState(), host: true, upcoming: hostUpcoming() });
+  io.to('host').emit('hostState', { ...screenState(), host: true, upcoming: hostUpcoming(), quiz: quizState(true) });
   for (const p of game.players.values()) if (p.socketId) io.to(p.socketId).emit('state', playerState(p));
 }
 let bTimer = null;
@@ -189,6 +194,7 @@ function pause() {
   const now = Date.now();
   game.paused = true; game.pausedAt = now;
   if (game.phase === 'question' && game.current) { game.pauseLeft = Math.max(0, game.current.endsAt - now); clearTimeout(game.timer); }
+  if (game.phase === 'quiz' && game.quiz?.stage === 'ask') { game.pauseLeft = Math.max(0, game.quiz.endsAt - now); clearTimeout(game.timer); }
   if (game.autoFn) { game.autoLeft = Math.max(1500, game.autoDue - now); clearTimeout(game.autoTimer); }
   broadcast();
 }
@@ -202,6 +208,10 @@ function resume() {
     game.current.startedAt += dur; game.current.endsAt = now + game.pauseLeft;
     for (const a of game.current.answers.values()) a.t += dur;
     game.timer = setTimeout(reveal, game.pauseLeft + 250);
+  }
+  if (game.phase === 'quiz' && game.quiz?.stage === 'ask') {
+    game.quiz.endsAt = now + game.pauseLeft;
+    game.timer = setTimeout(quizReveal, game.pauseLeft + 250);
   }
   if (game.autoFn) schedAuto(game.autoFn, game.autoLeft);
   broadcast();
@@ -259,7 +269,51 @@ function showLeaderboard() {
   if (game.idx >= game.rounds.length - 1) return finish();
   game.phase = 'leaderboard';
   broadcast();
-  if (game.settings.auto) schedAuto(startQuestion, 6000);
+  if (game.settings.auto) schedAuto(afterLeaderboard, 6000);
+}
+
+// po rankingu: jeśli następna plansza ma więcej tytułów, najpierw przerwa z ciekawostkami
+function afterLeaderboard() {
+  const cur = game.rounds[game.idx], nx = game.rounds[game.idx + 1];
+  const k = game.settings.quizPerBreak;
+  if (nx && cur && nx.items.length > cur.items.length && k > 0 && game.quizQueue.length) {
+    game.quizBreak = { items: game.quizQueue.splice(0, k), idx: -1 };
+    return nextQuiz();
+  }
+  startQuestion();
+}
+
+function nextQuiz() {
+  clearTimers();
+  const qb = game.quizBreak;
+  qb.idx++;
+  if (qb.idx >= qb.items.length) { game.quiz = null; game.quizBreak = null; return startQuestion(); }
+  const now = Date.now();
+  game.quiz = { fact: qb.items[qb.idx], no: qb.idx + 1, total: qb.items.length, stage: 'ask', endsAt: now + 400 + QUIZ_TIME, duration: QUIZ_TIME, answers: new Map() };
+  game.phase = 'quiz';
+  game.timer = setTimeout(quizReveal, 400 + QUIZ_TIME + 250);
+  broadcast();
+}
+
+function quizReveal() {
+  if (game.phase !== 'quiz' || game.quiz?.stage !== 'ask') return;
+  clearTimers();
+  game.quiz.stage = 'reveal';
+  broadcast();
+  if (game.settings.auto) schedAuto(nextQuiz, 9000);
+}
+
+function quizState(host) {
+  const q = game.quiz; if (!q) return null;
+  const f = q.fact;
+  const o = { no: q.no, total: q.total, stage: q.stage, q: f.q, options: f.options, endsAt: q.endsAt, duration: q.duration, answered: q.answers.size };
+  if (game.paused && q.stage === 'ask') o.pausedLeft = game.pauseLeft;
+  if (q.stage === 'reveal' || host) o.correct = f.correct;
+  if (q.stage === 'reveal') {
+    o.counts = f.options.map((_, i) => [...q.answers.values()].filter((c) => c === i).length);
+    o.fact = f.fact; o.source = f.source;
+  }
+  return o;
 }
 
 function finish() {
@@ -316,7 +370,8 @@ function next() {
   if (game.phase === 'lobby') return startGame();
   if (game.phase === 'question') return reveal();
   if (game.phase === 'reveal') return showLeaderboard();
-  if (game.phase === 'leaderboard') return startQuestion();
+  if (game.phase === 'leaderboard') return afterLeaderboard();
+  if (game.phase === 'quiz') return game.quiz.stage === 'ask' ? quizReveal() : nextQuiz();
   if (game.phase === 'final') return showStats();
 }
 
@@ -326,6 +381,7 @@ function startGame() {
   game.idx = -1;
   game.prevRanks = new Map();
   game.history = [];
+  game.quiz = null; game.quizBreak = null; game.quizQueue = shuffle([...FACTS]);
   for (const p of game.players.values()) Object.assign(p, { score: 0, streak: 0, lastGain: 0, correct: 0, bestStreak: 0, correctTime: 0 });
   startQuestion();
 }
@@ -333,6 +389,7 @@ function startGame() {
 function resetToLobby(keepPlayers = true) {
   clearTimers();
   game.phase = 'lobby'; game.rounds = []; game.idx = -1; game.current = null; game.prevRanks = new Map(); game.history = [];
+  game.quiz = null; game.quizBreak = null;
   if (!keepPlayers) {
     for (const p of game.players.values()) if (p.socketId) io.to(p.socketId).emit('kicked');
     game.players.clear();
@@ -353,7 +410,7 @@ io.on('connection', (socket) => {
     if (String(pin ?? '').trim().toLowerCase() !== ADMIN_PIN.toLowerCase()) return cb && cb({ ok: false });
     socket.data.host = true; socket.join('host');
     cb && cb({ ok: true });
-    socket.emit('hostState', { ...screenState(), host: true, upcoming: hostUpcoming() });
+    socket.emit('hostState', { ...screenState(), host: true, upcoming: hostUpcoming(), quiz: quizState(true) });
     broadcastSoon();
   });
   const hostOnly = (fn) => (...args) => { if (socket.data.host) fn(...args); };
@@ -362,6 +419,7 @@ io.on('connection', (socket) => {
     if (s.rounds) st.rounds = Math.max(3, Math.min(50, parseInt(s.rounds, 10) || 15));
     if (s.time) st.time = Math.max(5, Math.min(60, parseInt(s.time, 10) || 20));
     if (s.auto !== undefined) st.auto = !!s.auto;
+    if (s.quizPerBreak !== undefined) st.quizPerBreak = Math.max(0, Math.min(4, parseInt(s.quizPerBreak, 10) || 0));
     broadcast();
   }));
   socket.on('host:next', hostOnly(next));
@@ -396,6 +454,17 @@ io.on('connection', (socket) => {
     game.players.set(token, p); socket.data.token = token;
     cb && cb({ ok: true, token, name });
     socket.emit('state', playerState(p));
+    broadcastSoon();
+  });
+
+  socket.on('player:quiz', (choice, cb) => {
+    const p = game.players.get(socket.data.token); const q = game.quiz;
+    if (!p || game.phase !== 'quiz' || !q || q.stage !== 'ask' || game.paused) return cb && cb({ ok: false });
+    if (!Number.isInteger(choice) || choice < 0 || choice >= q.fact.options.length || q.answers.has(p.token)) return cb && cb({ ok: false });
+    q.answers.set(p.token, choice);
+    cb && cb({ ok: true });
+    const active = [...game.players.values()].filter((x) => x.connected).length;
+    if (q.answers.size >= active) { clearTimeout(game.timer); game.timer = setTimeout(quizReveal, 900); }
     broadcastSoon();
   });
 

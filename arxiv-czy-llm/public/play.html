@@ -125,6 +125,22 @@
   .scard .v b { color: var(--ink); }
   .sec { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 6px 0 -4px; }
 
+  /* przerywnik „Zgadnij!” */
+  .qz-tag { align-self: center; background: rgba(124,140,255,.16); border: 1px solid rgba(124,140,255,.45); color: #b9c2ff; font-weight: 700; font-size: 13px; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; }
+  .qz-q { font-size: 23px; font-weight: 700; line-height: 1.25; text-align: center; letter-spacing: -.01em; }
+  .qz-opts { display: flex; flex-direction: column; gap: 10px; }
+  .qz-opt { position: relative; overflow: hidden; text-align: left; font-size: 18px; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--panel-b); border-radius: 16px; padding: 16px 16px; transition: transform .12s, opacity .3s; }
+  .qz-opt:active { transform: scale(.98); }
+  .qz-opt b { color: #9aa6ff; margin-right: 8px; }
+  .qz-opt.chosen { border-color: #7c8cff; box-shadow: 0 0 0 3px rgba(124,140,255,.5); }
+  .qz-opts.locked .qz-opt:not(.chosen) { opacity: .45; }
+  .qz-opt .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(255,255,255,.07); transition: width 1s var(--ease-out) .2s; }
+  .qz-opt.ok { border-color: var(--real); background: rgba(31,216,164,.12); }
+  .qz-opt.ok .fill { background: rgba(31,216,164,.22); }
+  .qz-opt span { position: relative; }
+  .qz-opt .cnt { float: right; color: var(--muted); font-weight: 700; }
+  .qz-fact { background: linear-gradient(160deg, rgba(124,140,255,.16), var(--panel)); border: 1px solid rgba(124,140,255,.4); border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.45; }
+  .qz-src { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .footer { text-align: center; font-size: 12px; color: rgba(255,255,255,.3); }
 </style>
 </head>
@@ -195,10 +211,10 @@ function showJoin(msg) {
 function render() {
   const m = S.me;
   $('#me').innerHTML = `${esc(m.name)}<br><b>${G.fmtNum(m.score)}</b> pkt${m.streak >= 2 ? ` · <span class="flame">🔥</span>${m.streak}` : ''}`;
-  const k = S.phase + ':' + S.roundNo;
-  if (k === key) { if (S.phase === 'lobby') renderLobby(); if (S.phase === 'question') updateCount(); return; }
+  const k = S.phase + ':' + S.roundNo + (S.quiz ? ':' + S.quiz.no + S.quiz.stage : '');
+  if (k === key) { if (S.phase === 'lobby') renderLobby(); if (S.phase === 'question') updateCount(); if (S.phase === 'quiz') { const c = $('#qcnt'); if (c) c.textContent = `${S.quiz.answered}/${S.activeCount}`; } return; }
   key = k; cancelAnimationFrame(raf); pending = null;
-  ({ lobby: renderLobby, question: renderQuestion, reveal: renderReveal, leaderboard: renderRank, final: renderFinal, stats: renderStats })[S.phase]();
+  ({ lobby: renderLobby, question: renderQuestion, reveal: renderReveal, leaderboard: renderRank, final: renderFinal, stats: renderStats, quiz: renderQuiz })[S.phase]();
 }
 
 let joinUrl = location.origin + '/play';
@@ -301,6 +317,44 @@ function renderFinal() {
     <p class="hint">Za chwilę statystyki wieczoru 📈</p>`;
   play('drumroll'); setTimeout(() => play('fanfare'), 1600);
   setTimeout(() => G.confetti({ count: m.rank <= 3 ? 220 : 120, origin: { x: .5, y: .3 } }), 1700);
+}
+
+// ---- przerywnik „Zgadnij!” (bez punktów)
+function renderQuiz() {
+  const z = S.quiz; const mine = S.myQuiz;
+  const tag = `<div class="qz-tag">🧠 Przerwa: zgadnij! · bez punktów${z.total > 1 ? ` · ${z.no}/${z.total}` : ''}</div>`;
+  if (z.stage === 'ask') {
+    view.innerHTML = `${tag}
+      <div class="qtop"><span>odpowiedzi <b id="qcnt">${z.answered}/${S.activeCount}</b></span><span class="secs" id="secs"></span></div>
+      <div class="timer" id="timer"><i id="tbar"></i></div>
+      <div class="qz-q pop">${esc(z.q)}</div>
+      <div class="qz-opts ${mine != null ? 'locked' : ''}" id="qo">${z.options.map((o, i) => `<button class="qz-opt enter ${mine === i ? 'chosen' : ''}" data-c="${i}" style="animation-delay:${i * .08}s"><span><b>${L[i]}</b>${esc(o)}</span></button>`).join('')}</div>
+      <div class="locked-msg" id="lm">${mine != null ? 'Zapisane! Czekamy na resztę ⏳' : ''}</div>`;
+    view.querySelectorAll('.qz-opt').forEach((b) => (b.onclick = () => {
+      if (S.paused || S.myQuiz != null || pending != null) return;
+      pending = Number(b.dataset.c); b.classList.add('chosen'); $('#qo').classList.add('locked'); play('tap');
+      socket.emit('player:quiz', pending, (r) => { if (r.ok) { S.myQuiz = pending; $('#lm').textContent = 'Zapisane! Czekamy na resztę ⏳'; } else { pending = null; b.classList.remove('chosen'); $('#qo').classList.remove('locked'); } });
+    }));
+    play('start');
+    const bar = $('#tbar'), wrap = $('#timer'), secs = $('#secs');
+    const loop = () => {
+      const Z = S.quiz; if (!Z || S.phase !== 'quiz' || Z.stage !== 'ask') return;
+      const left = S.paused ? (Z.pausedLeft || 0) : Math.max(0, Z.endsAt - G.now()); const k = Math.min(1, left / Z.duration);
+      bar.style.transform = `scaleX(${k})`; wrap.classList.toggle('low', left < 4000);
+      secs.textContent = Math.ceil(left / 1000) + ' s';
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+  } else {
+    const tot = z.counts.reduce((a, b) => a + b, 0) || 1;
+    const hit = mine === z.correct;
+    view.innerHTML = `${tag}
+      <div class="qz-q">${esc(z.q)}</div>
+      <div class="qz-opts">${z.options.map((o, i) => `<div class="qz-opt ${i === z.correct ? 'ok' : ''} ${mine === i ? 'chosen' : ''}"><i class="fill" data-w="${z.counts[i] / tot * 100}"></i><span><b>${i === z.correct ? '✓' : L[i]}</b>${esc(o)}<span class="cnt">${z.counts[i]}</span></span></div>`).join('')}</div>
+      <div class="qz-fact pop">${mine == null ? '' : hit ? '<b style="color:var(--real)">Zgadłeś! 🎉</b> ' : '<b style="color:var(--gold)">Pudło, ale bez stresu, tu nie ma punktów 😉</b> '}${esc(z.fact)}<div class="qz-src">Źródło: ${esc(z.source || '')}</div></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => view.querySelectorAll('.fill').forEach((x) => (x.style.width = x.dataset.w + '%'))));
+    play(hit ? 'correct' : 'card');
+  }
 }
 
 const pctTxt = (x) => Math.round(x * 100) + '%';
