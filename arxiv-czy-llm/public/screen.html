@@ -147,6 +147,8 @@
 </head>
 <body>
 <div class="conn" id="conn">Brak połączenia z serwerem…</div>
+<div class="pause-ov" style="font-size:1.6rem" id="pauseOv"><div><div class="ic">⏸</div><h2>Pauza</h2><p>Prowadzący zatrzymał grę. Czas stoi, można się pośmiać 😄</p></div></div>
+
 <button class="snd off" id="snd">🔇 Kliknij, aby włączyć dźwięk</button>
 <div class="app">
   <header class="topbar">
@@ -171,7 +173,7 @@ const play = (n) => G.sfx.play(n);
 
 socket.on('connect', () => { $('#conn').style.display = 'none'; socket.emit('screen:hello'); });
 socket.on('disconnect', () => { $('#conn').style.display = 'block'; });
-socket.on('state', (s) => { G.syncClock(s); const prev = S; S = s; render(prev); });
+socket.on('state', (s) => { G.syncClock(s); const prev = S; S = s; $('#pauseOv').classList.toggle('on', !!s.paused); render(prev); });
 
 function tierPips(t) { return `<span class="tier">${[1, 2, 3].map((i) => `<i class="${i <= t ? 'on' : ''}"></i>`).join('')}</span>`; }
 
@@ -290,11 +292,12 @@ function renderQuestion() {
   const arc = $('#arc'), secs = $('#secs'), ring = $('#ring');
   let lastS = null;
   const loop = () => {
-    const left = Math.max(0, r.endsAt - G.now()); const k = Math.min(1, left / r.duration);
+    const R = S.round; if (!R || S.phase !== 'question') return;
+    const left = S.paused ? (R.pausedLeft || 0) : Math.max(0, R.endsAt - G.now()); const k = Math.min(1, left / R.duration);
     arc.style.strokeDashoffset = String(276.5 * (1 - k));
     const s = Math.ceil(left / 1000); secs.textContent = s; ring.classList.toggle('low', s <= 5 && s > 0);
     if (s !== lastS) { if (lastS !== null && s <= 5 && s > 0) play(s === 1 ? 'tickLast' : 'tick'); lastS = s; }
-    if (left > 0) ringRaf = requestAnimationFrame(loop);
+    ringRaf = requestAnimationFrame(loop);
   };
   loop();
 }

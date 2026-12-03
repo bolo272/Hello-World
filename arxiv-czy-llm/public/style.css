@@ -144,3 +144,11 @@ input, select { font-family: inherit; }
 
 /* pola tekstowe zawsze edytowalne (iOS Safari dziedziczy user-select: none) */
 input, textarea { -webkit-user-select: text; user-select: text; }
+
+/* pauza */
+.pause-ov { position: fixed; inset: 0; z-index: 70; display: none; place-items: center; background: rgba(5, 8, 20, .8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-align: center; padding: 24px; }
+.pause-ov.on { display: grid; animation: fade .25s ease both; }
+.pause-ov .ic { font-size: 5em; line-height: 1; animation: breathe 1.4s ease-in-out infinite alternate; }
+.pause-ov h2 { font-size: 2.2em; margin: .2em 0 .1em; letter-spacing: -.02em; }
+.pause-ov p { color: var(--muted); margin: 0; font-size: 1.05em; }
+@keyframes breathe { from { transform: scale(1); opacity: .85; } to { transform: scale(1.1); opacity: 1; } }

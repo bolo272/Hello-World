@@ -46,6 +46,8 @@ const game = {
   current: null,
   timer: null,
   autoTimer: null,
+  autoFn: null, autoDue: 0, // zaplanowany krok autopilota (do wstrzymania pauzą)
+  paused: false, pausedAt: 0, pauseLeft: 0, autoLeft: 0,
   prevRanks: new Map(),
 };
 
@@ -111,7 +113,7 @@ function roundStats() {
 
 function screenState() {
   const s = {
-    phase: game.phase, settings: game.settings, now: Date.now(),
+    phase: game.phase, settings: game.settings, now: Date.now(), paused: game.paused,
     totalRounds: game.rounds.length, roundNo: game.idx + 1,
     players: [...game.players.values()].map((p) => ({ id: p.id, name: p.name, connected: p.connected })),
   };
@@ -125,6 +127,7 @@ function screenState() {
       answered: game.current.answers.size,
     };
     if (revealed) { s.round.correct = correctAnswer(r); s.round.stats = roundStats(); }
+    if (game.paused && !revealed) s.round.pausedLeft = game.pauseLeft;
   }
   if (game.phase === 'stats') s.stats = computeStats();
   if (['leaderboard', 'final', 'reveal', 'stats'].includes(game.phase)) {
@@ -169,7 +172,40 @@ function hostUpcoming() {
   return { correct: correctAnswer(r), items: r.items.map((q) => ({ real: q.real, kind: q.kind })) };
 }
 
-function clearTimers() { clearTimeout(game.timer); clearTimeout(game.autoTimer); game.timer = game.autoTimer = null; }
+function clearTimers() {
+  clearTimeout(game.timer); clearTimeout(game.autoTimer);
+  game.timer = game.autoTimer = null; game.autoFn = null; game.paused = false;
+}
+
+function schedAuto(fn, ms) {
+  clearTimeout(game.autoTimer);
+  game.autoFn = fn; game.autoDue = Date.now() + ms;
+  game.autoTimer = setTimeout(() => { game.autoFn = null; fn(); }, ms);
+}
+
+// pauza: zamraża zegar pytania, blokuje odpowiedzi i wstrzymuje autopilota
+function pause() {
+  if (game.paused || ['lobby', 'stats'].includes(game.phase)) return;
+  const now = Date.now();
+  game.paused = true; game.pausedAt = now;
+  if (game.phase === 'question' && game.current) { game.pauseLeft = Math.max(0, game.current.endsAt - now); clearTimeout(game.timer); }
+  if (game.autoFn) { game.autoLeft = Math.max(1500, game.autoDue - now); clearTimeout(game.autoTimer); }
+  broadcast();
+}
+
+function resume() {
+  if (!game.paused) return;
+  const now = Date.now(); const dur = now - game.pausedAt;
+  game.paused = false;
+  if (game.phase === 'question' && game.current) {
+    // przesuwamy zegar o długość pauzy, żeby punkty za szybkość były uczciwe
+    game.current.startedAt += dur; game.current.endsAt = now + game.pauseLeft;
+    for (const a of game.current.answers.values()) a.t += dur;
+    game.timer = setTimeout(reveal, game.pauseLeft + 250);
+  }
+  if (game.autoFn) schedAuto(game.autoFn, game.autoLeft);
+  broadcast();
+}
 
 function startQuestion() {
   clearTimers();
@@ -215,7 +251,7 @@ function reveal() {
   });
   game.phase = 'reveal';
   broadcast();
-  if (game.settings.auto) game.autoTimer = setTimeout(showLeaderboard, 9000);
+  if (game.settings.auto) schedAuto(showLeaderboard, 9000);
 }
 
 function showLeaderboard() {
@@ -223,14 +259,14 @@ function showLeaderboard() {
   if (game.idx >= game.rounds.length - 1) return finish();
   game.phase = 'leaderboard';
   broadcast();
-  if (game.settings.auto) game.autoTimer = setTimeout(startQuestion, 6000);
+  if (game.settings.auto) schedAuto(startQuestion, 6000);
 }
 
 function finish() {
   clearTimers();
   game.phase = 'final';
   broadcast();
-  if (game.settings.auto) game.autoTimer = setTimeout(showStats, 15000);
+  if (game.settings.auto) schedAuto(showStats, 15000);
 }
 
 function showStats() {
@@ -329,6 +365,7 @@ io.on('connection', (socket) => {
     broadcast();
   }));
   socket.on('host:next', hostOnly(next));
+  socket.on('host:pause', hostOnly(() => (game.paused ? resume() : pause())));
   socket.on('host:start', hostOnly(startGame));
   socket.on('host:reset', hostOnly((keep) => resetToLobby(keep !== false)));
   socket.on('host:kick', hostOnly((id) => {
@@ -364,7 +401,7 @@ io.on('connection', (socket) => {
 
   socket.on('player:answer', (choice, cb) => {
     const p = game.players.get(socket.data.token);
-    if (!p || game.phase !== 'question') return cb && cb({ ok: false });
+    if (!p || game.phase !== 'question' || game.paused) return cb && cb({ ok: false, paused: game.paused });
     const r = round();
     const valid = r.type === 'single' ? ['real', 'fake'].includes(choice) : Number.isInteger(choice) && choice >= 0 && choice < r.items.length;
     const now = Date.now();

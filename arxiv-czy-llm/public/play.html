@@ -135,6 +135,8 @@
   <div class="view" id="view"></div>
   <div class="footer" id="foot"></div>
 </div>
+<div class="pause-ov" id="pauseOv"><div><div class="ic">⏸</div><h2>Pauza</h2><p>Prowadzący zatrzymał grę. Czas stoi, można się pośmiać 😄</p></div></div>
+
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="/common.js"></script>
@@ -164,7 +166,7 @@ socket.on('connect', () => {
 });
 socket.on('disconnect', () => { $('#foot').textContent = 'Łączenie ponownie…'; });
 socket.on('kicked', () => { store.set('axllm_token', null); token = null; joined = false; key = ''; showJoin('Gra została zresetowana. Dołącz ponownie.'); });
-socket.on('state', (s) => { if (!joined) return; G.syncClock(s); S = s; render(); });
+socket.on('state', (s) => { if (!joined) return; G.syncClock(s); S = s; $('#pauseOv').classList.toggle('on', !!s.paused); render(); });
 
 // ---------------------------------------------------------------- dołączanie
 function showJoin(msg) {
@@ -228,17 +230,18 @@ function renderQuestion() {
   play('start');
   const bar = $('#tbar'), wrap = $('#timer'), secs = $('#secs'); let lastS = null;
   const loop = () => {
-    const left = Math.max(0, r.endsAt - G.now()); const k = Math.min(1, left / r.duration);
+    const R = S.round; if (!R || S.phase !== 'question') return;
+    const left = S.paused ? (R.pausedLeft || 0) : Math.max(0, R.endsAt - G.now()); const k = Math.min(1, left / R.duration);
     bar.style.transform = `scaleX(${k})`; wrap.classList.toggle('low', left < 5000);
     const s = Math.ceil(left / 1000); secs.textContent = s + ' s'; secs.classList.toggle('low', s <= 5);
     if (s !== lastS) { if (lastS !== null && s <= 3 && s > 0 && S.myAnswer == null) play('tick'); lastS = s; }
-    if (left > 0) raf = requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
   };
   loop();
 }
 
 function answer(choice, btn) {
-  if (S.myAnswer != null || pending != null || G.now() > S.round.endsAt) return;
+  if (S.paused || S.myAnswer != null || pending != null || G.now() > S.round.endsAt) return;
   pending = choice; btn.classList.add('chosen'); $('#pc2').classList.add('locked'); play('tap');
   if (navigator.vibrate) navigator.vibrate(25);
   const tap = btn.querySelector('.tap'); if (tap) tap.textContent = '✓ Twój typ: FAKE';

@@ -8,6 +8,7 @@ Gra na Wigilię IDEAS. Gracze na telefonach szukają jedynego tytułu pracy o AI
 2. Gracze skanują kod (albo klikają link), wpisują nick i czekają w poczekalni. Każdy telefon gracza też pokazuje kod QR, więc mogą zapraszać kolejnych.
 3. Prowadzący stuka **▶ Start gry**. Domyślnie działa **autopilot**: plansza, odpowiedź, ranking i kolejna plansza przechodzą same, a przycisk w panelu pozwala przyspieszyć. W trakcie panel pokazuje tytuły z oznaczonym fejkiem, licznik odpowiedzi, wynik rundy i top 5. Przycisk „Pokaż kod QR dla spóźnionych” wpuszcza kolejnych graczy w trakcie gry.
 4. Gracze widzą wszystko na telefonach: planszę, odliczanie, rozkład głosów, ranking, podium i statystyki wieczoru. Po statystykach prowadzący może kliknąć „Zagraj jeszcze raz”.
+5. **⏸ Pauza** w panelu prowadzącego zatrzymuje grę w dowolnym momencie (np. gdy rozkręci się dyskusja). Zegar pytania stoi, odpowiedzi są wstrzymane, autopilot czeka, a gracze widzą „⏸ Pauza”. **▶ Wznów** rusza od miejsca, w którym gra stanęła, a punkty za szybkość nie uwzględniają czasu pauzy.
 
 ## Widoki
 

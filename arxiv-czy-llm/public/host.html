@@ -20,6 +20,11 @@
   .seg button { background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 9px; font-weight: 600; font-size: 14px; }
   .seg button.on { background: #3b4cff; color: #fff; }
   .big-next { width: 100%; font-size: 22px; padding: 22px; border-radius: 18px; }
+  .ctrl { display: flex; gap: 10px; margin-top: 14px; }
+  .ctrl .big-next { flex: 1; }
+  .pause-btn { flex: 0 0 auto; min-width: 96px; font-size: 17px; padding: 0 14px; border-radius: 18px; }
+  .pause-btn.on { background: var(--gold); color: #3a2600; box-shadow: 0 10px 30px -10px rgba(255,203,71,.8); border: 0; }
+  .paused-note { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,203,71,.12); border: 1px solid rgba(255,203,71,.45); color: var(--gold); font-weight: 600; text-align: center; }
   .row { display: flex; gap: 10px; flex-wrap: wrap; }
   .row .btn { flex: 1; }
   .status { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -96,7 +101,8 @@ function build() {
   <button class="btn ghost" id="qrToggle" style="width:100%;margin-bottom:14px;display:none">📱 Pokaż kod QR dla spóźnionych</button>
   <div class="card"><div class="status"><span class="ph" id="ph"></span><span class="muted" id="rn"></span></div>
     <div class="peek" id="peek" style="display:none"></div>
-    <div style="margin-top:14px"><button class="btn go big-next" id="next"></button></div></div>
+    <div class="paused-note" id="pausedNote" style="display:none">⏸ Gra zatrzymana: zegar stoi, odpowiedzi czekają</div>
+    <div class="ctrl"><button class="btn go big-next" id="next"></button><button class="btn ghost pause-btn" id="pause">⏸ Pauza</button></div></div>
   <div class="card" id="setCard"><h3>Ustawienia gry</h3>
     <div class="field"><label>Liczba rund</label><input type="range" id="rounds" min="3" max="40" step="1"><output id="roundsO"></output></div>
     <div class="field"><label>Czas (2 tytuły)</label><input type="range" id="time" min="8" max="45" step="1"><output id="timeO"></output></div>
@@ -117,6 +123,7 @@ function build() {
   if ($('#share')) $('#share').onclick = () => navigator.share({ title: 'Czy to arXiv czy to LLM?', text: 'Dołącz do gry!', url: joinUrl }).catch(() => {});
   $('#copy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(joinUrl) : Promise.reject()).then(() => { $('#copy').textContent = '✓ Skopiowano'; setTimeout(() => ($('#copy').textContent = '📋 Kopiuj link'), 1500); }).catch(() => prompt('Link do gry:', joinUrl)); };
   $('#qrToggle').onclick = () => { qrOpen = !qrOpen; render(); };
+  $('#pause').onclick = () => socket.emit('host:pause');
   $('#restart').onclick = () => confirm('Wrócić do poczekalni i wyzerować punkty?') && socket.emit('host:reset', true);
   $('#wipe').onclick = () => confirm('Usunąć wszystkich graczy i wrócić do poczekalni?') && socket.emit('host:reset', false);
 }
@@ -132,6 +139,11 @@ function render() {
   $('#ph').textContent = PH[S.phase];
   $('#rn').textContent = S.phase === 'lobby' ? `${S.players.length} ${S.players.length === 1 ? 'gracz' : [2, 3, 4].includes(S.players.length % 10) && ![12, 13, 14].includes(S.players.length % 100) ? 'graczy' : 'graczy'}` : `plansza ${S.roundNo} / ${S.totalRounds}${st.auto && S.phase !== 'stats' ? ' · autopilot' : ''}`;
   const nb = $('#next'); nb.textContent = NEXT[S.phase]; nb.disabled = false;
+  const pb = $('#pause'); const canPause = !['lobby', 'stats'].includes(S.phase);
+  pb.style.display = canPause ? '' : 'none';
+  pb.textContent = S.paused ? '▶ Wznów' : '⏸ Pauza'; pb.classList.toggle('on', !!S.paused);
+  $('#pausedNote').style.display = S.paused ? 'block' : 'none';
+  nb.classList.toggle('ghost', !!S.paused); nb.classList.toggle('go', !S.paused);
   if (S.phase === 'lobby') nb.disabled = !S.players.length;
   if (document.activeElement?.type !== 'range') {
     $('#rounds').value = st.rounds; $('#roundsO').textContent = st.rounds;
