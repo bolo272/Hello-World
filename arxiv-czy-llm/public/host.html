@@ -151,7 +151,7 @@ function render() {
   if (document.activeElement?.type !== 'range') {
     $('#rounds').value = st.rounds; $('#roundsO').textContent = st.rounds;
     $('#time').value = st.time; $('#timeO').textContent = st.time + ' s';
-    $('#qpb').value = st.quizPerBreak ?? 2; $('#qpbO').textContent = st.quizPerBreak ?? 2;
+    $('#qpb').value = st.quizPerBreak ?? 3; $('#qpbO').textContent = st.quizPerBreak ?? 3;
   }
   $('#auto').checked = st.auto;
   $('#setCard').style.opacity = ['lobby', 'final', 'stats'].includes(S.phase) ? '1' : '.6';

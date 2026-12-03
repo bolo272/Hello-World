@@ -36,7 +36,7 @@ app.get('/qr.svg', async (req, res) => {
 
 // ---------------------------------------------------------------- game state
 // autopilot domyślnie włączony: gra toczy się sama, prowadzący może ją przyspieszyć
-const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: true, quizPerBreak: 2 };
+const DEFAULT_SETTINGS = { rounds: 15, time: 20, auto: true, quizPerBreak: 3 };
 const QUIZ_TIME = 15000; // czas na odpowiedź w przerywniku
 const game = {
   phase: 'lobby', // lobby | question | reveal | leaderboard | final | stats

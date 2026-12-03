@@ -37,7 +37,7 @@ Czas ustawiony w panelu dotyczy planszy z 2 tytułami. Każdy dodatkowy tytuł d
 
 ## Przerwy „🧠 Zgadnij!”
 
-Przy przejściu z 2 na 3 tytuły i z 3 na 4 gra robi przerwę z ciekawostkami o arXiv i IDEAS. Domyślnie są 2 ciekawostki na przerwę; w panelu można ustawić od 0 do 4. Każda ciekawostka to pytanie z 3 odpowiedziami (15 s), a potem odsłonięcie z rozkładem głosów i wyjaśnieniem. **Za ciekawostki nie ma punktów.** Pauza i autopilot działają tak samo jak przy planszach.
+Przy przejściu z 2 na 3 tytuły i z 3 na 4 gra robi przerwę z ciekawostkami o arXiv i IDEAS. Domyślnie są 3 ciekawostki na przerwę; w panelu można ustawić od 0 do 4. Każda ciekawostka to pytanie z 3 odpowiedziami (15 s), a potem odsłonięcie z rozkładem głosów i wyjaśnieniem. **Za ciekawostki nie ma punktów.** Pauza i autopilot działają tak samo jak przy planszach.
 
 Pytania są w `data/facts.json` (pola: `q`, `options`, `correct`, `fact`, `source`) i można je dowolnie edytować. Liczby z arXiv i OpenAlex pobrano 3.12.2026.
 
